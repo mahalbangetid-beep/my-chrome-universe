@@ -1,0 +1,10 @@
+{
+  "name": "mcu-shots",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test pages.spec.mjs",
+    "jalur": "sh -c 'MCU_STYLE=jalur MCU_OUT=out/jalur playwright test pages.spec.mjs mockup.spec.mjs \"$@\" && node compare.mjs' --"
+  },
+  "devDependencies": { "@playwright/test": "^1.50.0" }
+}

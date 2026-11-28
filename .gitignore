@@ -1,0 +1,6 @@
+# Written by Chrome when the unpacked extension loads
+_metadata/
+# Plan-execution scratch (ledger)
+.superpowers/
+# Claude Code harness state
+.claude/

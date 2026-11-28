@@ -1,0 +1,16 @@
+/* Translated subtitle overlay inside the YouTube player (yt-content.js). */
+.tr-yt { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+.tr-yt[hidden] { display: none; }
+.tr-sub { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); max-width: 86%; text-align: center; }
+.tr-text { display: inline; padding: 2px 8px; border-radius: 4px; background: rgba(0, 0, 0, .75); color: #fff; font: 500 clamp(14px, 2.2vw, 28px)/1.4 "YouTube Noto", Roboto, Arial, sans-serif; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tr-text[hidden] { display: none; }
+.tr-bar { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 6px; pointer-events: auto; opacity: .35; transition: opacity .2s; }
+.tr-yt:hover .tr-bar, .tr-bar:focus-within { opacity: 1; }
+.tr-msg { color: #fff; background: rgba(0, 0, 0, .75); border-radius: 4px; padding: 0 6px; font: 500 13px/24px Roboto, Arial, sans-serif; }
+.tr-msg:empty { display: none; }
+.tr-btn { all: unset; cursor: pointer; color: #fff; background: rgba(0, 0, 0, .75); border-radius: 4px; padding: 0 10px; font: 500 13px/26px Roboto, Arial, sans-serif; }
+.tr-btn:hover { background: rgba(0, 0, 0, .9); }
+.tr-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tr-btn:disabled { cursor: default; opacity: .7; }
+/* YouTube's own captions would sit on top of ours; hidden only while our overlay shows. */
+#movie_player.tr-on .ytp-caption-window-container { display: none !important; }

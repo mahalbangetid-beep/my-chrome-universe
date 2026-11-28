@@ -1,0 +1,165 @@
+/* Jalur: toolbar popup (384 x 600, like the mockup's .pop). Header, a 2-column grid of module tiles that flood with
+   their line colour, and the module panel under a header band in that colour. Shared panel pieces live here;
+   each module's own sheet (panel-*.css) is loaded while its panel is open. */
+html { --toast-b: 16px; }
+.toasts { width: max-content; }
+body { width: 384px; height: 600px; overflow: hidden; }
+.ripple { display: none; }
+.pp { position: relative; width: 384px; height: 600px; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border: 1.5px solid var(--ink); clip-path: inset(0 0 100% 0); }
+.pp.open { clip-path: inset(0); transition: clip-path var(--dur-4) var(--ease-track); }
+
+/* ---------- header ---------- */
+.pp-head { display: flex; align-items: center; gap: var(--s3); height: 52px; padding: 0 var(--s2) 0 var(--s3); border-bottom: var(--rule) solid var(--ink); flex: none; }
+.pp-head .logo { display: none; }
+.pp-title { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: center; line-height: 1.2; }
+.pp-title::before { content: "MCU"; grid-row: 1 / 3; display: inline-grid; place-items: center; height: 26px; padding: 0 7px; background: var(--ink); color: var(--paper); font: 500 12px/1 var(--f-mono); }
+.pp-title b { display: block; font-size: var(--t-sm); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a panel's name lives in its header band; the title line keeps the product name */
+.pp-head.sub .pp-title b { font-size: 0; }
+.pp-head.sub .pp-title b::after { content: "My Chrome Universe"; font-size: var(--t-sm); }
+.pp-title .status { display: block; min-height: 0; font: 400 11px/1.4 var(--f-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-title .status .live { display: none; }
+.icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r0); color: inherit; transition: background var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.icon-btn:hover { background: var(--ink); color: var(--paper); }
+.icon-btn:active { transform: scale(.9); }
+.icon-btn .ic { transition: transform var(--dur-2) var(--ease-snap); }
+.icon-btn:hover .ic { transform: scale(1.12); }
+/* the back button belongs to the panel's band: it sits over it and travels with the panel */
+#mcu-back { position: absolute; z-index: 2; top: 62px; left: 8px; color: var(--lo); transform: translateX(381px); visibility: hidden; transition: transform var(--dur-3) var(--ease-track), visibility 0s var(--dur-3), background var(--dur-1), color var(--dur-1); }
+.pp-head.sub #mcu-back { transform: none; visibility: visible; transition: transform var(--dur-3) var(--ease-track), visibility 0s, background var(--dur-1), color var(--dur-1); }
+.pp-head.sub #mcu-back:hover { background: var(--lo); color: var(--lc); transform: none; }
+.pp-head.sub #mcu-back:hover .ic { transform: translateX(-3px); }
+.pp-head.sub #mcu-back:focus-visible { outline-color: var(--lo); }
+#mcu-back:active { transform: scale(.9); }
+
+/* ---------- views ---------- */
+.pp-views { position: relative; flex: 1; min-height: 0; }
+.pv { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; transition: transform var(--dur-3) var(--ease-track), opacity var(--dur-2), visibility 0s; }
+#mcu-home.is-left { transform: translateX(-30%); opacity: 0; visibility: hidden; transition: transform var(--dur-3) var(--ease-track), opacity var(--dur-2), visibility 0s var(--dur-3); }
+#mcu-panel { display: flex; flex-direction: column; background: var(--paper); overflow: hidden; transform: translateX(100%); visibility: hidden; transition: transform var(--dur-3) var(--ease-track), visibility 0s var(--dur-3); }
+#mcu-panel.is-on { transform: none; visibility: visible; transition: transform var(--dur-3) var(--ease-track), visibility 0s; }
+
+/* ---------- home: site slip, then the tile grid (the cards and the footer button are its cells) ---------- */
+#mcu-home { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(4, minmax(108px, 1fr)); }
+#mcu-home:has(.mcu-hero[hidden]) { grid-template-rows: repeat(4, minmax(108px, 1fr)); }
+.mcu-cards, .pp-foot { display: contents; }
+.mcu-hero { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s3); background: var(--inv); color: var(--on-inv); animation: in-up var(--dur-3) var(--ease-track) both; animation-delay: 160ms; }
+.mcu-hero .fav { width: 32px; height: 32px; font-size: 15px; }
+.mcu-hero .grow { min-width: 0; }
+.mcu-hero .grow b { display: block; font-size: var(--t-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mcu-hero .grow span { display: block; font-size: var(--t-xs); color: var(--on-inv-2); }
+.mcu-hero-n { font: 500 40px/1 var(--f-mono); letter-spacing: -.04em; color: var(--on-inv); }
+.fav[data-line] { --fc: var(--lc); --fo: var(--lo); }
+.fav img { width: 18px; height: 18px; }
+
+.mcu-card, .pp-foot #mcu-lock-now { position: relative; min-height: 108px; border-bottom: 1px solid var(--hair-2); background: linear-gradient(var(--lc), var(--lc)) no-repeat left / 0% 100%; transition: background-size var(--dur-3) var(--ease-track), color var(--dur-1); animation: in-up var(--dur-3) var(--ease-track) both; animation-delay: calc(var(--i, 0) * 45ms + 220ms); }
+.mcu-card:nth-child(odd) { border-right: 1px solid var(--hair-2); }
+.mcu-card:nth-child(1) { --i: 0; } .mcu-card:nth-child(2) { --i: 1; } .mcu-card:nth-child(3) { --i: 2; } .mcu-card:nth-child(4) { --i: 3; } .mcu-card:nth-child(5) { --i: 4; } .mcu-card:nth-child(6) { --i: 5; } .mcu-card:nth-child(7) { --i: 6; }
+.mcu-card:hover, .mcu-card:focus-within, .pp-foot #mcu-lock-now:hover, .pp-foot #mcu-lock-now:focus-visible { background-size: 100% 100%; color: var(--lo); }
+.mcu-card-open { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; height: 100%; padding: var(--s3); outline-offset: -4px; }
+.mcu-card-open:active { transform: translateY(1px); }
+.mcu-card:focus-within .mcu-card-open:focus-visible, .mcu-card:focus-within .sw input:focus-visible + .track { outline-color: var(--lo); }
+.mcu-card-ic, .pp-foot #mcu-lock-now .ic { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-round); background: var(--lc); color: var(--lo); margin-bottom: auto; transition: transform var(--dur-2) var(--ease-snap); }
+.mcu-card-ic .ic { width: 16px; height: 16px; stroke-width: 2; }
+.mcu-card:hover .mcu-card-ic, .mcu-card:focus-within .mcu-card-ic, .pp-foot #mcu-lock-now:hover .ic, .pp-foot #mcu-lock-now:focus-visible .ic { background: var(--lo); color: var(--lc); transform: scale(1.1) rotate(-8deg); }
+.mcu-card-text { display: flex; flex-direction: column; gap: 2px; max-width: 100%; }
+.mcu-card-name { font-size: var(--t-md); letter-spacing: -.02em; margin-top: var(--s3); }
+.mcu-card-status { min-height: 0; font: 400 11px/1.4 var(--f-mono); color: var(--ink-2); transition: color var(--dur-1); }
+.mcu-card:hover .mcu-card-status, .mcu-card:focus-within .mcu-card-status { color: var(--lo); }
+.mcu-card .sw { position: absolute; top: var(--s3); right: var(--s3); }
+.mcu-card:hover .sw .track, .mcu-card:focus-within .sw .track { border-color: var(--lo); }
+.mcu-card:hover .sw .knob, .mcu-card:focus-within .sw .knob { background: var(--lo); }
+.mcu-card:hover .sw input:checked + .track, .mcu-card:focus-within .sw input:checked + .track { background: var(--lo); }
+.mcu-card:hover .sw input:checked + .track .knob, .mcu-card:focus-within .sw input:checked + .track .knob { background: var(--lc); }
+.mcu-card.off .mcu-card-open { opacity: 1; }
+.mcu-card.off .mcu-card-ic { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3); color: var(--ink-3); }
+.mcu-card:hover.off .mcu-card-ic, .mcu-card.off:focus-within .mcu-card-ic { background: var(--lo); color: var(--lc); }
+.mcu-card.off .mcu-card-name, .mcu-card.off .mcu-card-status { color: var(--ink-3); }
+.mcu-card.off:hover .mcu-card-name, .mcu-card.off:hover .mcu-card-status, .mcu-card.off:focus-within .mcu-card-name, .mcu-card.off:focus-within .mcu-card-status { color: var(--lo); }
+.mcu-card-go { position: absolute; right: var(--s3); bottom: var(--s3); opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-track); }
+.mcu-card-go path { d: path("M13 5l7 7-7 7M20 12H4"); }
+.mcu-card:hover .mcu-card-go, .mcu-card:focus-within .mcu-card-go { opacity: 1; transform: none; }
+
+/* the footer's lock button is the grid's last tile: ink floods in on hover */
+#mcu-open-tabs { display: none; }
+.pp-foot #mcu-lock-now { --lc: var(--ink); --lo: var(--paper); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; min-height: 108px; padding: var(--s3); border-width: 0 0 1px; border-style: solid; border-color: var(--hair-2); border-radius: 0; font-size: var(--t-md); font-weight: 700; letter-spacing: -.02em; white-space: normal; text-align: left; outline-offset: -4px; }
+.pp-foot #mcu-lock-now:active { transform: translateY(1px); }
+.pp-foot #mcu-lock-now:focus-visible { outline-color: var(--lo); }
+.pp-foot #mcu-lock-now .ic { box-sizing: content-box; width: 16px; height: 16px; padding: 8px; stroke-width: 2; }
+.pp-foot #mcu-lock-now span { margin-top: var(--s3); }
+.pp-keys { font: 400 11px/1.4 var(--f-mono); letter-spacing: 0; font-weight: 400; color: var(--ink-2); transition: color var(--dur-1); }
+.pp-foot #mcu-lock-now:hover .pp-keys, .pp-foot #mcu-lock-now:focus-visible .pp-keys { color: var(--lo); }
+.pp-foot #mcu-lock-now::after { content: ""; position: absolute; right: var(--s3); bottom: var(--s3); width: 18px; height: 18px; background: currentColor; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-track);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M13 5l7 7-7 7M20 12H4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M13 5l7 7-7 7M20 12H4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pp-foot #mcu-lock-now:hover::after, .pp-foot #mcu-lock-now:focus-visible::after { opacity: 1; transform: none; }
+
+/* ---------- panel: band, then the body ---------- */
+.ph { display: flex; align-items: center; gap: var(--s2); height: 56px; padding: 0 var(--s3) 0 52px; background: var(--lc); color: var(--lo); flex: none; }
+.ph b { flex: 1; font-size: var(--t-lg); letter-spacing: var(--tight); }
+.ph .sw .track { border-color: var(--lo); }
+.ph .sw .knob { background: var(--lo); }
+.ph .sw input:checked + .track { background: var(--lo); }
+.ph .sw input:checked + .track .knob { background: var(--lc); }
+.ph .sw input:focus-visible + .track { outline-color: var(--lo); }
+.mcu-panel-root { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s3); }
+.mcu-panel-root > * { flex: none; animation: in-up var(--dur-3) var(--ease-track) both; animation-delay: calc(var(--i, 0) * 50ms + 140ms); }
+.mcu-panel-root > .foot, .mcu-panel-root > .pp-last { margin-top: auto; }
+
+/* ---------- shared panel pieces ---------- */
+.lbl-sm { display: block; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+.mcu-msg { margin: 0; font-size: var(--t-xs); color: var(--bad); }
+.mcu-msg:empty { display: none; }
+.mcu-status { min-height: 0; margin: 0; font-size: var(--t-xs); color: var(--ink-2); }
+.mcu-status:empty { display: none; }
+.mcu-off { margin: auto; display: grid; justify-items: center; text-align: center; padding: var(--s5); font-size: var(--t-sm); color: var(--ink-2); }
+.mcu-off .ic { box-sizing: content-box; width: 22px; height: 22px; padding: 13px; border-radius: var(--r-round); box-shadow: inset 0 0 0 1.5px var(--ink-3); color: var(--ink-3); stroke-width: 2; }
+.mcu-off p { margin: var(--s3) 0 var(--s1); font-size: var(--t-lg); font-weight: 700; color: var(--ink); }
+.select-wrap { position: relative; }
+.select-wrap select { appearance: none; width: 100%; min-height: 40px; padding: 0 28px 0 var(--s1); border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; outline: 0; cursor: pointer; transition: box-shadow var(--dur-2), background var(--dur-2); }
+.select-wrap select:hover { background-color: var(--hair); }
+.select-wrap select:focus-visible { box-shadow: 0 3px 0 var(--ink); background-color: var(--card); }
+.select-wrap select:disabled { opacity: .5; cursor: not-allowed; }
+.select-wrap select option, .select-wrap select optgroup { background: var(--card); color: var(--ink); }
+.select-wrap .ic { position: absolute; right: 8px; top: 12px; width: 16px; height: 16px; pointer-events: none; }
+.input { width: 100%; min-height: 40px; padding: 0 var(--s1); border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; outline: 0; transition: box-shadow var(--dur-2), background var(--dur-2); }
+.input::placeholder { color: var(--ink-3); opacity: 1; }
+.input:hover { background: var(--hair); }
+.input:focus-visible { box-shadow: 0 3px 0 var(--ink); background: var(--card); }
+
+/* big action rows: a flat button that fills with ink from the left (the mockup's .act); the line-colour row is the main one */
+.mcu-panel-root .btn.block:not(.sm) { display: grid; grid-template-columns: auto 1fr auto; justify-content: stretch; gap: var(--s3); width: 100%; min-height: 0; padding: 10px var(--s2); border: 0; border-bottom: 1px solid var(--hair-2); font-size: var(--t-sm); font-weight: 700; text-align: left; white-space: normal; background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), padding var(--dur-2) var(--ease-track), transform var(--dur-1); }
+.mcu-panel-root .btn.block:not(.sm)::after { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mcu-panel-root .btn.block:not(.sm):hover, .mcu-panel-root .btn.block:not(.sm):focus-visible { background-size: 100% 100%; color: var(--paper); padding-left: var(--s3); }
+.mcu-panel-root .btn.block:not(.sm):focus-visible { outline-offset: -3px; outline-color: var(--paper); }
+.mcu-panel-root .btn.block:not(.sm):active { transform: translateY(1px); }
+.mcu-panel-root .btn.block:not(.sm).primary { background-color: var(--lc); color: var(--lo); border-bottom-color: transparent; }
+.mcu-panel-root .btn.block:not(.sm).primary:hover, .mcu-panel-root .btn.block:not(.sm).primary:focus-visible { color: var(--paper); }
+.mcu-panel-root .btn.block:not(.sm)[disabled] { opacity: .5; pointer-events: none; }
+.mcu-panel-root .btn span { overflow: hidden; text-overflow: ellipsis; }
+.mcu-panel-root .btn.done-state { background-color: var(--good); color: var(--w); }
+/* the page a panel acts on: favicon tile, name, one grey line under it */
+.cur-tab, .tr-page, .nt-page { display: flex; align-items: center; gap: var(--s3); }
+.cur-tab .grow, .tr-page .grow, .nt-page .grow, .un-page .grow { flex: 1; min-width: 0; }
+.cur-tab b, .tr-page b, .nt-page b, .un-page b { display: block; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cur-tab span:not(.fav), .tr-page span:not(.fav), .nt-page span:not(.fav), .un-page span:not(.fav) { display: block; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cur-tab .fav, .tr-page .fav, .nt-page .fav, .un-page .fav { width: 32px; height: 32px; font-size: 15px; }
+/* outlined buttons that stay buttons (the mockup's .btn.block) */
+.mcu-panel-root .btn.block.sm { min-height: 40px; }
+/* footer links: the mockup draws these as underlined links */
+#tr-settings, #ab-settings, #lock-settings, #nt-manage, #nt-clear { display: inline-flex; justify-content: flex-start; width: auto; min-height: 0; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; font-weight: 600; font-size: var(--t-sm); transition: text-underline-offset var(--dur-1), background var(--dur-1); }
+#tr-settings:hover, #ab-settings:hover, #lock-settings:hover, #nt-manage:hover, #nt-clear:hover { background: var(--hair); color: inherit; text-underline-offset: 6px; }
+#tr-settings .ic, #ab-settings .ic, #lock-settings .ic, #nt-manage .ic, #nt-clear .ic { display: none; }
+#tr-settings, #ab-settings, #lock-settings { margin-top: auto; align-self: flex-start; }
+
+/* checkbox (shared DOM: label.check > input + span.box) */
+.check { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; }
+.check .box { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border: 1.5px solid currentColor; transition: background var(--dur-1); }
+.check .box::after { content: ""; width: 9px; height: 5px; border: solid var(--paper); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform var(--dur-2) var(--ease-snap); }
+.check input:checked + .box { background: var(--ink); }
+.check input:checked + .box::after { transform: rotate(-45deg) scale(1); }
+.check input:focus-visible + .box { outline: 3px solid var(--ink); outline-offset: 2px; }
+.check:hover .box { background: var(--hair); }
+.check:hover input:checked + .box { background: var(--ink-2); }
+.select-wrap select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%); background-size: 6px 6px; background-position: calc(100% - 14px) 17px, calc(100% - 8px) 17px; background-repeat: no-repeat; }
+.select-wrap .ic { display: none; }

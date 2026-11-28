@@ -1,0 +1,60 @@
+/* "Jalur" tokens (from docs/redesign/2026-11-15/mcu.css). Light "Siang" is data-ui="light", dark "Malam" is data-ui="dark". */
+@font-face { font-family: "Jakarta"; src: url(/ui/fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JBMono"; src: url(/ui/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+
+:root[data-style="jalur"] {
+  /* constants */
+  --k: #14161A; --w: #FBFAF7;
+  /* surface + ink: light "Siang" */
+  --paper: #F1F0EC; --paper-2: #E6E5E0; --card: #FBFAF7;
+  --ink: #14161A; --ink-2: #454A52; --ink-3: #5F646D;
+  --hair: rgba(20, 22, 26, .16); --hair-2: rgba(20, 22, 26, .34);
+  --inv: #14161A; --on-inv: #F1F0EC; --on-inv-2: #B9BCC2; --inv-hair: rgba(241, 240, 236, .2);
+  --bad: #B8261A; --good: #14713C; --scrim: rgba(20, 22, 26, .5);
+  /* module lines: fill + the text colour that sits on it (all pairs >= 4.5:1) */
+  --l-tabs: #E4472B; --on-tabs: #14161A;
+  --l-translate: #2B62D9; --on-translate: #FFFFFF;
+  --l-adblock: #1F9D55; --on-adblock: #14161A;
+  --l-notes: #F2B705; --on-notes: #14161A;
+  --l-shot: #C7307F; --on-shot: #FFFFFF;
+  --l-lock: var(--ink); --on-lock: var(--paper);
+  --l-unlock: #0F9BA8; --on-unlock: #14161A;
+  --accent: var(--l-tabs); --on-accent: #14161A;
+  /* type */
+  --f-ui: "Jakarta", system-ui, "Segoe UI", sans-serif;
+  --f-mono: "JBMono", ui-monospace, Consolas, monospace;
+  --t-xs: 12px; --t-sm: 13px; --t-md: 15px; --t-lg: 18px; --t-xl: 24px; --t-2xl: 36px; --t-3xl: 56px; --t-4xl: 104px;
+  --tight: -.035em;
+  /* space (4px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  /* shape: square by default, round only for line roundels */
+  --r0: 0; --r1: 2px; --r-round: 999px; --rule: 3px;
+  /* motion: things travel along a track, then stop dead */
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms; --dur-4: 720ms;
+  --ease-track: cubic-bezier(.2, .8, .2, 1); --ease-leave: cubic-bezier(.6, 0, .9, .3); --ease-snap: cubic-bezier(.3, 1.5, .5, 1);
+  /* accent swatches in Settings (ACCENT ids) */
+  --sinyal: var(--l-tabs); --rel: var(--l-translate); --rambu: var(--l-notes);
+  color-scheme: light;
+}
+:root[data-style="jalur"][data-ui="dark"] {
+  --paper: #131416; --paper-2: #1C1E21; --card: #212327;
+  --ink: #F1F0EC; --ink-2: #C3C6CB; --ink-3: #9CA0A8;
+  --hair: rgba(241, 240, 236, .17); --hair-2: rgba(241, 240, 236, .36);
+  --inv: #F1F0EC; --on-inv: #14161A; --on-inv-2: #454A52; --inv-hair: rgba(20, 22, 26, .2);
+  --bad: #FF8475; --good: #58CF8B; --scrim: rgba(0, 0, 0, .62);
+  --l-translate: #4C82F5; --on-translate: #14161A;
+  --l-shot: #E55CA4; --on-shot: #14161A;
+  color-scheme: dark;
+}
+:root[data-style="jalur"][data-accent="rel"] { --accent: var(--l-translate); --on-accent: var(--on-translate); }
+:root[data-style="jalur"][data-accent="rambu"] { --accent: var(--l-notes); --on-accent: #14161A; }
+[data-line="tabs"] { --lc: var(--l-tabs); --lo: var(--on-tabs); }
+[data-line="translate"] { --lc: var(--l-translate); --lo: var(--on-translate); }
+[data-line="adblock"] { --lc: var(--l-adblock); --lo: var(--on-adblock); }
+[data-line="notes"] { --lc: var(--l-notes); --lo: var(--on-notes); }
+[data-line="shot"] { --lc: var(--l-shot); --lo: var(--on-shot); }
+[data-line="lock"] { --lc: var(--l-lock); --lo: var(--on-lock); }
+[data-line="unlock"] { --lc: var(--l-unlock); --lo: var(--on-unlock); }
+
+/* motion: balanced shortens the long durations; minimal and prefers-reduced-motion shorten every animation (components.css) */
+:root[data-style="jalur"][data-motion="balanced"] { --dur-3: 260ms; --dur-4: 360ms; }

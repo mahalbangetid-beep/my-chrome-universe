@@ -1,0 +1,24 @@
+/* Jalur: Sticky notes panel. Rows of the page's notes carry a 6px bar in the note's colour. */
+.nt-page { order: 0; }
+#nt-new { order: 1; border-top: 1.5px solid var(--ink); }
+.nt-pair:has(#nt-hide) { order: 2; }
+#nt-msg { order: 3; }
+.nt-info { order: 3; }
+.nt-list-wrap { order: 4; gap: 0; }
+.nt-pair:has(#nt-clear) { order: 5; margin-top: auto; justify-content: space-between; }
+.nt-pair { display: flex; gap: var(--s2); }
+.nt-pair:has(#nt-hide) .btn.sm { flex: 1; }
+#nt-clear, #nt-manage { flex: none; }
+#nt-clear { margin-right: auto; }
+#nt-clear { color: var(--bad); }
+#nt-clear[disabled] { opacity: .5; }
+#nt-clear.armed { font-weight: 700; }
+.nt-list-wrap .lbl-sm { padding: var(--s2) 0; border-bottom: 1.5px solid var(--ink); font-size: var(--t-sm); font-weight: 700; color: var(--ink); }
+.nt-list { display: block; max-height: none; overflow: visible; margin: 0; padding: 0; }
+.nt-item { display: grid; grid-template-columns: 6px 1fr auto auto; gap: var(--s2); align-items: center; width: 100%; padding: var(--s2) 0; border-bottom: 1px solid var(--hair); font-size: var(--t-sm); text-align: left; transition: background var(--dur-1); }
+.nt-item:hover { background: var(--hair); }
+.nt-dot { align-self: stretch; width: auto; height: auto; background: var(--c); }
+.nt-text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nt-text.empty { color: var(--ink-3); }
+.nt-pin { display: flex; }
+.nt-when { font: 400 11px/1 var(--f-mono); color: var(--ink-3); }

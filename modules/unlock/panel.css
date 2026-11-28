@@ -1,0 +1,7 @@
+/* Right-click unlock panel inside the toolbar popup. */
+.un-page { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ion) 24%, transparent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--ion) 11%, transparent), color-mix(in srgb, var(--ion) 2%, transparent)); }
+.un-page .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.un-page b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.un-page span:not(.fav) { font-size: 12px; color: var(--ion-text); font-weight: 600; }
+.un-foot { margin: 0; font-size: 12px; color: var(--faint); }

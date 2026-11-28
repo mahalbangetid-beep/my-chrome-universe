@@ -1,0 +1,27 @@
+/* Screenshot panel inside the toolbar popup (loaded while the panel is open). */
+.sh-mode { --c: var(--solar); all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); background: linear-gradient(120deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%);
+  transition: transform 450ms var(--spring), border-color var(--d2), box-shadow var(--d2); }
+.sh-mode.visible { --c: var(--ion); } .sh-mode.full { --c: var(--nebula); }
+.sh-mode:hover:not(:disabled), .sh-mode:focus-visible { transform: translateY(-3px) scale(1.015); border-color: color-mix(in srgb, var(--c) 60%, var(--line)); box-shadow: 0 14px 36px -14px var(--c); }
+.sh-mode:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.sh-mode:active:not(:disabled) { transform: scale(.97); transition-duration: 100ms; }
+.sh-mode:disabled { opacity: .45; cursor: default; }
+.sh-mode::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .12) 50%, transparent 70%); transform: translateX(-120%); transition: transform 700ms var(--ease-out); pointer-events: none; }
+.sh-mode:hover:not(:disabled)::after { transform: translateX(120%); }
+.sh-ic { width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); transition: transform 500ms var(--spring), box-shadow var(--d2); }
+.sh-mode:hover:not(:disabled) .sh-ic { transform: rotate(-8deg) scale(1.1); box-shadow: 0 0 24px -4px var(--c); }
+.sh-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sh-ic .dash { stroke-dasharray: 3 3; animation: sh-ants 1s linear infinite; }
+@keyframes sh-ants { to { stroke-dashoffset: -12; } }
+.sh-mode:hover .scroll { animation: sh-scroll 1s var(--ease-out) infinite; }
+@keyframes sh-scroll { 50% { transform: translateY(3px); } }
+.sh-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sh-t b { font-size: 14px; color: var(--star); }
+.sh-t span { font-size: 12px; color: var(--dust); }
+.sh-mode kbd { font: 500 11px var(--f-mono); color: var(--dust); padding: 3px 7px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 7px; }
+.sh-ripple { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--c) 45%, transparent); transform: scale(0); animation: sh-ripple 600ms var(--ease-out) forwards; pointer-events: none; }
+@keyframes sh-ripple { to { transform: scale(4); opacity: 0; } }
+.sh-foot { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 12px; color: var(--faint); }
+.sh-foot .ic { width: 14px; height: 14px; }
+.sh-foot b { color: var(--dust); }

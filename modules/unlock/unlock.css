@@ -1,0 +1,2 @@
+/* Right-click unlock: text can be selected again where a site turned selection off with CSS. */
+:where(body *):not(input, textarea, select, button, [contenteditable], [role=button], [role=slider], [draggable=true]) { -webkit-user-select: text !important; user-select: text !important; }

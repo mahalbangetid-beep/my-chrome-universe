@@ -1,0 +1,103 @@
+/* Jalur: screenshot editor (docs/redesign/2026-11-15/editor.html). The picture owns the page: the tools are one strip in the
+   header (modules/shot/layout.js moves the rail there), the options and the two exports an inverted bar under it. The mockup's
+   editor colour set and Crop shortcut are not drawn: the real page's own colours and keys stay. */
+body { overflow: hidden; }
+
+.ed { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; background: var(--paper-2); }
+.ed-main { display: contents; }
+
+/* header: id | tools | history */
+.ed-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s4); padding: 0 var(--s4); height: 60px; background: var(--paper); border-bottom: var(--rule) solid var(--ink); animation: fromtop var(--dur-3) var(--ease-track) both; }
+@keyframes fromtop { from { transform: translateY(-100%); } }
+@keyframes frombot { from { transform: translateY(100%); } }
+.ed-id { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.ed-id::before { content: "MCU"; display: inline-grid; place-items: center; height: 28px; padding: 0 8px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--f-mono); }
+.ed-logo { display: none; }
+.ed-top h1 { font-size: var(--t-md); line-height: 1.5; letter-spacing: -.02em; white-space: nowrap; }
+.ed-top small { font: 400 var(--t-xs)/1 var(--f-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-linecap: square; stroke-linejoin: miter; }
+svg.i:not([stroke-width]) { stroke-width: 1.8; }
+.ed-rail { display: flex; border: 1.5px solid var(--ink); }
+.ed-rail .sp { display: none; }
+.ed-rail .ed-tool { position: relative; display: grid; place-items: center; width: 44px; height: 40px; color: var(--ink); transition: background var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.ed-rail .ed-tool + .ed-tool { border-left: 1px solid var(--hair-2); }
+.ed-rail .ed-tool svg.i { transition: transform var(--dur-2) var(--ease-snap); }
+.ed-rail .ed-tool:hover, .ed-rail .ed-tool[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ed-rail .ed-tool:hover svg.i { transform: scale(1.15); }
+.ed-rail .ed-tool:active { transform: translateY(1px); }
+.ed-rail .ed-tool:focus-visible { outline-offset: 2px; z-index: 2; }
+/* the tip span stays as the key's corner label (kbd); its text is read by the aria-label, the tooltip is data-tip */
+.ed-rail .tip { position: absolute; inset: 0; font-size: 0; pointer-events: none; }
+.ed-rail .tip kbd { position: absolute; right: 3px; bottom: 1px; font: 500 9px/1.4 var(--f-mono); opacity: .7; }
+.ed-rail .ed-tool::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translate(-50%, -4px); padding: 2px 8px; background: var(--k); color: #F1F0EC; font: 500 11px/1.6 var(--f-mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-track); z-index: 5; }
+.ed-rail .ed-tool:hover::after, .ed-rail .ed-tool:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* Urungkan / Ulangi: quiet small buttons with their label */
+.ed-r { display: flex; justify-content: flex-end; gap: var(--s1); }
+.ed-r .ed-tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 32px; padding: 0 var(--s3); border: 1.5px solid transparent; font-weight: 600; font-size: var(--t-sm); white-space: nowrap;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), transform var(--dur-1); }
+.ed-r .ed-tool:hover { background-size: 100% 100%; color: var(--paper); }
+.ed-r .ed-tool:active { transform: translateY(1px); }
+.ed-r .ed-tool:disabled { opacity: .5; pointer-events: none; }
+.ed-r .ed-tool svg.i { width: 16px; height: 16px; }
+.ed-r .tip { display: contents; }
+.ed-r .tip kbd { display: none; }
+
+/* the picture on a ruled bench */
+.ed-stage { display: grid; place-items: center; overflow: auto; padding: var(--s6); background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px); background-size: 24px 24px; }
+.ed-shot { position: relative; flex: none; overflow: hidden; line-height: 0; outline: 1.5px solid var(--ink); box-shadow: 10px 10px 0 var(--hair-2); animation: in-up var(--dur-4) var(--ease-track) both; animation-delay: 120ms; }
+.ed-shot canvas { display: block; max-width: calc(100vw - 2 * var(--s6)); max-height: calc(100vh - 60px - 64px - 2 * var(--s6)); cursor: crosshair; }
+.ed-shot canvas.move { cursor: move; }
+.ed-text { position: absolute; z-index: 3; min-width: 120px; padding: 2px 4px; border: 1.5px dashed var(--k); background: rgba(255, 255, 255, .85); color: var(--k); font: 700 18px/1.2 var(--f-ui); outline: 0; }
+
+/* options bar: inverted, under the picture */
+.ed-side { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s5); min-height: 64px; padding: 0 var(--s4); background: var(--inv); color: var(--on-inv); animation: frombot var(--dur-3) var(--ease-track) both; }
+.ed-side :focus-visible { outline-color: var(--on-inv); }
+.ed-side section { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-xs); font-weight: 600; }
+.ed-side h2 { font-size: inherit; font-weight: 600; letter-spacing: normal; line-height: inherit; }
+.ed-row { display: flex; gap: 4px; }
+.ed-sw { display: block; width: 26px; height: 26px; background: var(--c); border: 1.5px solid var(--on-inv); transition: transform var(--dur-2) var(--ease-snap); }
+.ed-sw:hover { transform: translateY(-3px); }
+.ed-sw[aria-pressed="true"] { transform: translateY(-5px); box-shadow: 0 5px 0 var(--on-inv); }
+.ed-range { width: 130px; }
+input[type="range"].ed-range::-webkit-slider-runnable-track { background: var(--on-inv); }
+input[type="range"].ed-range::-webkit-slider-thumb { background: var(--inv); border-color: var(--on-inv); }
+input[type="range"].ed-range:hover::-webkit-slider-thumb { background: var(--accent); }
+.ed-wv { font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ed-fmt { display: inline-flex; border: 1.5px solid var(--on-inv); }
+.ed-fmt button { min-height: 34px; padding: 0 var(--s3); font-size: var(--t-sm); font-weight: 600; transition: background var(--dur-2), color var(--dur-1); }
+.ed-fmt button + button { border-left: 1.5px solid var(--on-inv); }
+.ed-fmt button:hover { background: var(--inv-hair); }
+.ed-fmt button[aria-pressed="true"] { background: var(--on-inv); color: var(--inv); }
+.ed-fmt button:active { transform: translateY(1px); }
+.ed-hint { flex: 1; min-width: 160px; font-size: var(--t-xs); color: var(--on-inv-2); }
+.ed-grow { display: none; }
+
+/* Salin / Unduh (and Tutup tab): the shared button, here as .ed-act */
+.ed-act { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 40px; padding: 0 var(--s4); border: 1.5px solid var(--ink); font-weight: 600; font-size: var(--t-sm); white-space: nowrap;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), transform var(--dur-1), border-color var(--dur-1); }
+.ed-act:hover { background-size: 100% 100%; color: var(--paper); }
+.ed-act:active { transform: translateY(1px); }
+.ed-act.dl { background-color: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ed-act.dl:hover { color: var(--paper); border-color: var(--ink); }
+.ed-act svg.i { width: 16px; height: 16px; }
+.ed-ripple { display: none; }
+.ed-side .ed-act { border-color: var(--on-inv); background-image: linear-gradient(var(--on-inv), var(--on-inv)); }
+.ed-side .ed-act:hover { color: var(--inv); }
+.ed-side .ed-act.dl { border-color: var(--accent); }
+.ed-side .ed-act.dl:hover { border-color: var(--on-inv); color: var(--inv); }
+
+/* the picture is gone */
+.ed-empty { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: var(--s3); padding: var(--s6); background: var(--paper); }
+.ed-empty::before { content: "MCU"; display: inline-grid; place-items: center; height: 28px; padding: 0 8px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--f-mono); }
+.ed-empty::before, .ed-empty > :not(img) { animation: in-up var(--dur-3) var(--ease-track) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.ed-empty h1 { --i: 1; font-size: clamp(36px, 6vw, 72px); max-width: 12ch; }
+.ed-empty p { --i: 2; color: var(--ink-2); }
+.ed-empty .ed-act { --i: 3; }
+
+/* toast: an inverted slip above the bar */
+.ed-toast { position: fixed; left: 50%; bottom: 84px; z-index: 90; display: flex; align-items: center; padding: 10px var(--s4); background: var(--inv); color: var(--on-inv); font-size: var(--t-sm); font-weight: 600; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 160%); transition: transform var(--dur-2) var(--ease-leave), opacity var(--dur-2), visibility 0s var(--dur-2); }
+.ed-toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: transform var(--dur-3) var(--ease-track), opacity var(--dur-1), visibility 0s; }
+.ed-toast b { display: none; }

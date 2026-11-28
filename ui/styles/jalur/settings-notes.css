@@ -1,0 +1,26 @@
+/* Jalur: Sticky notes settings (the mockup's .lst rows and swatches). Loaded with the options sheet. */
+.nt-swatches { flex-wrap: wrap; }
+.nt-search { position: relative; margin: var(--s3) 0 var(--s2); }
+.nt-search .ic { position: absolute; left: 6px; top: 11px; width: 18px; height: 18px; pointer-events: none; }
+.nt-search .input { width: 100%; padding-left: 34px; }
+.nt-pages { display: block; border-top: 1px solid var(--hair-2); }
+.nt-page-row { border-bottom: 1px solid var(--hair); transition: background var(--dur-1); }
+.nt-page-row:hover { background: var(--card); }
+.nt-page-main { display: flex; align-items: center; gap: var(--s3); padding: 6px 4px; font-size: var(--t-sm); }
+.nt-page-text { flex: 1; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-page-text b { font-weight: 400; }
+.nt-page-text span { margin-left: var(--s2); font: 400 var(--t-xs) var(--f-mono); color: var(--ink-3); }
+.nt-page-text:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.nt-page-row .pill { font: 500 var(--t-xs)/1 var(--f-mono); padding: 3px 6px; background: var(--ink); color: var(--paper); }
+.nt-day { flex: none; min-width: 84px; text-align: right; font: 400 var(--t-xs) var(--f-mono); color: var(--ink-3); }
+.nt-sub { display: none; flex-direction: column; gap: 0; padding: 0 4px var(--s2) 34px; }
+.nt-page-row.open .nt-sub { display: flex; animation: in-up var(--dur-3) var(--ease-track); }
+.nt-sub li { display: flex; align-items: flex-start; gap: var(--s3); padding: 6px var(--s2); border-left: 3px solid var(--c); border-bottom: 1px solid var(--hair); font-size: var(--t-sm); }
+.nt-sub-text { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nt-sub-text.empty { color: var(--ink-3); }
+.nt-sub-when { flex: none; font: 400 var(--t-xs) var(--f-mono); color: var(--ink-3); }
+.nt-del:hover { color: var(--paper); }
+#nt-more { margin-top: var(--s2); }
+#nt-more[hidden], #nt-empty[hidden] { display: none; }
+#nt-empty { padding: 6px 4px; font-size: var(--t-sm); color: var(--ink-3); }
+@media (max-width: 640px) { .nt-day { display: none; } .nt-sub { padding-left: 4px; } .nt-sub li { flex-wrap: wrap; } }

@@ -1,0 +1,5 @@
+/* Jalur: right-click unlock panel. State box with the site, then the on/off button, then the explanation as a note. */
+.un-page { order: 0; display: flex; align-items: center; gap: var(--s3); padding: var(--s3); border: 1.5px solid var(--ink); }
+#un-toggle { order: 1; }
+#un-msg { order: 2; }
+.un-foot { order: 3; padding: var(--s2) var(--s3); border-left: var(--rule) solid var(--lc); background: var(--paper-2); font-size: var(--t-xs); color: var(--ink-2); }

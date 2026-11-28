@@ -1,0 +1,20 @@
+/* Jalur: Ad Blocker panel. The hero becomes the mockup's three-cell counter (this page, total, rules) with the
+   site switch on its own row beneath; the ring graphic is not part of Jalur. */
+.ab-hero { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: stretch; }
+.ab-hero .grow, .stats2 { display: contents; }
+.ring-stat, .stats2 > div { grid-row: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--s2); border: solid var(--ink); border-width: 1.5px 0; min-width: 0; }
+.ring-stat { border-left-width: 1.5px; position: static; width: auto; height: auto; }
+.stats2 > div { border-left: 1px solid var(--hair-2); }
+.stats2 > div:last-child { border-right-width: 1.5px; }
+.ring-stat svg { display: none; }
+.ring-stat > div { display: flex; flex-direction: column; }
+.ring-stat b, .stats2 dd { display: block; margin: 0; font: 500 var(--t-xl)/1.1 var(--f-mono); letter-spacing: -.04em; overflow: hidden; text-overflow: ellipsis; }
+.ring-stat span, .stats2 dt { font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.site-row { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: var(--s3); margin-top: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--hair); font-size: var(--t-sm); }
+.site-row .fav { display: none; }
+.site-row .grow2 { flex: 1; min-width: 0; }
+.site-row .grow2 b { display: block; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-row .grow2 span { display: block; font-size: var(--t-xs); color: var(--ink-2); }
+.ab-unsupported { grid-column: 1 / -1; margin-top: var(--s3); font-size: var(--t-xs); color: var(--ink-2); }
+#pick { border-top: 1.5px solid var(--ink); }
+#pause { margin-top: calc(-1 * var(--s3)); }

@@ -1,0 +1,26 @@
+/* Jalur: Screenshot panel. The three modes are action rows; "Pilih area" is the main one. */
+.sh-mode { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); width: 100%; padding: 10px var(--s2); border-bottom: 1px solid var(--hair-2); text-align: left;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), padding var(--dur-2) var(--ease-track), transform var(--dur-1); }
+.sh-mode.area { border-top: 1.5px solid var(--ink); background-color: var(--lc); color: var(--lo); border-bottom-color: transparent; }
+.sh-mode:hover:not(:disabled), .sh-mode:focus-visible { background-size: 100% 100%; color: var(--paper); padding-left: var(--s3); }
+.sh-mode:focus-visible { outline-offset: -3px; outline-color: var(--paper); }
+.sh-mode:active:not(:disabled) { transform: translateY(1px); }
+.sh-mode:disabled { opacity: .5; pointer-events: none; }
+.sh-mode:not(:has(kbd))::after { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sh-ic { display: grid; place-items: center; }
+.sh-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }
+.sh-ic .dash { stroke-dasharray: none; animation: none; }
+.sh-t { min-width: 0; display: block; }
+.sh-t b { display: block; font-size: var(--t-sm); color: inherit; }
+.sh-t span { display: block; font-size: var(--t-xs); color: var(--ink-2); transition: color var(--dur-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-mode.area .sh-t span { color: var(--lo); }
+.sh-mode:hover .sh-t span, .sh-mode:focus-visible .sh-t span { color: var(--on-inv-2); }
+.sh-mode kbd { padding: 1px 6px; border: 1px solid currentColor; font: 500 11px/1.5 var(--f-mono); white-space: nowrap; color: inherit; }
+.sh-ripple { display: none; }
+.sh-foot { margin: 0; display: block; padding: var(--s2) var(--s3); border-left: var(--rule) solid var(--lc); background: var(--paper-2); font-size: var(--t-xs); color: var(--ink-2); }
+.sh-foot .ic { display: none; }
+.sh-foot b { color: inherit; }
+.sh-mode { margin-bottom: 0; }
+.mcu-panel-root:has(.sh-mode) { gap: 0; }
+.mcu-panel-root:has(.sh-mode) > .mcu-msg:not(:empty) { margin-top: var(--s3); }
+.mcu-panel-root:has(.sh-mode) > .sh-foot { margin-top: var(--s3); }

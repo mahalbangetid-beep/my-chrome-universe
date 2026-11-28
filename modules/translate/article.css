@@ -1,0 +1,20 @@
+/* "Lihat asli" button on translated articles (article.js). all: initial keeps the site's CSS out. */
+.tr-art { all: initial; position: fixed; right: 16px; bottom: 16px; z-index: 2147483646; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: #131a35; color: #eef1ff; border: 1px solid #434b6e; font: 500 13px/1.2 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.tr-art[hidden] { display: none; }
+.tr-art:hover { background: #1b2139; }
+.tr-art:focus-visible { outline: 2px solid #6cb4ff; outline-offset: 2px; }
+/* Translation under an X post (the post itself is left untouched). */
+.tr-x { margin-top: 6px; padding: 6px 0 0 10px; border-left: 2px solid #6cb4ff; color: inherit; font: inherit; white-space: pre-wrap; opacity: .9; }
+.tr-x[hidden] { display: none; }
+.tr-xwrap { margin-top: 4px; position: relative; z-index: 1; }
+.tr-xbtn { all: unset; pointer-events: auto; cursor: pointer; color: #1d9bf0; font: 500 13px/1.6 system-ui, sans-serif; }
+.tr-xbtn:hover { text-decoration: underline; }
+.tr-xbtn:focus-visible { outline: 2px solid #1d9bf0; outline-offset: 2px; border-radius: 2px; }
+/* WhatsApp "Ubah ke Inggris": an icon button in the compose row, beside the emoji / sticker button. */
+.tr-wa { all: unset; pointer-events: auto; flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: inherit; opacity: .75; }
+.tr-wa:hover { opacity: 1; background: rgba(127, 127, 127, .15); }
+.tr-wa:focus-visible { outline: 2px solid #25d366; outline-offset: 2px; }
+.tr-wa svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tr-wa[data-state="busy"] { cursor: progress; opacity: .4; }
+.tr-wa[data-state="fail"] { color: #e5534b; opacity: 1; }
+.tr-xbtn:disabled { cursor: default; color: #71767b; text-decoration: none; }

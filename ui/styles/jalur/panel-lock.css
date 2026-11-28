@@ -1,0 +1,24 @@
+/* Jalur: Browser Lock panel. State box, the lock row, facts as rows, the password form, the settings link. */
+.lock-hero { order: 0; display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: center; justify-items: start; text-align: left; padding: var(--s3); border: 1.5px solid var(--ink); }
+.lock-hero svg.big { grid-row: 1 / 3; box-sizing: content-box; width: 22px; height: 22px; padding: 13px; border-radius: var(--r-round); background: var(--lc); color: var(--lo); stroke-width: 2; transition: transform var(--dur-2) var(--ease-snap); }
+/* the padlock is drawn open, like the mockup's unlock icon, and closes when "Kunci sekarang" is pressed */
+.lock-hero svg.big rect { x: 5px; y: 11px; width: 14px; height: 10px; rx: 0; }
+.lock-hero svg.big circle { display: none; }
+.lock-hero .shackle { transform: none; d: path("M8 11V7a4 4 0 0 1 7.6-1.8"); transition: d var(--dur-3) var(--ease-track); }
+.lock-hero.locking .shackle { d: path("M8 11V7a4 4 0 0 1 8 0v4"); }
+.lock-hero b { align-self: end; font-size: var(--t-md); }
+.lock-hero span { align-self: start; font-size: var(--t-xs); color: var(--ink-2); }
+#lock { order: 1; border-top: 1.5px solid var(--ink); }
+.facts { order: 2; }
+.facts li { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--hair); font-size: var(--t-sm); font-weight: 700; }
+.facts li .ic { display: none; }
+.facts li b, .facts li .k { margin-left: auto; font: 500 var(--t-sm)/1 var(--f-mono); }
+.facts .k.keys { display: inline-flex; gap: var(--s1); font-size: 0; }
+.facts kbd { padding: 1px 6px; border: 1px solid currentColor; font: 500 11px/1.5 var(--f-mono); }
+.off-form { order: 3; display: block; }
+.off-form .lbl-sm { margin-bottom: 2px; }
+.off-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.off-row .input { flex: 1 1 100%; margin-bottom: var(--s1); }
+.off-row .btn { min-height: 32px; }
+.off-form:not([hidden]) { animation: in-up var(--dur-3) var(--ease-track) both; }
+#lock-settings { order: 4; }

@@ -1,0 +1,8 @@
+/* Jalur: Translate & Summarize panel. What the real panel shows is drawn in the mockup's places: the page and its
+   spend line, the main translate row, the site toggle, the note, the settings link. */
+.tr-page { order: 0; }
+#tr-now { order: 1; border-top: 1.5px solid var(--ink); }
+#tr-site { order: 2; }
+#tr-msg { order: 3; }
+.tr-info { order: 4; padding: var(--s2) var(--s3); border-left: var(--rule) solid var(--lc); background: var(--paper-2); }
+#tr-settings { order: 5; }

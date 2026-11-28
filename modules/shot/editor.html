@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id" data-sheets="tokens components editor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot - My Chrome Universe</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <script src="../../ui/styles.js"></script>
+  <script src="../../ui/boot.js"></script>
+</head>
+<body>
+  <div class="ed" id="ed" hidden>
+    <header class="ed-top">
+      <img class="ed-logo" src="../../icons/icon48.png" alt="" width="30" height="30">
+      <h1 id="ed-title">Screenshot</h1>
+      <small id="ed-size"></small>
+    </header>
+    <div class="ed-main">
+      <nav class="ed-rail" id="ed-rail" role="toolbar" aria-label="Alat" aria-orientation="vertical"></nav>
+      <main class="ed-stage" id="ed-stage">
+        <div class="ed-shot" id="ed-shot"><canvas id="ed-canvas" aria-label="Screenshot yang sedang diedit"></canvas><input class="ed-text" id="ed-text" type="text" maxlength="500" aria-label="Teks" hidden></div>
+      </main>
+      <aside class="ed-side">
+        <section><h2>Warna</h2><div class="ed-row" id="ed-colors"></div></section>
+        <section><h2>Ketebalan</h2><input class="ed-range" id="ed-width" type="range" min="1" max="12" value="4" aria-label="Ketebalan garis"><output class="ed-wv" id="ed-wv" for="ed-width" aria-live="off" hidden>4</output></section>
+        <section><h2>Format</h2><div class="ed-fmt" id="ed-fmt"><button type="button" data-f="png" aria-pressed="true">PNG</button><button type="button" data-f="jpg" aria-pressed="false">JPG</button></div></section>
+        <p class="ed-hint" id="ed-hint"></p>
+        <span class="ed-grow"></span>
+        <button class="ed-act cp" type="button" id="ed-copy"><span class="ed-ic" data-i="copy"></span><span>Salin ke clipboard</span></button>
+        <button class="ed-act dl" type="button" id="ed-dl"><span class="ed-ic" data-i="download"></span><span>Unduh</span></button>
+      </aside>
+    </div>
+  </div>
+  <div class="ed-empty" id="ed-empty" hidden>
+    <img class="ed-logo" src="../../icons/icon48.png" alt="" width="30" height="30">
+    <h1>Gambar ini sudah tidak tersimpan.</h1>
+    <p>Hanya 5 screenshot terakhir yang disimpan untuk editor.</p>
+    <button class="ed-act dl" type="button" id="ed-close">Tutup tab</button>
+  </div>
+  <div class="ed-toast" id="ed-toast" role="status"><b>✓</b><span></span></div>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

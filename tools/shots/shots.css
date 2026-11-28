@@ -1,0 +1,8 @@
+/* Applied to every capture. The star sky is random art redrawn per load, and backdrop-filter blur differs by one
+   colour level at rounded corners between loads even in software raster; everything else is what the baselines cover. */
+canvas#sky, canvas#fx { visibility: hidden !important; }
+* { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* No running animation or transition in any shot (Playwright's own "disabled" mode still left the infinite logo spin one frame off). */
+*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+/* Toasts leave after a few seconds; whether one is still up depends on timing. */
+.toasts { display: none !important; }

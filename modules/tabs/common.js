@@ -1,0 +1,38 @@
+// Helpers shared by the dashboard and the popup panel.
+import { STORAGE_KEY, normalize, emptyData } from './store.js';
+
+export function send(type, payload = {}) {
+  return chrome.runtime.sendMessage({ type, ...payload });
+}
+
+export const runOp = (op) => send('tm:op', { op });
+
+export async function loadData() {
+  const { [STORAGE_KEY]: data } = await chrome.storage.local.get(STORAGE_KEY);
+  return normalize(data || emptyData());
+}
+
+export function onDataChanged(callback) {
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === 'local' && changes[STORAGE_KEY]) callback(normalize(changes[STORAGE_KEY].newValue || emptyData()));
+  });
+}
+
+// Uses Chrome's local favicon cache (the "favicon" permission), so no request
+// leaves the browser.
+export function faviconUrl(pageUrl, size = 32) {
+  const url = new URL(chrome.runtime.getURL('/_favicon/'));
+  url.searchParams.set('pageUrl', pageUrl);
+  url.searchParams.set('size', String(size));
+  return url.toString();
+}
+
+export function hostname(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+export { h } from '../../core/dom.js';

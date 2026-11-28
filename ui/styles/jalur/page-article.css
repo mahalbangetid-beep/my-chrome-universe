@@ -1,0 +1,27 @@
+/* "Jalur" style of the article button and the X post translation (article.js). Same class names as modules/translate/article.css;
+   the look is .x-slab / .x-b / .x-xbtn / .x-x of docs/redesign/2026-11-15/overlays.html. It sits on other people's pages, so it does
+   not follow the theme. Only the extension's own .tr-* elements are styled; all: initial keeps the site's CSS out. */
+.tr-art { all: initial; position: fixed; right: 16px; bottom: 16px; z-index: 2147483646; box-sizing: border-box; display: inline-flex; align-items: center; height: 40px; padding: 0 12px; cursor: pointer; overflow: hidden; white-space: nowrap;
+  background: linear-gradient(#F1F0EC, #F1F0EC) no-repeat left / 0% 100% #14161A; color: #F1F0EC; border-left: 4px solid #4C82F5; font: 600 13px/1 system-ui, "Segoe UI", sans-serif; box-shadow: 4px 5px 0 rgba(20, 22, 26, .25);
+  transition: background-size 220ms cubic-bezier(.2, .8, .2, 1), color 120ms; animation: mcu-tr-up 420ms cubic-bezier(.2, .8, .2, 1) both; }
+.tr-art[hidden] { display: none; }
+@keyframes mcu-tr-up { from { transform: translateY(160%); } }
+.tr-art:hover { background-size: 100% 100%; color: #14161A; }
+.tr-art:active { transform: translateY(1px); }
+.tr-art:focus-visible { outline: 2px solid #F1F0EC; outline-offset: -4px; }
+.tr-art:hover:focus-visible { outline-color: #14161A; }
+.tr-art[aria-pressed="true"] { background: #4C82F5; color: #14161A; }
+.tr-art[aria-pressed="true"]:hover { background-size: 0 100%; filter: brightness(1.12); }
+/* Translation under an X post (the post itself is left untouched). The link colour is the mockup's on a dark post; a light post gets a darker blue. */
+.tr-x { margin-top: 8px; padding: 2px 0 2px 12px; border-left: 4px solid #4C82F5; color: inherit; font: inherit; white-space: pre-wrap; animation: mcu-tr-swap 420ms cubic-bezier(.2, .8, .2, 1); }
+.tr-x[hidden] { display: none; }
+@keyframes mcu-tr-swap { from { opacity: 0; transform: translateX(-12px); } }
+.tr-xwrap { margin-top: 4px; }
+.tr-xbtn { all: unset; cursor: pointer; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: light-dark(#2B62D9, #7FA6FF); font: 600 13px/1.6 system-ui, "Segoe UI", sans-serif; border-bottom: 1.5px solid transparent; transition: border-color 120ms, gap 220ms cubic-bezier(.2, .8, .2, 1); }
+.tr-xbtn:hover { border-color: currentColor; gap: 10px; }
+.tr-xbtn:focus-visible { outline: 2px solid light-dark(#2B62D9, #7FA6FF); outline-offset: 3px; }
+.tr-xbtn:disabled { color: #8b9096; cursor: default; border-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .tr-art, .tr-x { animation-duration: 1ms; }
+  .tr-art, .tr-xbtn { transition-duration: 1ms; }
+}

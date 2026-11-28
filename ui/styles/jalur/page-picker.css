@@ -1,0 +1,39 @@
+/* "Jalur" style of the block-element picker (modules/adblock/picker.js, closed shadow root). Same DOM and class names as
+   modules/adblock/picker.css. No mockup: plain Jalur from the tokens (ui/styles/jalur/tokens.css) -- flat paper and ink, a 3px rule
+   in the ad blocker's line colour, square corners, a hard offset shadow. Like Semesta it follows prefers-color-scheme (Siang by
+   default, Malam when the page prefers dark). Geometry is fixed: the E2E test clicks by coordinates. */
+.box { position: fixed; pointer-events: none; background: rgba(184, 38, 26, .14); outline: 3px solid #B8261A; box-shadow: 0 0 0 5px #FBFAF7; transition: all 80ms cubic-bezier(.2, .8, .2, 1); }
+.box.preview { background: rgba(184, 38, 26, .4); }
+.panel {
+  --paper-2: #E6E5E0; --card: #FBFAF7; --ink: #14161A; --ink-2: #454A52; --ink-3: #5F646D; --hair-2: rgba(20, 22, 26, .34);
+  --lc: #1F9D55; --lo: #14161A; --bad: #B8261A; --rule: 3px;
+  position: fixed; right: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); box-sizing: border-box;
+  pointer-events: auto; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--ink); border-top: var(--rule) solid var(--lc); border-radius: 0; padding: 14px;
+  box-shadow: 8px 8px 0 var(--hair-2);
+  animation: ab-in 420ms cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes ab-in { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .panel { animation-duration: 1ms; } .box { transition-duration: 1ms; } button { transition-duration: 1ms; } }
+.panel h1 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px; }
+.panel h1 svg { display: none; } /* the Semesta orbit mark */
+.panel p { margin: 0 0 8px; color: var(--ink-2); }
+.panel label { color: var(--ink-2); }
+.panel input[type=text] { width: 100%; box-sizing: border-box; font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 7px 8px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper-2); color: var(--ink); outline: none; }
+.panel input[type=text]:focus { box-shadow: inset 0 0 0 2px var(--ink); }
+.panel input[type=range] { width: 100%; accent-color: var(--ink); }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+button { flex: 1; font: inherit; font-weight: 600; padding: 8px; border-radius: 0; border: 1.5px solid var(--ink); color: var(--ink); cursor: pointer;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100% var(--card); transition: background-size 220ms cubic-bezier(.2, .8, .2, 1), color 120ms; }
+button:hover:not(:disabled) { background-size: 100% 100%; color: var(--card); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button.primary { background-color: var(--lc); color: var(--lo); }
+button.primary:hover:not(:disabled) { color: var(--card); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.count { font: 500 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-3); margin-top: 4px; }
+@media (prefers-color-scheme: dark) {
+  .box { background: rgba(255, 132, 117, .16); outline-color: #FF8475; box-shadow: 0 0 0 5px #131416; }
+  .box.preview { background: rgba(255, 132, 117, .42); }
+  .panel { --paper-2: #1C1E21; --card: #212327; --ink: #F1F0EC; --ink-2: #C3C6CB; --ink-3: #9CA0A8; --hair-2: rgba(241, 240, 236, .36); --bad: #FF8475; }
+}

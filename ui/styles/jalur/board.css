@@ -1,0 +1,54 @@
+/* Jalur: sticky notes board (docs/redesign/2026-11-15/notes.html), shown inside the dashboard at ?view=catatan. The page keeps the
+   dashboard's top bar, title and spaces strip; the bands are one per page, their notes real paper slips, slightly askew, that
+   straighten and lift when touched. A note keeps its own colour (set inline per note), never the line colours. */
+/* header: the title with the highlighted word, search and settings in the bar */
+.main-head h1 .hl { display: inline-block; padding: 0 .12em; background: var(--l-notes); color: var(--k); transform: rotate(-2deg); }
+#notes-actions { align-items: center; }
+.nb-search { position: relative; display: flex; width: min(320px, 56vw); }
+.nb-search .ic { position: absolute; left: 6px; top: 11px; pointer-events: none; }
+.nb-search .input { padding-left: 34px; }
+
+/* bands: the page on the left (sticky), its notes on the right */
+.nb-head { position: sticky; top: calc(53px + var(--s4)); align-self: start; display: grid; grid-template-columns: 22px max-content minmax(0, 1fr); gap: var(--s2); align-items: start; }
+.nb-head .fav { grid-column: 1; grid-row: 1; margin-top: 1px; }
+.nb-title { grid-column: 2 / -1; grid-row: 1; display: flex; flex-direction: column; min-width: 0; }
+.nb-title b { font-size: var(--t-lg); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.nb-title small { font: 400 var(--t-xs)/1.4 var(--f-mono); color: var(--ink-3); overflow-wrap: anywhere; margin-top: var(--s2); }
+.nb-page .pill::after { content: none; }
+.nb-page .pill { grid-column: 2; grid-row: 2; align-self: center; font: 500 var(--t-xs)/1 var(--f-mono); padding: 3px 6px; background: var(--ink); color: var(--paper); }
+.nb-page .col-actions { grid-column: 3; grid-row: 2; display: flex; align-items: center; gap: var(--s1); }
+.nb-page .col-actions a { text-decoration: none; }
+.nb-page .col-actions .icon-btn { width: 36px; height: 36px; }
+.nb-page .col-actions .icon-btn .ic { width: 18px; height: 18px; }
+.nb-head { padding-left: 0; }
+.nb-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s5) var(--s4); align-items: start; padding-top: var(--s2); min-width: 0; }
+.nb-board.nb-enter .col { animation-name: depth; }
+
+/* slips */
+.nb-note { --rot: 0deg; position: relative; display: flex; flex-direction: column; min-height: 150px; background: var(--bg); color: var(--ink); transform: rotate(var(--rot)); box-shadow: 2px 3px 0 var(--hair-2);
+  transition: transform var(--dur-2) var(--ease-snap), box-shadow var(--dur-2), opacity var(--dur-2); }
+.nb-note:nth-child(5n+1) { --rot: -1.4deg; }
+.nb-note:nth-child(5n+2) { --rot: .9deg; }
+.nb-note:nth-child(5n+3) { --rot: -.6deg; }
+.nb-note:nth-child(5n+4) { --rot: 1.5deg; }
+.nb-note:nth-child(5n+5) { --rot: -1deg; }
+.nb-board.nb-enter .nb-note { animation: slip-in var(--dur-3) var(--ease-snap) both; animation-delay: calc(var(--i, 0) * 70ms + var(--j, 0) * 45ms + 150ms); }
+@keyframes slip-in { from { opacity: 0; transform: translateY(-18px) rotate(calc(var(--rot) * 4)); } }
+.nb-note::before { content: ""; position: absolute; left: 50%; top: -7px; width: 44px; height: 14px; margin-left: -22px; background: var(--hair-2); pointer-events: none; }
+.nb-note:hover, .nb-note:focus-within { transform: rotate(0) translateY(-5px); box-shadow: 7px 9px 0 var(--hair-2); z-index: 2; }
+.nb-open { flex: 1; display: flex; flex-direction: column; gap: var(--s3); width: 100%; min-height: 0; padding: var(--s4) var(--s3) var(--s2); text-align: left; color: inherit; outline-offset: -4px; }
+.nb-open:focus-visible { outline-color: var(--ink); }
+.nb-open:active { transform: translateY(1px); }
+.nb-text { flex: 1; font-size: var(--t-sm); line-height: 1.45; white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; }
+.nb-text.empty { opacity: .78; font-style: italic; }
+.nb-meta { display: flex; align-items: center; gap: 6px; font: 400 11px/1 var(--f-mono); opacity: .75; }
+.nb-meta .ic { width: 12px; height: 12px; }
+.nb-tools { position: absolute; top: 4px; right: 4px; display: flex; opacity: 0; transform: translateY(-4px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-track); }
+.nb-note:hover .nb-tools, .nb-note:focus-within .nb-tools { opacity: 1; transform: none; }
+.nb-tool { display: inline-grid; place-items: center; width: 28px; height: 28px; color: var(--ink); transition: background var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.nb-tool:hover { background: var(--ink); color: var(--bg); }
+.nb-tool:active { transform: scale(.9); }
+.nb-tool:focus-visible { outline-color: var(--ink); outline-offset: -2px; }
+.nb-tool .ic { width: 15px; height: 15px; }
+.nb-empty { max-width: 520px; }
+@media (max-width: 900px) { .nb-head { position: static; } }

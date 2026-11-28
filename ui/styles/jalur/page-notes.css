@@ -1,0 +1,95 @@
+/* "Jalur" style of the sticky notes (modules/notes/content.js, closed shadow root). Same DOM and class names as
+   modules/notes/content.css; the look is .x-note / .x-nh / .x-nb / .x-nc / .x-pip of docs/redesign/2026-11-15/overlays.html:
+   flat colour, a header bar, hard offset shadow, square corners. Notes sit on other people's pages, so nothing follows the theme. */
+:host { --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --size: 14px; --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms; --dur-4: 480ms; --k: #14161A; --w: #F1F0EC; --line: #4C82F5; }
+:host([data-motion="balanced"]) { --dur-2: 160ms; --dur-3: 260ms; --dur-4: 300ms; }
+@media print { :host { display: none !important; } }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* One flat colour per note: --nc is the paper, --ink the text on it (every pair keeps 4.5:1). */
+.c-surya  { --nc: #F7D54A; --ink: #14161A; }
+.c-ion    { --nc: #8FD9A8; --ink: #14161A; }
+.c-nova   { --nc: #F5A3B8; --ink: #14161A; }
+.c-nebula { --nc: #C9B8F5; --ink: #14161A; }
+.c-langit { --nc: #9CC3F5; --ink: #14161A; }
+.c-bulan  { --nc: #D9D8D2; --ink: #14161A; }
+.c-malam  { --nc: #22252B; --ink: #F1F0EC; }
+
+.note { position: absolute; display: flex; flex-direction: column; min-width: var(--min-w); min-height: var(--min-h); color: var(--ink); background: var(--nc);
+  font: 400 var(--size)/1.45 var(--font); text-align: left; pointer-events: auto; box-shadow: 5px 6px 0 rgba(20, 22, 26, .28);
+  transition: box-shadow 120ms, transform 120ms; }
+.note.enter { animation: nt-in var(--dur-4) cubic-bezier(.3, 1.5, .5, 1) both; }
+.note.appear { animation: nt-appear var(--dur-3) cubic-bezier(.2, .8, .2, 1) both; }
+.note.pinned { position: fixed; }
+.note.dragging { transform: rotate(-1.5deg); box-shadow: 10px 14px 0 rgba(20, 22, 26, .22); }
+.note.resizing { transition: none; }
+.note.flash { animation: nt-flash 1.1s ease-out; }
+.note.leaving { animation: nt-out var(--dur-3) cubic-bezier(.6, 0, .9, .3) forwards; pointer-events: none; }
+@keyframes nt-appear { from { opacity: 0; transform: translateY(8px); } }
+@keyframes nt-in { from { opacity: 0; transform: translateY(-20px) rotate(-5deg); } }
+@keyframes nt-out { to { opacity: 0; transform: translateY(14px) rotate(3deg); } }
+@keyframes nt-flash { 0%, 100% { box-shadow: 5px 6px 0 rgba(20, 22, 26, .28); } 30% { box-shadow: 0 0 0 3px var(--ink), 5px 6px 0 3px rgba(20, 22, 26, .28); } }
+
+.bar { position: relative; display: flex; align-items: center; height: 30px; flex: none; padding: 0; background: rgba(20, 22, 26, .12); cursor: grab; user-select: none; touch-action: none; }
+.c-malam .bar { background: rgba(20, 22, 26, .5); }
+.note.dragging .bar { cursor: grabbing; }
+.orbit { display: none; }
+.date { flex: 1; min-width: 0; padding-left: 8px; font: 500 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:host(.no-date) .date { visibility: hidden; }
+.bar button { display: grid; place-items: center; width: 28px; height: 30px; color: var(--ink); transition: background var(--dur-1), color var(--dur-1); }
+.bar button:hover { background: #14161A; color: var(--nc); }
+.c-malam .bar button:hover { background: #F1F0EC; color: #14161A; }
+.bar button:active { transform: scale(.9); }
+.bar button:focus-visible, .menu button:focus-visible, .orb:focus-visible, .toast button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.menu button:focus-visible, .toast button:focus-visible { outline-color: #F1F0EC; }
+.note.pinned .b-pin { background: #14161A; color: var(--nc); }
+.c-malam.pinned .b-pin { background: #F1F0EC; color: #14161A; }
+
+textarea { flex: 1; width: 100%; min-height: 0; margin: 0; padding: 10px 10px 16px; border: 0; outline: 0; resize: none; border-radius: 0;
+  background: transparent; color: inherit; font: inherit; line-height: 1.45; caret-color: var(--ink); }
+textarea:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+textarea::placeholder { color: color-mix(in srgb, var(--ink) 62%, var(--nc)); }
+textarea::selection { background: color-mix(in srgb, var(--ink) 28%, transparent); }
+textarea::-webkit-scrollbar { width: 8px; }
+textarea::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.grip { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; color: var(--ink); opacity: .45;
+  background: linear-gradient(135deg, transparent 50%, currentColor 50%); }
+.grip:hover { opacity: .85; }
+
+/* Icon mode: every note becomes a small square at its corner. */
+.orb { display: none; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--nc); box-shadow: 3px 4px 0 rgba(20, 22, 26, .28);
+  animation: nt-in var(--dur-3) cubic-bezier(.3, 1.5, .5, 1) both; transition: transform var(--dur-2) cubic-bezier(.3, 1.5, .5, 1); }
+.orb:hover { transform: rotate(-8deg) scale(1.12); }
+.orb svg { width: 15px; height: 15px; }
+.note.as-icon { min-width: 0; min-height: 0; width: 34px !important; height: 34px !important; background: none; box-shadow: none; }
+.note.as-icon > :not(.orb) { display: none; }
+.note.as-icon .orb { display: grid; }
+
+/* The note menu is an ink slab with a line-colour stripe, like the translate bar. */
+.menu { position: absolute; top: 34px; right: 4px; z-index: 3; width: 220px; padding: 10px 0 4px; background: #14161A; color: #F1F0EC; border-left: 4px solid var(--line);
+  font: 600 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 4px 5px 0 rgba(20, 22, 26, .25); animation: nt-pop var(--dur-2) cubic-bezier(.2, .8, .2, 1); }
+.menu[hidden] { display: none; }
+@keyframes nt-pop { from { opacity: 0; transform: translateY(-6px); } }
+.menu-label { margin: 0 12px 8px; font: 500 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #B9BCC2; }
+.swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 12px 10px; margin-bottom: 4px; border-bottom: 1px solid rgba(241, 240, 236, .22); }
+.swatch { width: 20px; height: 20px; background: var(--nc); border: 1.5px solid rgba(241, 240, 236, .5); transition: transform var(--dur-2) cubic-bezier(.3, 1.5, .5, 1); }
+.swatch:hover { transform: translateY(-3px); }
+.swatch[aria-checked="true"] { outline: 2px solid #F1F0EC; outline-offset: 2px; }
+.item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; text-align: left; color: #F1F0EC; background: linear-gradient(#F1F0EC, #F1F0EC) no-repeat left / 0% 100%;
+  transition: background-size var(--dur-2) cubic-bezier(.2, .8, .2, 1), color 120ms; }
+.item:hover { background-size: 100% 100%; color: #14161A; }
+.item svg { color: inherit; }
+.item.danger { color: #FF8475; }
+.item.danger:hover { color: #B8261A; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 12px; padding: 0 14px; height: 38px; pointer-events: auto;
+  background: #14161A; color: #F1F0EC; border-left: 4px solid var(--line); font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 4px 5px 0 rgba(20, 22, 26, .25); animation: nt-toast var(--dur-3) cubic-bezier(.2, .8, .2, 1); }
+@keyframes nt-toast { from { opacity: 0; transform: translate(-50%, 16px); } }
+.toast button { align-self: stretch; margin-right: -14px; padding: 0 12px; background: linear-gradient(#F1F0EC, #F1F0EC) no-repeat left / 0% 100%; transition: background-size var(--dur-2) cubic-bezier(.2, .8, .2, 1), color 120ms; }
+.toast button:hover { background-size: 100% 100%; color: #14161A; }
+.toast button[hidden] { display: none; }
+
+/* data-motion: minimal shortens every animation and transition to one frame; balanced shortens the long ones (--dur-*). */
+:host([data-motion="minimal"]) *, :host([data-motion="minimal"]) *::before, :host([data-motion="minimal"]) *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }

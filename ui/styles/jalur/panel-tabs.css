@@ -1,0 +1,7 @@
+/* Jalur: Tab Manager panel. Visual order follows the mockup: current tab, the two save rows, collection picker,
+   close-after check, then "Buka Tab Manager" at the foot (popup.js moves the DOM into that order, see panelOrder). */
+#save-tab { border-top: 1.5px solid var(--ink); }
+#save-session { margin-top: calc(-1 * var(--s3)); }
+.mcu-panel-root > .lbl-sm { margin-bottom: calc(2px - var(--s3)); }
+.check { align-self: flex-start; }
+#open-dashboard { margin-top: auto; }

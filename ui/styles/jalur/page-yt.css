@@ -1,0 +1,29 @@
+/* "Jalur" style of the YouTube overlay (yt-content.js). Same DOM and class names as modules/translate/yt.css; the look is the
+   ink slab of docs/redesign/2026-11-15/overlays.html (.x-slab, .x-b, .x-msg, .x-sub). It sits on YouTube's page, so it does not
+   follow the theme: one ink slab, a line-colour stripe, square corners. Only the extension's own .tr-* elements are styled. */
+.tr-yt { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+.tr-yt[hidden] { display: none; }
+.tr-sub { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); max-width: 84%; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.tr-text { display: block; padding: 3px 10px; background: rgba(20, 22, 26, .92); color: #F1F0EC; border-left: 4px solid #4C82F5; font: 700 clamp(14px, 2.2vw, 22px)/1.35 system-ui, "Segoe UI", sans-serif; animation: mcu-tr-line 320ms cubic-bezier(.2, .8, .2, 1); }
+.tr-text[hidden] { display: none; }
+@keyframes mcu-tr-line { from { opacity: 0; transform: translateY(8px); } }
+.tr-bar { position: absolute; top: 0; right: 0; display: flex; align-items: stretch; pointer-events: auto; background: #14161A; color: #F1F0EC; font: 600 13px/1 system-ui, "Segoe UI", sans-serif; border-left: 4px solid #4C82F5; animation: mcu-tr-in 420ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mcu-tr-in { from { transform: translateY(-100%); } }
+.tr-msg { display: inline-flex; align-items: center; padding: 0 10px; font: 500 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #B9BCC2; }
+.tr-msg:empty { display: none; }
+.tr-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; cursor: pointer; position: relative; overflow: hidden; white-space: nowrap; background: linear-gradient(#F1F0EC, #F1F0EC) no-repeat left / 0% 100%; transition: background-size 220ms cubic-bezier(.2, .8, .2, 1), color 120ms; }
+.tr-btn + .tr-btn { border-left: 1px solid rgba(241, 240, 236, .22); }
+.tr-btn:hover { background-size: 100% 100%; color: #14161A; }
+.tr-btn:active { transform: translateY(1px); }
+.tr-btn:focus-visible { outline: 2px solid #F1F0EC; outline-offset: -4px; }
+.tr-btn:hover:focus-visible { outline-color: #14161A; }
+.tr-btn:disabled { cursor: default; opacity: .75; background-size: 0 100%; color: #F1F0EC; }
+.tr-btn:disabled::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%; background: #4C82F5; animation: mcu-tr-run 800ms linear infinite; }
+@keyframes mcu-tr-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tr-text, .tr-bar { animation-duration: 1ms; }
+  .tr-btn { transition-duration: 1ms; }
+  .tr-btn:disabled::after { animation-duration: 3s; }
+}
+/* YouTube's own captions would sit on top of ours; hidden only while our overlay shows. */
+#movie_player.tr-on .ytp-caption-window-container { display: none !important; }
