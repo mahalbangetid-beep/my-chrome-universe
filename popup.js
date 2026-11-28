@@ -5,10 +5,12 @@ import { MODULES, getModuleStates, onModuleStatesChanged } from './core/modules.
 import { favTile } from './core/panel.js';
 import { lockShortcut } from './modules/lock/common.js';
 import { errorText } from './core/dom.js';
+import { t, tn, LOCALE, applyI18n } from './core/i18n.js';
 import { initAppearance, watchAppearance } from './ui/appearance.js';
 import { hydrateIcons, icon } from './ui/icons.js';
 import { installEffects, countUp, toast, collapseThenLock } from './ui/motion.js';
 
+applyI18n();
 await guardPage('popup');
 await initAppearance();
 hydrateIcons();
@@ -17,7 +19,7 @@ installEffects();
 const $ = (id) => document.getElementById(id);
 const send = (type, payload = {}) => chrome.runtime.sendMessage({ type, ...payload });
 const loadPanel = (module) => import(`./${module.panel}`);
-const NF = new Intl.NumberFormat('id-ID');
+const NF = new Intl.NumberFormat(LOCALE);
 const HOME_TITLE = 'My Chrome Universe';
 
 // What the popup itself puts in <head> and on <html>; closing a panel restores exactly this,
@@ -62,10 +64,10 @@ for (const module of MODULES) {
   open.addEventListener('click', () => openPanel(module));
 
   const sw = el('label', 'sw');
-  sw.title = `${module.name} aktif`;
+  sw.title = t('popup_switch', module.name);
   const input = Object.assign(el('input'), { type: 'checkbox' });
   input.dataset.mod = module.id;
-  input.setAttribute('aria-label', `${module.name} aktif`);
+  input.setAttribute('aria-label', t('popup_switch', module.name));
   const track = el('span', 'track');
   track.append(el('span', 'knob'));
   sw.append(input, track);
@@ -125,11 +127,11 @@ async function onSwitch(module, input) {
       return;
     }
     const result = await send('lock:setEnabled', { enabled: true });
-    if (result?.ok) toast('Browser Lock diaktifkan', { icon: 'lock' });
+    if (result?.ok) toast(t('popup_lock_enabled'), { icon: 'lock' });
     else toast(errorText(result), { icon: 'info' });
   } else {
     const result = await send('core:setModule', { id: module.id, enabled: on });
-    if (result?.ok) toast(`${module.name} ${on ? 'diaktifkan' : 'dimatikan'}`, { icon: on ? 'check' : 'pause' });
+    if (result?.ok) toast(t(on ? 'core_mod_on' : 'core_mod_off', module.name), { icon: on ? 'check' : 'pause' });
     else toast(errorText(result), { icon: 'info' });
   }
   syncHome(await getModuleStates());
@@ -159,11 +161,11 @@ async function refreshHeadStatus() {
   const live = el('i', 'live');
   if (!state?.enabled) {
     live.classList.add('off');
-    line.replaceChildren(live, 'Browser Lock nonaktif');
+    line.replaceChildren(live, t('popup_status_lock_off'));
     return;
   }
   const idle = state.settings?.idleMinutes || 0;
-  line.replaceChildren(live, `Terbuka · kunci otomatis ${idle ? `${idle} menit` : 'mati'}`);
+  line.replaceChildren(live, idle ? tn('popup_status_idle', idle) : t('popup_status_idle_never'));
 }
 
 // ---------- Hero: the first module whose panel offers one (Ad Blocker: site + blocked count) ----------
@@ -243,7 +245,7 @@ function panelBand(module) {
   const band = el('div', 'ph');
   const sw = el('label', 'sw');
   const input = Object.assign(el('input'), { type: 'checkbox', checked: cards.get(module.id).input.checked });
-  input.setAttribute('aria-label', `${module.name} aktif`);
+  input.setAttribute('aria-label', t('popup_switch', module.name));
   const track = el('span', 'track');
   track.append(el('span', 'knob'));
   sw.append(input, track);
@@ -270,7 +272,7 @@ async function rerenderPanel(mine) {
     orderPanel(root, module.id, document.documentElement.dataset.style);
   } catch (err) {
     console.error(err);
-    if (current === mine) root.replaceChildren(el('p', 'mcu-off', 'Panel gagal dimuat.'));
+    if (current === mine) root.replaceChildren(el('p', 'mcu-off', t('popup_panel_failed')));
   }
   root.scrollTop = top;
 }
@@ -300,7 +302,7 @@ async function openPanel(module, opts = {}) {
     orderPanel(root, module.id, document.documentElement.dataset.style);
   } catch (err) {
     console.error(err);
-    if (current === mine) root.replaceChildren(el('p', 'mcu-off', 'Panel gagal dimuat.'));
+    if (current === mine) root.replaceChildren(el('p', 'mcu-off', t('popup_panel_failed')));
   }
   // Closed while loading: drop whatever the late render added.
   if (!current) restoreBase();
@@ -365,7 +367,7 @@ $('mcu-lock-now').addEventListener('click', async (e) => {
   const result = await collapseThenLock($('mcu-pop'));
   if (result?.ok) return void window.close();
   button.disabled = false;
-  toast(errorText(result, 'Gagal mengunci browser'), { icon: 'info' });
+  toast(errorText(result, t('popup_lock_failed')), { icon: 'info' });
 });
 
 lockShortcut().then((keys) => { $('mcu-keys').textContent = keys.split('+').map((k) => (k === 'Shift' ? '⇧' : k)).join(' '); });

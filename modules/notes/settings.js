@@ -5,13 +5,14 @@ import { h, row, tagRows, toggleRow, expandRow, expandButton, button, segment, r
 import { loadStyles, favTile } from '../../core/panel.js';
 import { getModuleStates, onModuleStatesChanged } from '../../core/modules.js';
 import { icon } from '../../ui/icons.js';
+import { t, tn, LOCALE } from '../../core/i18n.js';
 import { askImportMode, confirmDanger } from '../tabs/dashboard/dialogs.js';
 
-export const summary = { sub: 'Tampilan, halaman, cadangan', desc: 'Catatan tempel di halaman web: tampilan catatan baru, daftar halaman, dan cadangannya.' };
+export const summary = { sub: t('nt_set_sub'), desc: t('nt_set_desc') };
 
-const NF = new Intl.NumberFormat('id-ID');
-const WHEN = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const DAY = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const NF = new Intl.NumberFormat(LOCALE);
+const WHEN = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const DAY = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' });
 const PAGE_SIZE = 40;
 
 function download(name, type, content) {
@@ -22,6 +23,9 @@ function download(name, type, content) {
 }
 
 const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/i, '');
+// "N notes on M pages" for the page list and the clear-all dialog.
+const scope = (total, pageCount) => (pageCount === 1 && total > 1 ? t('nt_board_meta_1page', NF.format(total), NF.format(pageCount)) : tn('nt_board_meta', total, NF.format(pageCount)));
+
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return '?'; } };
 
 let stopWatching = null;
@@ -44,8 +48,8 @@ export async function render(root, ctx) {
   };
 
   // ---------- look of new notes ----------
-  const colorItem = row({ title: 'Warna catatan baru', desc: 'Warna setiap catatan tetap bisa diganti lewat menu ⋯ di catatannya.', extra: 'warna color' });
-  const swatches = h('div', { class: 'swatches nt-swatches', role: 'radiogroup', 'aria-label': 'Warna catatan baru' },
+  const colorItem = row({ title: t('nt_color_title'), desc: t('nt_color_desc'), extra: t('nt_color_kw') });
+  const swatches = h('div', { class: 'swatches nt-swatches', role: 'radiogroup', 'aria-label': t('nt_color_title') },
     COLORS.map((c) => h('button', { type: 'button', class: 'swatch', role: 'radio', 'aria-label': c.name, title: c.name, style: `--c: ${c.fill}`, dataset: { id: c.id } })));
   const setColor = (id) => {
     for (const b of swatches.children) {
@@ -73,33 +77,33 @@ export async function render(root, ctx) {
   });
   colorItem.append(swatches);
 
-  const fontItem = row({ title: 'Huruf', desc: 'Memakai huruf bawaan sistem, jadi tidak ada yang dimuat ke situs.', extra: 'font huruf' });
-  fontItem.append(segment({ id: 'nt-font', label: 'Huruf catatan', options: FONTS, value: settings.font, onPick: (v) => save(fontItem, { font: v }) }).el);
+  const fontItem = row({ title: t('nt_font_title'), desc: t('nt_font_desc'), extra: t('nt_font_kw') });
+  fontItem.append(segment({ id: 'nt-font', label: t('nt_font_label'), options: FONTS, value: settings.font, onPick: (v) => save(fontItem, { font: v }) }).el);
 
-  const sizeItem = row({ title: 'Ukuran teks', extra: 'ukuran besar kecil size' });
-  sizeItem.append(segment({ id: 'nt-size', label: 'Ukuran teks catatan', options: SIZES, value: settings.size, onPick: (v) => save(sizeItem, { size: v }) }).el);
+  const sizeItem = row({ title: t('nt_size_title'), extra: t('nt_size_kw') });
+  sizeItem.append(segment({ id: 'nt-size', label: t('nt_size_label'), options: SIZES, value: settings.size, onPick: (v) => save(sizeItem, { size: v }) }).el);
 
   const dateRow = toggleRow(ctx, {
-    id: 'nt-date', title: 'Tanggal di bilah catatan', checked: settings.showDate,
-    desc: 'Menampilkan kapan catatan terakhir diubah di bilah atasnya.',
+    id: 'nt-date', title: t('nt_date_title'), checked: settings.showDate,
+    desc: t('nt_date_desc'),
     save: (on) => ctx.send('nt:saveSettings', { patch: { showDate: on } }),
   });
 
   // ---------- the board (Tab Manager dashboard) ----------
-  const boardButton = button('Buka papan', {
+  const boardButton = button(t('nt_board_open'), {
     id: 'nt-open-board', ic: 'note',
     onclick: () => location.assign(chrome.runtime.getURL('modules/tabs/newtab.html?view=catatan')),
   });
   const boardRow = row({
-    title: 'Papan semua catatan',
-    desc: 'Semua catatan dari semua halaman dalam satu papan di dashboard Tab Manager (New Tab), lengkap dengan pencarian.',
+    title: t('nt_board_title'),
+    desc: t('nt_board_desc'),
     control: boardButton,
-    extra: 'papan semua catatan dashboard lihat',
+    extra: t('nt_board_kw'),
   });
   const syncBoard = (on) => {
     boardButton.disabled = !on;
     if (on) boardButton.removeAttribute('title');
-    else boardButton.title = 'Tab Manager sedang nonaktif; isi catatan tetap bisa dilihat di daftar halaman di bawah';
+    else boardButton.title = t('nt_board_off_hint');
   };
   syncBoard((await getModuleStates()).tabs);
   onModuleStatesChanged((states) => syncBoard(states.tabs));
@@ -112,32 +116,32 @@ export async function render(root, ctx) {
     notesByUrl = new Map((all?.pages || []).map((p) => [p.url, p.notes]));
   };
   const count = h('span', { class: 'item-desc', id: 'nt-pages-desc' });
-  const search = h('input', { class: 'input', type: 'search', id: 'nt-search', placeholder: 'Cari judul atau alamat…', 'aria-label': 'Cari halaman bercatatan' });
+  const search = h('input', { class: 'input', type: 'search', id: 'nt-search', placeholder: t('nt_search_ph'), 'aria-label': t('nt_search_aria') });
   const list = h('ul', { class: 'nt-pages', id: 'nt-pages' });
-  const more = h('button', { class: 'btn ghost sm rp', type: 'button', id: 'nt-more' }, 'Tampilkan lebih banyak');
+  const more = h('button', { class: 'btn ghost sm rp', type: 'button', id: 'nt-more' }, t('nt_more'));
   const empty = h('p', { class: 'st-empty', id: 'nt-empty' });
   let limit = PAGE_SIZE;
-  const toggle = expandButton('Lihat');
+  const toggle = expandButton(t('nt_view'));
   const pagesRow = expandRow({
-    title: 'Halaman dengan catatan', desc: count, trigger: toggle,
+    title: t('nt_pages_title'), desc: count, trigger: toggle,
     body: [h('div', { class: 'nt-search' }, icon('search'), search), list, empty, more],
-    extra: 'halaman daftar summary ringkasan url situs',
-    onToggle: (open) => { toggle.firstChild.textContent = open ? 'Tutup' : 'Lihat'; },
+    extra: t('nt_pages_kw'),
+    onToggle: (open) => { toggle.firstChild.textContent = open ? t('nt_close') : t('nt_view'); },
   });
   toggle.addEventListener('click', () => pagesRow.setOpen(!pagesRow.isOpen()));
 
   const pageItem = (p) => {
-    const del = h('button', { class: 'icon-btn sm rp nt-del', type: 'button', title: 'Hapus catatan di halaman ini', 'aria-label': `Hapus catatan di ${p.title || shortUrl(p.url)}` }, icon('trash'));
-    const open = h('a', { class: 'icon-btn sm rp', href: p.url, target: '_blank', rel: 'noopener', title: 'Buka halaman', 'aria-label': `Buka ${p.title || shortUrl(p.url)}` }, icon('external'));
+    const del = h('button', { class: 'icon-btn sm rp nt-del', type: 'button', title: t('nt_del_here'), 'aria-label': t('nt_clear_aria', p.title || shortUrl(p.url)) }, icon('trash'));
+    const open = h('a', { class: 'icon-btn sm rp', href: p.url, target: '_blank', rel: 'noopener', title: t('nt_open_page'), 'aria-label': t('nt_open_aria', p.title || shortUrl(p.url)) }, icon('external'));
     const expanded = openPages.has(p.url);
-    const toggle = h('button', { type: 'button', class: 'nt-page-text', 'aria-expanded': String(expanded), title: 'Tampilkan isi catatan' },
+    const toggle = h('button', { type: 'button', class: 'nt-page-text', 'aria-expanded': String(expanded), title: t('nt_page_show_notes') },
       h('b', { title: p.title || p.url }, p.title || shortUrl(p.url)),
       h('span', { title: p.url }, shortUrl(p.url)));
     const sub = h('ul', { class: 'nt-sub' });
     const fillSub = () => {
       const notes = [...(notesByUrl?.get(p.url) || [])].sort((a, b) => (b.updated || 0) - (a.updated || 0));
       sub.replaceChildren(...notes.map((n) => h('li', { style: `--c: ${colorOf(n.color).fill}` },
-        h('span', { class: `nt-sub-text${n.text.trim() ? '' : ' empty'}` }, n.text.trim() || '(catatan kosong)'),
+        h('span', { class: `nt-sub-text${n.text.trim() ? '' : ' empty'}` }, n.text.trim() || t('nt_empty_note')),
         h('span', { class: 'nt-sub-when' }, WHEN.format(new Date(n.updated || n.created))))));
     };
     toggle.addEventListener('click', async () => {
@@ -153,24 +157,24 @@ export async function render(root, ctx) {
       h('div', { class: 'nt-page-main' },
         favTile(p.url, hostOf(p.url)),
         toggle,
-        h('span', { class: 'pill', title: 'Jumlah catatan' }, NF.format(p.count)),
+        h('span', { class: 'pill', title: t('nt_note_count') }, NF.format(p.count)),
         h('span', { class: 'nt-day' }, p.updated ? DAY.format(new Date(p.updated)) : ''),
         open, del),
       sub);
     if (expanded) fillSub();
     del.addEventListener('click', async () => {
-      if (!(await confirmDanger('Hapus catatan halaman ini?', `${NF.format(p.count)} catatan di ${shortUrl(p.url)} akan dihapus dan tidak bisa dikembalikan.`))) return;
+      if (!(await confirmDanger(t('nt_clear_title'), tn('nt_clear_body', p.count, shortUrl(p.url))))) return;
       const result = await ctx.send('nt:clearPage', { url: p.url });
-      if (!result?.ok) return showMsg(rowMsg(pagesRow.item), errorText(result, 'Gagal menghapus'));
+      if (!result?.ok) return showMsg(rowMsg(pagesRow.item), errorText(result, t('nt_delete_fail')));
       ctx.markSaved();
-      ctx.toast('Catatan halaman dihapus', { icon: 'trash' });
+      ctx.toast(t('nt_page_cleared'), { icon: 'trash' });
     });
     return li;
   };
 
   const paintPages = () => {
     const total = pages.reduce((n, p) => n + p.count, 0);
-    count.textContent = pages.length ? `${NF.format(total)} catatan di ${NF.format(pages.length)} halaman.` : 'Belum ada catatan. Klik kanan di halaman web → "Tempel catatan di sini".';
+    count.textContent = pages.length ? `${scope(total, pages.length)}.` : t('nt_pages_empty_hint');
     toggle.disabled = !pages.length;
     if (!pages.length && pagesRow.isOpen()) pagesRow.setOpen(false, false);
     const q = search.value.trim().toLowerCase();
@@ -178,7 +182,7 @@ export async function render(root, ctx) {
     list.replaceChildren(...matches.slice(0, limit).map(pageItem));
     more.hidden = matches.length <= limit;
     empty.hidden = matches.length > 0;
-    empty.textContent = q ? 'Tidak ada halaman yang cocok.' : '';
+    empty.textContent = q ? t('nt_pages_none') : '';
     clearAll.disabled = !pages.length;
     exportJson.disabled = !pages.length;
     exportCsv.disabled = !pages.length;
@@ -188,23 +192,23 @@ export async function render(root, ctx) {
 
   // ---------- backup ----------
   const file = h('input', { type: 'file', id: 'nt-import-file', accept: '.json,application/json', hidden: true });
-  const exportJson = button('Ekspor JSON', { id: 'nt-export-json', ic: 'download' });
-  const exportCsv = button('Ekspor CSV', { id: 'nt-export-csv', ic: 'download' });
+  const exportJson = button(t('nt_export_json'), { id: 'nt-export-json', ic: 'download' });
+  const exportCsv = button(t('nt_export_csv'), { id: 'nt-export-csv', ic: 'download' });
   const backup = row({
-    title: 'Cadangan catatan',
-    desc: 'JSON bisa diimpor kembali (juga di komputer lain); CSV untuk dibuka di spreadsheet.',
-    control: h('span', { class: 'btn-row' }, exportJson, exportCsv, button('Impor JSON', { id: 'nt-import', ic: 'upload' }), file),
-    extra: 'backup ekspor impor export import csv',
+    title: t('nt_backup_title'),
+    desc: t('nt_backup_desc'),
+    control: h('span', { class: 'btn-row' }, exportJson, exportCsv, button(t('nt_import_json'), { id: 'nt-import', ic: 'upload' }), file),
+    extra: t('nt_backup_kw'),
   });
   const backupMsg = rowMsg(backup);
   const stamp = () => new Date().toISOString().slice(0, 10);
   const exportAs = async (kind) => {
     showMsg(backupMsg, '');
     const result = await ctx.send('nt:export');
-    if (!result?.ok) return showMsg(backupMsg, errorText(result, 'Gagal mengekspor'));
+    if (!result?.ok) return showMsg(backupMsg, errorText(result, t('nt_export_fail')));
     if (kind === 'json') download(`catatan-tempel-${stamp()}.json`, 'application/json', JSON.stringify(result.backup, null, 2));
     else download(`catatan-tempel-${stamp()}.csv`, 'text/csv;charset=utf-8', result.csv);
-    ctx.toast(`Catatan diekspor ke file ${kind.toUpperCase()}`, { icon: 'download' });
+    ctx.toast(t('nt_exported', kind.toUpperCase()), { icon: 'download' });
   };
   exportJson.addEventListener('click', () => exportAs('json'));
   exportCsv.addEventListener('click', () => exportAs('csv'));
@@ -218,25 +222,25 @@ export async function render(root, ctx) {
     try {
       backupData = JSON.parse(await picked.text());
     } catch {
-      return showMsg(backupMsg, 'File ini bukan JSON yang valid.');
+      return showMsg(backupMsg, t('nt_bad_json'));
     }
     const mode = await askImportMode(picked.name);
     if (!mode) return;
     const result = await ctx.send('nt:import', { backup: backupData, mode });
-    if (!result?.ok) return showMsg(backupMsg, errorText(result, 'Gagal mengimpor'));
+    if (!result?.ok) return showMsg(backupMsg, errorText(result, t('nt_import_fail')));
     ctx.markSaved();
-    ctx.toast(`${NF.format(result.count)} catatan diimpor`, { icon: 'upload' });
+    ctx.toast(tn('nt_imported', result.count), { icon: 'upload' });
   });
 
-  const clearAll = h('button', { class: 'btn danger sm rp', type: 'button', id: 'nt-clear-all' }, icon('trash'), 'Hapus semua');
-  const clearRow = row({ title: 'Hapus semua catatan', desc: 'Menghapus catatan di semua halaman. Ekspor dulu bila ingin menyimpannya.', control: clearAll, extra: 'hapus reset' });
+  const clearAll = h('button', { class: 'btn danger sm rp', type: 'button', id: 'nt-clear-all' }, icon('trash'), t('nt_panel_clear'));
+  const clearRow = row({ title: t('nt_clearall_title'), desc: t('nt_clearall_desc'), control: clearAll, extra: t('nt_clearall_kw') });
   clearAll.addEventListener('click', async () => {
     const total = pages.reduce((n, p) => n + p.count, 0);
-    if (!(await confirmDanger('Hapus semua catatan?', `${NF.format(total)} catatan di ${NF.format(pages.length)} halaman akan dihapus dan tidak bisa dikembalikan.`, 'Hapus semua'))) return;
+    if (!(await confirmDanger(t('nt_clearall_confirm'), t('nt_clearall_body', scope(total, pages.length)), t('nt_panel_clear')))) return;
     const result = await ctx.send('nt:clearAll');
-    if (!result?.ok) return showMsg(rowMsg(clearRow), errorText(result, 'Gagal menghapus'));
+    if (!result?.ok) return showMsg(rowMsg(clearRow), errorText(result, t('nt_delete_fail')));
     ctx.markSaved();
-    ctx.toast('Semua catatan dihapus', { icon: 'trash' });
+    ctx.toast(t('nt_all_deleted'), { icon: 'trash' });
   });
 
   // Follow changes made anywhere (notes typed on a page, the popup, an import).

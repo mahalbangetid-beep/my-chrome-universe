@@ -2,6 +2,7 @@
 // and the editor tab. Shapes are plain data (see store.js cleanShapes); coordinates are base-image pixels.
 import { arrowHead, pixelate, shapeBounds, markBlend, LIMITS } from './store.js';
 
+const t = (k) => chrome.i18n.getMessage(k) || k; // no import: this module also loads inside the content script
 const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
 const dark = (color) => color === '#EEF1FF';
 
@@ -125,7 +126,7 @@ export async function saveBlob(blob, name, fmt) {
     try {
       const handle = await showSaveFilePicker({
         suggestedName: name,
-        types: [{ description: jpg ? 'Gambar JPG' : 'Gambar PNG', accept: { [jpg ? 'image/jpeg' : 'image/png']: [jpg ? '.jpg' : '.png'] } }],
+        types: [{ description: jpg ? t('sh_file_jpg') : t('sh_file_png'), accept: { [jpg ? 'image/jpeg' : 'image/png']: [jpg ? '.jpg' : '.png'] } }],
       });
       const out = await handle.createWritable();
       await out.write(blob);

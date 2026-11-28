@@ -1,11 +1,15 @@
 // Helpers shared by the dashboard and the popup panel.
 import { STORAGE_KEY, normalize, emptyData } from './store.js';
+import { t } from '../../core/i18n.js';
 
 export function send(type, payload = {}) {
   return chrome.runtime.sendMessage({ type, ...payload });
 }
 
 export const runOp = (op) => send('tm:op', { op });
+
+// A sentence with two counts: key_{1|n}_{1|n} (English pluralises both; {1} and {2} are the counts).
+export const tn2 = (key, a, b) => t(`${key}_${a === 1 ? '1' : 'n'}_${b === 1 ? '1' : 'n'}`, a, b);
 
 export async function loadData() {
   const { [STORAGE_KEY]: data } = await chrome.storage.local.get(STORAGE_KEY);

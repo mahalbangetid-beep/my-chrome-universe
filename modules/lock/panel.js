@@ -6,38 +6,39 @@ import { loadStyles, offNotice, messageLine } from '../../core/panel.js';
 import { errorText } from '../../core/dom.js';
 import { hydrateIcons } from '../../ui/icons.js';
 import { shake, wait } from '../../ui/motion.js';
+import { t, tn } from '../../core/i18n.js';
 
 // Inline form; prompt() is unreliable in popups.
 const MARKUP = `
   <div class="lock-hero" id="lock-hero" style="--i:0">
     <svg class="big ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="ic-body" x="3" y="11" width="18" height="11" rx="2"/><path class="shackle ic-body" d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.2"/></svg>
-    <b>Browser terbuka</b><span>Semua modul bisa dipakai</span>
+    <b>${t('lk_panel_open_h')}</b><span>${t('lk_panel_open_sub')}</span>
   </div>
   <ul class="facts" style="--i:1">
-    <li><i data-ic="clock"></i>Kunci otomatis <b id="fact-idle"></b></li>
-    <li><i data-ic="monitor"></i>Kunci saat layar dikunci <b id="fact-screen"></b></li>
-    <li><i data-ic="key"></i>Pintasan <span class="k" id="fact-key"></span></li>
+    <li><i data-ic="clock"></i>${t('lk_fact_idle')} <b id="fact-idle"></b></li>
+    <li><i data-ic="monitor"></i>${t('lk_fact_screen')} <b id="fact-screen"></b></li>
+    <li><i data-ic="key"></i>${t('lk_fact_key')} <span class="k" id="fact-key"></span></li>
   </ul>
-  <button class="btn primary block rp" type="button" id="lock" style="--i:2"><i data-ic="lock"></i>Kunci sekarang</button>
+  <button class="btn primary block rp" type="button" id="lock" style="--i:2"><i data-ic="lock"></i>${t('lk_lock_now')}</button>
   <form class="off-form" id="disable-form" style="--i:3" hidden>
-    <label class="lbl-sm" for="disable-current">Password saat ini (wajib untuk mematikan)</label>
+    <label class="lbl-sm" for="disable-current">${t('lk_pw_current_req')}</label>
     <div class="off-row">
       <input class="input" type="password" id="disable-current" autocomplete="current-password" required>
-      <button class="btn danger sm rp" type="submit">Matikan</button>
-      <button class="btn ghost sm rp" type="button" id="disable-cancel">Batal</button>
+      <button class="btn danger sm rp" type="submit">${t('lk_turn_off')}</button>
+      <button class="btn ghost sm rp" type="button" id="disable-cancel">${t('lk_cancel')}</button>
     </div>
   </form>
-  <button class="btn ghost block sm rp" type="button" id="lock-settings" style="--i:4"><i data-ic="sliders"></i>Atur Browser Lock</button>
+  <button class="btn ghost block sm rp" type="button" id="lock-settings" style="--i:4"><i data-ic="sliders"></i>${t('lk_open_settings')}</button>
 `;
 
 export async function status() {
   const state = await send('lock:getState');
-  return state.enabled ? 'aktif' : 'nonaktif';
+  return state.enabled ? t('lk_status_on') : t('lk_status_off');
 }
 
 function settingsButton() {
   const template = document.createElement('template');
-  template.innerHTML = '<button class="btn ghost block sm rp" type="button" style="--i:1"><i data-ic="sliders"></i>Atur Browser Lock</button>';
+  template.innerHTML = `<button class="btn ghost block sm rp" type="button" style="--i:1"><i data-ic="sliders"></i>${t('lk_open_settings')}</button>`;
   hydrateIcons(template.content);
   const button = template.content.firstElementChild;
   button.addEventListener('click', openSettings);
@@ -66,13 +67,13 @@ export async function render(root, { disable = false } = {}) {
   form.append(msg);
 
   if (!(await chrome.extension.isAllowedIncognitoAccess().catch(() => true))) {
-    $('lock').before(Object.assign(document.createElement('p'), { className: 'lbl-sm', textContent: 'Mode Incognito belum diizinkan untuk ekstensi ini, jadi jendela Incognito tidak ikut terkunci.' }));
+    $('lock').before(Object.assign(document.createElement('p'), { className: 'lbl-sm', textContent: t('lk_incognito_off') }));
   }
   if (!root.isConnected) return;
 
   const idle = state.settings?.idleMinutes || 0;
-  $('fact-idle').textContent = idle ? `${idle} menit` : 'Mati';
-  $('fact-screen').textContent = state.settings?.lockOnScreenLock ? 'Aktif' : 'Mati';
+  $('fact-idle').textContent = idle ? tn('lk_minutes', idle) : t('lk_off');
+  $('fact-screen').textContent = state.settings?.lockOnScreenLock ? t('lk_on') : t('lk_off');
   if (keys) {
     $('fact-key').classList.add('keys');
     keys.split('+').forEach((k, i) => {
@@ -80,7 +81,7 @@ export async function render(root, { disable = false } = {}) {
       $('fact-key').append(Object.assign(document.createElement('kbd'), { textContent: k }));
     });
   } else {
-    $('fact-key').textContent = 'Belum diatur';
+    $('fact-key').textContent = t('lk_not_set');
   }
 
   const showForm = () => {

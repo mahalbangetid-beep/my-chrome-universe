@@ -1,6 +1,7 @@
 import { convertFilterList, assignIds, PRIORITY } from './filters.js';
 import { createEngine, hostMatches } from './cosmetic.js';
 import { FEED_STATE_KEY, checkForUpdates, clearFeedUpdates, feedAdditions, feedCosmetic, readFeedState, syncDisabledStaticRules } from './updater.js';
+import { t } from '../../core/i18n.js';
 import { registerMenuProvider, rebuildMenus } from '../../core/menus.js';
 import { guardAction, messageAllowed, senderAllowed } from '../../core/gate.js';
 import { isModuleEnabled, onModuleStatesChanged } from '../../core/modules.js';
@@ -172,7 +173,7 @@ async function applyBadge(settings) {
 registerMenuProvider('adblock', async () => {
   const settings = await getSettings();
   return settings.contextMenu && !isOff(settings)
-    ? [{ id: MENU_ID, title: 'Blokir elemen…', contexts: ['page', 'image', 'link', 'frame', 'video'] }]
+    ? [{ id: MENU_ID, title: t('ab_menu_block'), contexts: ['page', 'image', 'link', 'frame', 'video'] }]
     : [];
 });
 
@@ -214,7 +215,7 @@ async function applyOnce() {
   await applyRulesets(settings);
   const failed = await applyDynamicRules(settings);
   await syncDisabledStaticRules((await getLists()).map((l) => l.id), !feedDropped).catch((err) => failed.push(String(err?.message || err)));
-  if (feedDropped) failed.push('Aturan dari pembaruan filter dilewati: kuota aturan penuh');
+  if (feedDropped) failed.push(t('ab_err_quota'));
   await applyBadge(settings);
   await applyYoutube(settings);
   // Settings are already applied; a menu failure must not turn the reply into an error.
@@ -378,7 +379,7 @@ const handlers = {
 
   async 'ab:setAllowlisted'({ domain, allowlisted, tabId }) {
     const site = normalizeDomain(domain);
-    if (!site) return { ok: false, error: 'Domain tidak valid' };
+    if (!site) return { ok: false, error: t('ab_err_domain') };
     // Removing also drops broader entries that cover this site (e.g. example.com for www.example.com).
     const { allowlist } = await saveSettings((settings) => ({
       allowlist: allowlisted
@@ -398,7 +399,7 @@ const handlers = {
   },
 
   async 'ab:startPicker'({ tabId }) {
-    if (isOff(await getSettings())) return { ok: false, error: 'Pemblokiran sedang tidak aktif.' };
+    if (isOff(await getSettings())) return { ok: false, error: t('ab_err_off') };
     await startPicker(tabId);
     return { ok: true };
   },
@@ -406,10 +407,10 @@ const handlers = {
   // From the picker: add "domain##selector" and hide it right away.
   async 'ab:addFilter'({ filter }, sender) {
     const line = String(filter || '').trim();
-    if (!line || line.includes('\n')) return { ok: false, error: 'Filter tidak valid' };
+    if (!line || line.includes('\n')) return { ok: false, error: t('ab_err_filter') };
     // Saved filters that convert to nothing (e.g. a selector with "{") would report success and hide nothing.
     const parsed = convertFilterList(line);
-    if (!parsed.rules.length && !parsed.stats.cosmetic) return { ok: false, error: 'Filter tidak didukung' };
+    if (!parsed.rules.length && !parsed.stats.cosmetic) return { ok: false, error: t('ab_err_filter_unsupported') };
     await saveSettings((settings) => ({ customFilters: settings.customFilters ? `${settings.customFilters.trimEnd()}\n${line}` : line }));
     const { settings: applied } = await applyAll();
     const tabId = sender?.tab?.id;
@@ -470,9 +471,9 @@ const handlers = {
       try {
         parsed = new URL(url);
       } catch {
-        return { ok: false, error: 'URL tidak valid' };
+        return { ok: false, error: t('ab_err_url') };
       }
-      if (!/^https?:$/.test(parsed.protocol)) return { ok: false, error: 'URL harus http(s)' };
+      if (!/^https?:$/.test(parsed.protocol)) return { ok: false, error: t('ab_err_url_scheme') };
       if (!parsed.pathname.endsWith('/')) parsed.pathname += '/';
       feedUrl = parsed.href;
     }

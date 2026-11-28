@@ -7,6 +7,9 @@
   for (const old of document.querySelectorAll('mcu-shot')) old.remove();
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const t = (k, ...s) => chrome.i18n.getMessage(k, s.map(String)) || k;
+  // Fills the {1}, {2} of a sentence with elements (<kbd> keys) without cutting the sentence into pieces.
+  const withKeys = (key, ...keys) => t(key, ...keys.map((_, i) => `\u0001${i}\u0001`)).split('\u0001').map((p, i) => (i % 2 ? make('kbd', {}, keys[Number(p)]) : p));
   const send = (message) => chrome.runtime.sendMessage(message).catch((err) => ({ ok: false, error: String(err?.message || err) }));
   const frames = (n = 2) => new Promise((r) => { const step = (k) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -129,9 +132,9 @@
 
   // ---------- mode chooser ----------
   const MODES = [
-    ['area', 'Pilih area', 'Tarik kotak, edit langsung'],
-    ['visible', 'Layar terlihat', 'Bagian yang sedang tampil'],
-    ['full', 'Halaman penuh', 'Scroll otomatis, satu gambar'],
+    ['area', t('sh_mode_area'), t('sh_mode_area_sub')],
+    ['visible', t('sh_mode_visible'), t('sh_mode_visible_sub')],
+    ['full', t('sh_mode_full'), t('sh_mode_full_sub')],
   ];
 
   function chooser() {
@@ -142,9 +145,9 @@
       b.addEventListener('click', (e) => { ripple(b, e); setTimeout(() => go(id), 180); });
       return b;
     });
-    const box = make('div', { class: 'chooser', role: 'dialog', 'aria-label': 'Ambil screenshot' },
-      make('h2', {}, 'Ambil screenshot'), make('div', { class: 'modes' }, ...cards),
-      make('div', { class: 'foot' }, make('kbd', {}, 'Esc'), ' batal · langsung ke Pilih area: ', make('kbd', {}, 'Alt+Shift+P')));
+    const box = make('div', { class: 'chooser', role: 'dialog', 'aria-label': t('sh_chooser_title') },
+      make('h2', {}, t('sh_chooser_title')), make('div', { class: 'modes' }, ...cards),
+      make('div', { class: 'foot' }, ...withKeys('sh_chooser_foot', 'Esc', 'Alt+Shift+P')));
     view = make('div', { class: 'layer scrim' }, box);
     view.addEventListener('click', (e) => { if (e.target === view) clear(); });
     root.append(view);
@@ -163,14 +166,14 @@
   function go(mode) {
     if (mode === 'area') return selectArea();
     clear();
-    if (mode === 'visible') return hiddenCall({ type: 'sh:visible' }).then((r) => { if (!r?.ok) toast(r?.error === 'locked' ? 'Browser terkunci.' : r?.error || 'Screenshot gagal.', true); });
+    if (mode === 'visible') return hiddenCall({ type: 'sh:visible' }).then((r) => { if (!r?.ok) toast(r?.error === 'locked' ? t('sh_locked') : r?.error || t('sh_err_failed'), true); });
     return fullPage();
   }
 
   // ---------- select area ----------
   function selectArea() {
     clear();
-    const hint = make('div', { class: 'hint' }, 'Tarik untuk memilih area · ', make('kbd', {}, 'Esc'), ' batal');
+    const hint = make('div', { class: 'hint' }, ...withKeys('sh_hint_select', 'Esc'));
     const sel = make('div', { class: 'sel', hidden: true }, make('div', { class: 'size' }));
     for (const [l, t] of [['-6px', '-6px'], ['calc(100% - 4px)', '-6px'], ['-6px', 'calc(100% - 4px)'], ['calc(100% - 4px)', 'calc(100% - 4px)']]) {
       const k = make('i'); k.style.left = l; k.style.top = t; sel.append(k);
@@ -208,7 +211,7 @@
 
   async function captureArea(rect) {
     const [{ draw, store }, res] = await Promise.all([load(), hiddenCall({ type: 'sh:capture' })]);
-    if (!res?.ok) { clear(); return toast(res?.error === 'locked' ? 'Browser terkunci.' : res?.error || 'Screenshot gagal.', true); }
+    if (!res?.ok) { clear(); return toast(res?.error === 'locked' ? t('sh_locked') : res?.error || t('sh_err_failed'), true); }
     const img = new Image();
     img.src = res.dataUrl;
     await img.decode();
@@ -222,7 +225,7 @@
   }
 
   // ---------- editing the area in place ----------
-  const TOOLS = [['pen', 'Pena'], ['arrow', 'Panah'], ['box', 'Kotak'], ['text', 'Teks'], ['mark', 'Stabilo'], ['blur', 'Sensor (blur)']];
+  const TOOLS = [['pen', t('sh_tool_pen')], ['arrow', t('sh_tool_arrow')], ['box', t('sh_tool_box')], ['text', t('sh_tool_text')], ['mark', t('sh_tool_mark')], ['blur', t('sh_tool_blur')]];
 
   function editArea(rect, base, draw, store) {
     clear();
@@ -232,7 +235,7 @@
     let live = null;
     let moving = null; // { shape, x, y } while a text label is dragged
     const textAt = (x, y) => [...shapes].reverse().find((s) => s.type === 'text' && store.hitTest(s, x, y, 4 * scale));
-    const canvas = make('canvas', { width: base.width, height: base.height, 'aria-label': 'Hasil screenshot, bisa dicoret' });
+    const canvas = make('canvas', { width: base.width, height: base.height, 'aria-label': t('sh_aria_result') });
     const ctx = canvas.getContext('2d');
     const work = make('div', { class: 'work' }, canvas);
     Object.assign(work.style, { left: `${rect.x}px`, top: `${rect.y}px`, width: `${rect.w}px`, height: `${rect.h}px` });
@@ -287,7 +290,7 @@
 
     function askText(x, y, e) {
       const r = work.getBoundingClientRect();
-      const input = make('input', { type: 'text', 'aria-label': 'Teks', maxlength: '500' });
+      const input = make('input', { type: 'text', 'aria-label': t('sh_tool_text'), maxlength: '500' });
       Object.assign(input.style, { left: `${e.clientX - r.left}px`, top: `${e.clientY - r.top - 14}px` });
       work.append(input);
       requestAnimationFrame(() => input.focus());
@@ -313,20 +316,20 @@
       return b;
     });
     const swatches = store.SHOT_COLORS.slice(0, 4).map((c, i) => {
-      const b = make('button', { class: 'sw', type: 'button', 'aria-label': ['Merah', 'Kuning', 'Hijau', 'Biru'][i], 'aria-pressed': String(i === 0) });
+      const b = make('button', { class: 'sw', type: 'button', 'aria-label': [t('sh_color_red'), t('sh_color_yellow'), t('sh_color_green'), t('sh_color_blue')][i], 'aria-pressed': String(i === 0) });
       b.style.setProperty('--c', c);
       b.addEventListener('click', () => { color = c; for (const x of swatches) x.setAttribute('aria-pressed', String(x === b)); });
       return b;
     });
-    const undo = make('button', { class: 'tool', type: 'button', 'aria-label': 'Urungkan' }, icon(ICON.undo), make('span', { class: 'tip' }, 'Urungkan (Ctrl Z)'));
+    const undo = make('button', { class: 'tool', type: 'button', 'aria-label': t('sh_undo') }, icon(ICON.undo), make('span', { class: 'tip' }, t('sh_undo_tip')));
     undo.addEventListener('click', () => { shapes.pop(); paint(); });
-    const toEditor = make('button', { class: 'act ed', type: 'button' }, icon(ICON.editor), 'Buka di editor');
-    const dl = make('button', { class: 'act dl', type: 'button' }, icon(ICON.download), 'Unduh');
-    const cpLabel = make('span', {}, 'Salin');
+    const toEditor = make('button', { class: 'act ed', type: 'button' }, icon(ICON.editor), t('sh_open_editor'));
+    const dl = make('button', { class: 'act dl', type: 'button' }, icon(ICON.download), t('sh_download'));
+    const cpLabel = make('span', {}, t('sh_copy'));
     const cp = make('button', { class: 'act cp', type: 'button' }, icon(ICON.copy), cpLabel);
-    const close = make('button', { class: 'tool', type: 'button', 'aria-label': 'Tutup' }, icon(ICON.close), make('span', { class: 'tip' }, 'Tutup (Esc)'));
+    const close = make('button', { class: 'tool', type: 'button', 'aria-label': t('sh_close') }, icon(ICON.close), make('span', { class: 'tip' }, t('sh_close_tip')));
     close.addEventListener('click', clear);
-    const dock = make('div', { class: 'dock', role: 'toolbar', 'aria-label': 'Edit screenshot' },
+    const dock = make('div', { class: 'dock', role: 'toolbar', 'aria-label': t('sh_dock_label') },
       ...toolBtns, make('span', { class: 'sep' }), ...swatches, make('span', { class: 'sep' }), undo, make('span', { class: 'sep' }), toEditor, dl, cp, close);
 
     const exportPng = () => draw.exportBlob(base, shapes, null, 'png');
@@ -337,11 +340,11 @@
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         cp.classList.add('done');
         cp.firstChild.replaceWith(icon(ICON.check));
-        cpLabel.textContent = 'Tersalin';
-        toast('Gambar disalin. Tinggal tempel (Ctrl V)');
+        cpLabel.textContent = t('sh_copied');
+        toast(t('sh_copy_done'));
         setTimeout(clear, 650); // owner's call: copying finishes the screenshot
       } catch {
-        toast('Situs ini tidak mengizinkan salin. Buka di editor untuk menyalin.', true);
+        toast(t('sh_copy_blocked'), true);
         toEditor.classList.remove('pulse');
         void toEditor.offsetWidth;
         toEditor.classList.add('pulse');
@@ -352,13 +355,13 @@
       const fmt = store.cleanSettings((await chrome.storage.local.get(store.SETTINGS_KEY))[store.SETTINGS_KEY]).format;
       const blob = await draw.exportBlob(base, shapes, null, fmt);
       const saved = await draw.saveBlob(blob, store.fileName(location.hostname, new Date(), fmt), fmt);
-      if (saved) toast(`Tersimpan: ${saved}`);
+      if (saved) toast(t('sh_saved', saved));
     });
     toEditor.addEventListener('click', async (e) => {
       ripple(toEditor, e);
       const r = await send({ type: 'sh:openEditor', dataUrl: base.toDataURL('image/png'), shapes });
       if (r?.ok) clear();
-      else toast(r?.error || 'Editor tidak bisa dibuka.', true);
+      else toast(r?.error || t('sh_err_editor'), true);
     });
 
     view = make('div', { class: 'layer' }, work, dock);
@@ -385,16 +388,16 @@
   async function fullPage() {
     fullCancel = false;
     // The UI is hidden for the whole run (it would show in every strip), so say how to stop first.
-    toast('Mengambil satu halaman penuh… tekan Esc untuk batal');
+    toast(t('sh_full_wait'));
     await sleep(1200);
-    if (fullCancel) { fullCancel = null; return toast('Screenshot halaman penuh dibatalkan.', true); }
+    if (fullCancel) { fullCancel = null; return toast(t('sh_full_canceled'), true); }
     root.querySelector('.toast')?.classList.remove('on');
     host.style.display = 'none';
     const r = await send({ type: 'sh:fullStart' });
     host.style.display = '';
     fullCancel = null;
-    if (r?.cancelled) toast('Screenshot halaman penuh dibatalkan.', true);
-    else if (!r?.ok) toast(r?.error === 'locked' ? 'Browser terkunci.' : r?.error || 'Screenshot gagal.', true);
+    if (r?.cancelled) toast(t('sh_full_canceled'), true);
+    else if (!r?.ok) toast(r?.error === 'locked' ? t('sh_locked') : r?.error || t('sh_err_failed'), true);
   }
   // Instant even on pages with scroll-behavior: smooth, so a frame is never caught mid-scroll.
   const jump = (x, y) => scrollTo({ left: x, top: y, behavior: 'instant' });

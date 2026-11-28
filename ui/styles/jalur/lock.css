@@ -92,7 +92,8 @@ body { overflow: hidden; }
 .btn-unlock.ok { background-color: var(--good); border-color: var(--good); color: var(--paper); pointer-events: none; }
 .btn-unlock.ok .lbl { display: none; }
 .btn-unlock.ok .done { display: inline-flex; align-items: center; gap: var(--s2); animation: in-up var(--dur-2) var(--ease-snap); }
-.btn-unlock.ok .done::after { content: "Berhasil"; }
+.btn-unlock.ok .done::after { content: "Done"; }
+:lang(id) .btn-unlock.ok .done::after { content: "Berhasil"; }
 .link { margin-top: 0; }
 
 /* feedback: the page's own messages; the success line is announced but not drawn (the green button says it) */

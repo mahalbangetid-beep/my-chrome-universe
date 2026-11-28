@@ -3,6 +3,7 @@
 // the top bar, search results view, shortcuts and the arrival/welcome live here.
 import { search } from './store.js';
 import { send, runOp, loadData, onDataChanged, h } from './common.js';
+import { t, tn, LOCALE, applyI18n } from '../../core/i18n.js';
 import { guardPage } from '../../core/page-guard.js';
 import { isModuleEnabled, getModuleStates, onModuleStatesChanged } from '../../core/modules.js';
 import { initAppearance, watchAppearance, consumeWelcome, isLight, styleHas } from '../../ui/appearance.js';
@@ -27,6 +28,7 @@ import { exportData, readImportFile, importData, importBookmarks } from './dashb
 import { setupBoard, loadBoard, renderBoard, leaveBoard, openNote, boardPages, noteTotal } from '../notes/board.js';
 
 await guardPage('tab');
+applyI18n();
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,7 +37,7 @@ const $ = (id) => document.getElementById(id);
 // themselves, but tabs.update to chrome://new-tab-page/ works (checked in Chromium).
 // The notice stays as the fallback when that is not possible.
 async function leaveDashboard() {
-  document.title = 'Tab Baru';
+  document.title = t('tm_new_tab');
   const enable = h('button', {
     type: 'button',
     class: 'btn primary rp',
@@ -43,8 +45,8 @@ async function leaveDashboard() {
       const result = await send('core:setModule', { id: 'tabs', enabled: true });
       if (result?.ok) location.reload();
     },
-  }, 'Aktifkan Tab Manager');
-  document.body.replaceChildren(h('main', { class: 'module-off' }, h('p', {}, 'Tab Manager sedang nonaktif.'), enable));
+  }, t('tm_enable'));
+  document.body.replaceChildren(h('main', { class: 'module-off' }, h('p', {}, t('tm_off_notice')), enable));
   const tab = await chrome.tabs.getCurrent().catch(() => null);
   if (tab) await chrome.tabs.update(tab.id, { url: 'chrome://new-tab-page/' }).catch(() => {});
   return new Promise(() => {});
@@ -85,7 +87,7 @@ let data = await loadData();
 const params = new URLSearchParams(location.search);
 let query = params.get('q') || '';
 // 'space' (collections of the active space) or 'notes' (the sticky notes board, ?view=catatan).
-let view = params.get('view') === 'catatan' && modules.notes ? 'notes' : 'space';
+let view = params.get('view') === 'catatan' && modules.notes ? 'notes' : 'space'; // i18n-ok: URL parameter value shared with the Notes module links, not UI text
 if (modules.notes) await loadBoard();
 setupCollections({ getData: () => data, thisTab, sky });
 
@@ -266,7 +268,7 @@ function setBlocked(total, animate) {
   if (!Number.isFinite(total) || total === abShown) return;
   abShown = total;
   if (animate) countUp($('ab-count'), total, 1600);
-  else $('ab-count').textContent = new Intl.NumberFormat('id-ID').format(total);
+  else $('ab-count').textContent = new Intl.NumberFormat(LOCALE).format(total);
 }
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes['ab:total'] && !$('chip-ab').hidden) setBlocked(changes['ab:total'].newValue || 0, false);
@@ -284,7 +286,7 @@ async function lockNow() {
   const result = await collapseThenLock($('tm'));
   if (result?.ok) return; // this page is about to close
   locking = false;
-  toast(modules.lock ? 'Gagal mengunci browser' : 'Browser Lock sedang nonaktif', { icon: 'info' });
+  toast(modules.lock ? t('tm_lock_failed') : t('tm_lock_off'), { icon: 'info' });
 }
 
 function showModules(states, options) {
@@ -304,15 +306,15 @@ onModuleStatesChanged((states) => {
 
 // Theme button: flips the theme shown (light ↔ dark), stored in the shared appearance so every
 // open page follows. "Otomatis" stays available in Settings.
-const THEME_INFO = { light: ['sun', 'Tema terang (Fajar)'], dark: ['moon', 'Tema gelap (Malam)'] };
+const THEME_INFO = { light: ['sun', t('tm_theme_light')], dark: ['moon', t('tm_theme_dark')] };
 const shownTheme = () => (isLight(appearance) ? 'light' : 'dark');
 function showTheme() {
   // Semesta shows the current theme on the button; Jalur shows what a click does (sun in dark), as its mockup does.
   const action = styleHas('themeAction');
   const [name, label] = THEME_INFO[action ? (shownTheme() === 'light' ? 'dark' : 'light') : shownTheme()];
   $('theme-btn').replaceChildren(icon(name));
-  $('theme-btn').title = action ? `Ganti tema: ${label}` : label;
-  $('theme-btn').setAttribute('aria-label', action ? `Ganti tema (jadi: ${label})` : `Ganti tema (sekarang: ${label})`);
+  $('theme-btn').title = action ? t('tm_theme_title', label) : label;
+  $('theme-btn').setAttribute('aria-label', action ? t('tm_theme_aria_to', label) : t('tm_theme_aria_now', label));
 }
 showTheme();
 watchAppearance((next) => {
@@ -338,7 +340,7 @@ watchAppearance((next) => {
 async function toggleTheme(source = $('theme-btn')) {
   const next = shownTheme() === 'light' ? 'dark' : 'light';
   const result = await send('core:setAppearance', { patch: { theme: next } });
-  if (!result?.ok) return toast(result?.error || 'Gagal mengganti tema', { icon: 'info' });
+  if (!result?.ok) return toast(result?.error || t('tm_theme_failed'), { icon: 'info' });
   sky?.burstAt(source, 16);
   toast(THEME_INFO[next][1], { icon: THEME_INFO[next][0] });
 }
@@ -358,42 +360,42 @@ $('import-file').addEventListener('change', async (e) => {
   try {
     incoming = await readImportFile(file);
   } catch (err) {
-    return toast(`Gagal membaca file: ${err.message}`, { icon: 'info' });
+    return toast(t('tm_err_read_file', err.message), { icon: 'info' });
   }
   const mode = await askImportMode(file.name);
-  if (mode) await act(importData(incoming, mode), 'Data diimpor', 'upload');
+  if (mode) await act(importData(incoming, mode), t('tm_data_imported'), 'upload');
 });
 
 async function addSpace() {
-  const name = await askText('Ruang baru', 'Nama ruang');
+  const name = await askText(t('tm_new_space'), t('tm_space_name_label'));
   if (!name) return;
   clearSearch();
-  await act(runOp({ type: 'space/create', name }), `Ruang “${name}” dibuat`, 'plus');
+  await act(runOp({ type: 'space/create', name }), t('tm_space_created', name), 'plus');
 }
 
 function commands() {
   const narrow = matchMedia('(max-width: 1180px)').matches;
   const allFolded = activeSpace().collections.length > 0 && activeSpace().collections.every((c) => c.collapsed);
   return [
-    { ic: 'download', label: 'Simpan sesi (semua tab di jendela ini)', keywords: 'simpan tab', hint: 'Alt+Shift+S', run: () => saveSession() },
-    modules.lock && { ic: 'lock', label: 'Kunci browser sekarang', hint: 'Alt+Shift+L', run: lockNow },
-    { ic: 'copy', label: 'Hapus tab duplikat', keywords: 'tutup ganda', run: () => dedupe() },
-    modules.notes && { ic: 'note', label: 'Lihat semua catatan tempel', keywords: 'catatan note sticky papan', run: showNotes },
-    { ic: 'plus', label: 'Buat koleksi baru', run: () => { clearSearch(); render().then(() => addCollection()); } },
-    { ic: 'plus', label: 'Buat ruang baru', run: addSpace },
-    !query && { ic: 'fold', label: allFolded ? 'Bentangkan semua koleksi' : 'Lipat semua koleksi', run: () => foldAll() },
-    narrow && { ic: 'window', label: 'Tampilkan tab terbuka', run: openDrawer },
-    { ic: THEME_INFO[shownTheme()][0], label: 'Ganti tema', keywords: 'gelap terang malam fajar tampilan', run: () => toggleTheme() },
-    { ic: 'help', label: 'Tunjukkan kerangka Tab Manager', keywords: 'panduan bantuan', run: () => showGuide() },
-    { ic: 'settings', label: 'Buka pengaturan', run: () => { location.href = $('settings-btn').href; } },
-    { ic: 'download', label: 'Ekspor data (JSON)', keywords: 'cadangan backup', run: () => exportData(data) },
-    { ic: 'upload', label: 'Impor data (JSON)…', keywords: 'cadangan backup toby', run: importJson },
+    { ic: 'download', id: 'save', label: t('tm_cmd_save_session'), keywords: t('tm_kw_save'), hint: 'Alt+Shift+S', run: () => saveSession() },
+    modules.lock && { id: 'lock', ic: 'lock', label: t('tm_cmd_lock'), hint: 'Alt+Shift+L', run: lockNow },
+    { id: 'dedupe', ic: 'copy', label: t('tm_cmd_dedupe'), keywords: t('tm_kw_dedupe'), run: () => dedupe() },
+    modules.notes && { id: 'notes', ic: 'note', label: t('tm_cmd_notes'), keywords: t('tm_kw_notes'), run: showNotes },
+    { id: 'new_col', ic: 'plus', label: t('tm_cmd_new_col'), run: () => { clearSearch(); render().then(() => addCollection()); } },
+    { id: 'new_space', ic: 'plus', label: t('tm_cmd_new_space'), run: addSpace },
+    !query && { id: allFolded ? 'unfold' : 'fold', ic: 'fold', label: allFolded ? t('tm_cmd_unfold') : t('tm_cmd_fold'), run: () => foldAll() },
+    narrow && { id: 'show_open', ic: 'window', label: t('tm_cmd_show_open'), run: openDrawer },
+    { id: 'theme', ic: THEME_INFO[shownTheme()][0], label: t('tm_theme_switch'), keywords: t('tm_kw_theme'), run: () => toggleTheme() },
+    { id: 'guide', ic: 'help', label: t('tm_cmd_guide'), keywords: t('tm_kw_guide'), run: () => showGuide() },
+    { id: 'settings', ic: 'settings', label: t('tm_cmd_settings'), run: () => { location.href = $('settings-btn').href; } },
+    { id: 'export', ic: 'download', label: t('tm_cmd_export'), keywords: t('tm_kw_export'), run: () => exportData(data) },
+    { id: 'import', ic: 'upload', label: t('tm_cmd_import'), keywords: t('tm_kw_import'), run: importJson },
     {
-      ic: 'folder', label: 'Impor bookmark Chrome', keywords: 'penanda',
-      run: async () => act(importBookmarks(), (r) => `${r.count} folder bookmark diimpor ke ruang “Bookmark Chrome”`, 'upload'),
+      id: 'bookmarks', ic: 'folder', label: t('tm_import_bookmarks'), keywords: t('tm_kw_bookmarks'),
+      run: async () => act(importBookmarks(), (r) => tn('tm_bm_imported', r.count), 'upload'),
     },
-    { ic: 'key', label: 'Pintasan keyboard…', keywords: 'shortcut tombol', run: () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
-    ...data.spaces.map((s) => ({ ic: 'globe', label: `Pindah ke ruang ${s.name}`, run: () => activate(s.id) })),
+    { id: 'shortcuts', ic: 'key', label: t('tm_cmd_shortcuts'), keywords: t('tm_kw_shortcuts'), run: () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+    ...data.spaces.map((s) => ({ ic: 'globe', label: t('tm_cmd_goto_space', s.name), run: () => activate(s.id) })),
   ].filter(Boolean);
 }
 
@@ -403,7 +405,7 @@ setupPalette({
   onReveal: reveal,
   onOpenCard: (card) => {
     chrome.tabs.create({ url: card.url, active: false });
-    toast(`Membuka ${card.title}`, { icon: 'external' });
+    toast(t('tm_opening', card.title), { icon: 'external' });
   },
   onShowAll: showAllResults,
   notes: () => (modules.notes ? boardPages() : []),

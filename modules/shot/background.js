@@ -5,12 +5,13 @@ import { putShot } from './idb.js';
 import { isModuleEnabled } from '../../core/modules.js';
 import { guardAction, messageAllowed, senderAllowed } from '../../core/gate.js';
 import { registerMenuProvider } from '../../core/menus.js';
+import { t, LOCALE } from '../../core/i18n.js';
 
 const SCRIPT = ['ui/styles.js', 'modules/shot/content.js']; // the registry first: content.js reads its CSS path from it
 const MENU_ID = 'sh-start';
 const WEB = ['http://*/*', 'https://*/*'];
-const NOT_HERE = { ok: false, error: 'Halaman ini tidak bisa di-screenshot.' };
-const OFF = { ok: false, error: 'Screenshot sedang nonaktif.' };
+const NOT_HERE = { ok: false, error: t('sh_err_not_here') };
+const OFF = { ok: false, error: t('sh_err_off') };
 const MAX_DATA_URL = 40 * 1024 * 1024;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,7 +58,7 @@ const fromActiveTab = (sender) => sender?.tab && sender.frameId === 0 && sender.
 
 async function fullPage(tab) {
   const m = await tell(tab.id, { type: 'sh:measure' });
-  if (!m?.viewH) return { ok: false, error: 'Halaman tidak menjawab.' };
+  if (!m?.viewH) return { ok: false, error: t('sh_err_no_reply') };
   const cap = pageCap(m.dpr);
   const total = Math.min(m.pageH, cap);
   const steps = scrollSteps(m.pageH, m.viewH, cap);
@@ -70,7 +71,7 @@ async function fullPage(tab) {
       if (!r || r.cancelled) return { ok: false, cancelled: true };
       // captureVisibleTab takes whatever tab is in front: stop if the viewer switched away.
       const now = await chrome.tabs.get(tab.id).catch(() => null);
-      if (!now?.active || now.windowId !== tab.windowId) return { ok: false, cancelled: true, error: 'Dibatalkan karena pindah tab.' };
+      if (!now?.active || now.windowId !== tab.windowId) return { ok: false, cancelled: true, error: t('sh_err_tab_switched') };
       chrome.action.setBadgeText({ tabId: tab.id, text: `${i + 1}/${steps.length}` }).catch(() => {});
       frames.push(await createImageBitmap(await toBlob(await capture(tab.windowId))));
       reached.push({ y: r.y });
@@ -91,7 +92,7 @@ async function fullPage(tab) {
     ctx.drawImage(f, 0, p.sy, f.width, p.h, 0, p.dy, f.width, p.h);
   }
   for (const f of frames) f.close();
-  if (m.pageH > cap) tell(tab.id, { type: 'sh:toast', text: `Halaman terlalu panjang; diambil ${cap.toLocaleString('id-ID')} px pertama.` });
+  if (m.pageH > cap) tell(tab.id, { type: 'sh:toast', text: t('sh_toast_too_long', cap.toLocaleString(LOCALE)) });
   await openEditor(tab, await canvas.convertToBlob({ type: 'image/png' }));
   return { ok: true };
 }
@@ -117,7 +118,7 @@ export const handlers = {
   async 'sh:openEditor'({ dataUrl, shapes }, sender) {
     if (!(await isModuleEnabled('shot'))) return OFF;
     if (!sender?.tab || !isWeb(sender.tab.url)) return NOT_HERE;
-    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64,') || dataUrl.length > MAX_DATA_URL) return { ok: false, error: 'Gambar tidak valid.' };
+    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64,') || dataUrl.length > MAX_DATA_URL) return { ok: false, error: t('sh_err_bad_image') };
     await openEditor(sender.tab, await toBlob(dataUrl), cleanShapes(shapes));
     return { ok: true };
   },
@@ -167,7 +168,7 @@ async function startOrFlag(tab, mode) {
   if (r?.ok || r?.error === 'locked') return;
   chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#FF8FA8' }).catch(() => {});
   chrome.action.setBadgeText({ tabId: tab.id, text: '!' }).catch(() => {});
-  chrome.action.setTitle({ tabId: tab.id, title: r?.error || 'Screenshot gagal.' }).catch(() => {});
+  chrome.action.setTitle({ tabId: tab.id, title: r?.error || t('sh_err_failed') }).catch(() => {});
   setTimeout(() => {
     chrome.action.setBadgeText({ tabId: tab.id, text: '' }).catch(() => {});
     chrome.action.setTitle({ tabId: tab.id, title: chrome.runtime.getManifest().action.default_title }).catch(() => {});

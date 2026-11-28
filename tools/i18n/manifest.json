@@ -1,0 +1,26 @@
+{
+  "ext_description": {
+    "en": "One extension for Ad Blocker, Tab Manager, Sticky Notes, Translate & Summarize, Screenshot, Right-Click Unlock and Browser Lock. All data stays local: no account, no telemetry, no \"acceptable ads\".",
+    "id": "Satu extension untuk Ad Blocker, Tab Manager, Catatan Tempel, dan Browser Lock. Semua data lokal, tanpa akun, tanpa telemetri, tanpa iklan yang diizinkan."
+  },
+  "cmd_lock_browser": {
+    "en": "Lock the browser now",
+    "id": "Kunci browser sekarang"
+  },
+  "cmd_save_session": {
+    "en": "Save every tab in this window as a collection",
+    "id": "Simpan semua tab di jendela ini sebagai koleksi"
+  },
+  "cmd_save_tab": {
+    "en": "Save the active tab to the \"Saved\" collection",
+    "id": "Simpan tab aktif ke koleksi \"Disimpan\""
+  },
+  "cmd_new_note": {
+    "en": "New sticky note on this page",
+    "id": "Tempel catatan baru di halaman ini"
+  },
+  "cmd_screenshot_area": {
+    "en": "Screenshot area",
+    "id": "Screenshot area"
+  }
+}

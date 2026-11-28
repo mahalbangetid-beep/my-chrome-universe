@@ -3,6 +3,7 @@
 // save it as a "domain##selector" filter.
 (() => {
   if (window.__abPicker) return;
+  const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
   window.__abPicker = true;
 
   const host = document.createElement('ab-picker');
@@ -34,17 +35,17 @@
   chrome.storage.onChanged.addListener(onStyle);
   shadow.innerHTML = `
     <div class="panel">
-      <h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.5" fill="#FFB547"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" transform="rotate(-24 20 20)"/><circle cx="35.2" cy="13.4" r="2.8" fill="#5EEAD4"/></svg>Blokir elemen</h1>
-      <p class="hint">Arahkan kursor ke iklan atau elemen yang ingin disembunyikan, lalu klik. Tekan Esc untuk batal.</p>
+      <h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.5" fill="#FFB547"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" transform="rotate(-24 20 20)"/><circle cx="35.2" cy="13.4" r="2.8" fill="#5EEAD4"/></svg>${t('ab_pk_title')}</h1>
+      <p class="hint">${t('ab_pk_hint')}</p>
       <div class="editor" hidden>
-        <label>Cakupan <input type="range" class="depth" min="0" max="0" value="0"></label>
-        <input type="text" class="selector" spellcheck="false" aria-label="Selector elemen">
+        <label>${t('ab_pk_scope')} <input type="range" class="depth" min="0" max="0" value="0"></label>
+        <input type="text" class="selector" spellcheck="false" aria-label="${t('ab_pk_selector_aria')}">
         <div class="count"></div>
       </div>
       <div class="row">
-        <button class="cancel">Batal</button>
-        <button class="preview-btn" disabled>Pratinjau</button>
-        <button class="primary block" disabled>Blokir</button>
+        <button class="cancel">${t('ab_pk_cancel')}</button>
+        <button class="preview-btn" disabled>${t('ab_pk_preview')}</button>
+        <button class="primary block" disabled>${t('ab_pk_block')}</button>
       </div>
     </div>`;
   const box = document.createElement('div');
@@ -126,7 +127,7 @@
 
   function updateCount() {
     const n = matches(input.value);
-    count.textContent = n < 0 ? 'Selector tidak valid' : `${n} elemen cocok`;
+    count.textContent = n < 0 ? t('ab_pk_invalid') : t(n === 1 ? 'ab_pk_matches_one' : 'ab_pk_matches_other', n);
     $('.block').disabled = n <= 0;
     $('.preview-btn').disabled = n <= 0;
   }
@@ -137,7 +138,7 @@
     for (let n = el; n && n !== document.body && n !== document.documentElement && chain.length < 6; n = n.parentElement) chain.push(n);
     depth.max = String(chain.length - 1);
     depth.value = '0';
-    $('.hint').textContent = 'Geser "Cakupan" untuk memilih elemen pembungkus yang lebih besar, atau ubah selector-nya.';
+    $('.hint').textContent = t('ab_pk_hint2');
     $('.editor').hidden = false;
     applyDepth();
   }
@@ -153,13 +154,13 @@
     if (previewStyle) {
       previewStyle.remove();
       previewStyle = null;
-      $('.preview-btn').textContent = 'Pratinjau';
+      $('.preview-btn').textContent = t('ab_pk_preview');
       return;
     }
     previewStyle = document.createElement('style');
     previewStyle.textContent = `${input.value} { display: none !important; }`;
     document.documentElement.append(previewStyle);
-    $('.preview-btn').textContent = 'Batal pratinjau';
+    $('.preview-btn').textContent = t('ab_pk_unpreview');
   }
 
   function close() {
@@ -212,6 +213,6 @@
     const domain = location.hostname.replace(/^www\./, '');
     const result = await chrome.runtime.sendMessage({ type: 'ab:addFilter', filter: `${domain}##${selector}` });
     if (result?.ok) close();
-    else count.textContent = result?.error || 'Gagal menyimpan filter';
+    else count.textContent = result?.error || t('ab_pk_save_failed');
   });
 })();

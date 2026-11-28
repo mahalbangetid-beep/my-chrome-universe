@@ -2,6 +2,7 @@
 // No UI here: the dashboard palette and the settings page wrap these with their own dialogs/toasts.
 import { isSavableUrl } from '../store.js';
 import { runOp } from '../common.js';
+import { t } from '../../../core/i18n.js';
 
 // Downloads `data` as tab-manager-YYYY-MM-DD.json.
 export function exportData(data) {
@@ -22,15 +23,15 @@ export function toImportData(json) {
   if (Array.isArray(json?.lists)) {
     return {
       spaces: [{
-        name: 'Impor Toby',
+        name: t('tm_toby_space'),
         collections: json.lists.map((list) => ({
-          name: list.title || 'Koleksi',
+          name: list.title || t('tm_collection_generic'),
           cards: (list.cards || []).map((c) => ({ url: c.url, title: c.customTitle || c.title })),
         })),
       }],
     };
   }
-  throw new Error('Format file tidak dikenali');
+  throw new Error(t('tm_err_unknown_format'));
 }
 
 // Reads a picked File; throws an Error with a readable message when it is not importable.
@@ -50,21 +51,21 @@ export async function importBookmarks() {
   try {
     return await bookmarksToSpace();
   } catch (err) {
-    return { ok: false, error: `Gagal mengimpor bookmark: ${err?.message || err}` };
+    return { ok: false, error: t('tm_bm_failed_detail', err?.message || err) };
   }
 }
 
 async function bookmarksToSpace() {
   const granted = await chrome.permissions.request({ permissions: ['bookmarks'] });
-  if (!granted) return { ok: false, error: 'Izin bookmark ditolak' };
+  if (!granted) return { ok: false, error: t('tm_err_bm_denied') };
   const [root] = await chrome.bookmarks.getTree();
   const collections = [];
   (function walk(node, path) {
     const links = (node.children || []).filter((c) => c.url && isSavableUrl(c.url));
-    if (links.length) collections.push({ name: path.join(' / ') || 'Bookmark', cards: links.map((l) => ({ url: l.url, title: l.title })) });
+    if (links.length) collections.push({ name: path.join(' / ') || t('tm_bookmark_generic'), cards: links.map((l) => ({ url: l.url, title: l.title })) });
     for (const child of node.children || []) if (!child.url) walk(child, child.title ? [...path, child.title] : path);
   })(root, []);
-  if (!collections.length) return { ok: false, error: 'Tidak ada bookmark' };
-  const result = await runOp({ type: 'import', mode: 'merge', data: { spaces: [{ name: 'Bookmark Chrome', collections }] } });
+  if (!collections.length) return { ok: false, error: t('tm_err_no_bookmarks') };
+  const result = await runOp({ type: 'import', mode: 'merge', data: { spaces: [{ name: t('tm_bookmarks_space'), collections }] } });
   return { ...result, count: collections.length };
 }

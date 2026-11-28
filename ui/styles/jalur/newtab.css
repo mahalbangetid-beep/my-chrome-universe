@@ -114,7 +114,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; f
   background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), transform var(--dur-1); }
 #add-space:hover, .notes-entry:hover { background-size: 100% 100%; color: var(--paper); }
 #add-space:active, .notes-entry:active { transform: translateY(1px); }
-#add-space::after { content: "Ruang baru"; }
+#add-space::after { content: "New space"; }
+:lang(id) #add-space::after { content: "Ruang baru"; }
 #add-space .ic, .notes-entry .ic { width: 16px; height: 16px; }
 .notes-entry .notes-label { flex: none; }
 .notes-entry .space-n { font-size: var(--t-xs); line-height: 1; padding: 3px 6px; background: var(--ink); color: var(--paper); transition: background var(--dur-1), color var(--dur-1); }
@@ -163,13 +164,16 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; f
 .col-name { grid-column: 2 / -1; grid-row: 1; padding-left: var(--s2); font-size: var(--t-xl); font-weight: 700; letter-spacing: var(--tight); line-height: 1.12; overflow-wrap: anywhere; outline: 0; cursor: text; min-width: 0; }
 .col-name[contenteditable="true"] { background: var(--card); box-shadow: 0 3px 0 var(--ink); }
 .col-head .pill { grid-column: 2 / -1; grid-row: 2; padding-left: var(--s2); font: 400 var(--t-xs)/1.4 var(--f-mono); color: var(--ink-3); }
-.col-head .pill::after { content: " tab"; }
+.col-head .pill::after { content: " tabs"; }
+.col-head .pill[data-one]::after { content: " tab"; }
+:lang(id) .col-head .pill::after { content: " tab"; }
 .col-space { grid-column: 2 / -1; grid-row: 2; justify-self: end; font: 400 var(--t-xs)/1.4 var(--f-mono); color: var(--ink-3); }
 .col-head .open-all { grid-column: 2; grid-row: 3; width: auto; height: auto; display: inline-flex; align-items: center; gap: var(--s2); min-height: 32px; margin: var(--s1) 0 0 var(--s1); padding: 0 var(--s3); border: 1.5px solid var(--ink); font-weight: 600; font-size: var(--t-sm); white-space: nowrap;
   background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size var(--dur-2) var(--ease-track), color var(--dur-1), transform var(--dur-1); }
 .col-head .open-all:hover { background-size: 100% 100%; color: var(--paper); }
 .col-head .open-all:active { transform: translateY(1px); }
-.col-head .open-all::after { content: "Buka semua"; }
+.col-head .open-all::after { content: "Open all"; }
+:lang(id) .col-head .open-all::after { content: "Buka semua"; }
 .col-head .open-all .ic { width: 16px; height: 16px; }
 .col-head .col-more, .col-head .col-fold { grid-row: 3; width: 36px; height: 36px; margin: 0 0 0 var(--s1); }
 .col-head .col-more { grid-column: 3; }
@@ -268,7 +272,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; f
 #windows .row-text { flex: 1; min-width: 0; display: block; }
 #windows .row-title { font-weight: 400; }
 #windows .orow.dup { border-width: 0 0 1px; border-bottom-style: solid; border-bottom-color: var(--inv-hair); }
-#windows .orow.dup .row-text::after { content: "duplikat"; margin-left: var(--s2); font: 500 11px/1 var(--f-mono); padding: 2px 5px; background: var(--accent); color: var(--on-accent); }
+#windows .orow.dup .row-text::after { content: "duplicate"; margin-left: var(--s2); font: 500 11px/1 var(--f-mono); padding: 2px 5px; background: var(--accent); color: var(--on-accent); }
+:lang(id) #windows .orow.dup .row-text::after { content: "duplikat"; margin-left: var(--s2); font: 500 11px/1 var(--f-mono); padding: 2px 5px; background: var(--accent); color: var(--on-accent); }
 #windows .orow .icon-btn { width: 24px; height: 24px; }
 #windows .orow .icon-btn:hover { background: var(--inv); color: var(--on-inv); }
 #windows .icon-btn .ic { width: 14px; height: 14px; }
@@ -277,7 +282,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; f
 .group-head { display: flex; align-items: center; gap: var(--s2); margin: var(--s2) 0 2px; font-size: var(--t-sm); font-weight: 600; }
 .group-head .dot { display: none; }
 .group-name { flex: 1; min-width: 0; display: inline-block; padding: 2px 6px; font: 500 11px/1.4 var(--f-mono); background: var(--l-translate); color: var(--on-translate); }
-.group-name::before { content: "Grup tab: "; }
+.group-name::before { content: "Tab group: "; }
+:lang(id) .group-name::before { content: "Grup tab: "; }
 .group-head .btn { min-height: 0; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .group-head .btn:hover { color: inherit; text-underline-offset: 6px; }
 .empty-mini { display: flex; align-items: center; gap: var(--s2); padding: 8px 4px; font-size: var(--t-sm); }

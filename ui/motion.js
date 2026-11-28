@@ -1,8 +1,9 @@
 // Motion helpers scaled by the page's data-motion level.
 import { ic } from './icons.js';
+import { LOCALE } from '../core/i18n.js';
 
 export const MOTION_SCALE = { full: 1, balanced: 0.75, minimal: 0 };
-const NF = new Intl.NumberFormat('id-ID');
+const NF = new Intl.NumberFormat(LOCALE);
 
 export function motionLevel() {
   const m = typeof document !== 'undefined' ? document.documentElement.dataset.motion : '';

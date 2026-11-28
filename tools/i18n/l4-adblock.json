@@ -1,0 +1,530 @@
+{
+  "ab_panel_on_page": {
+    "en": "on this page",
+    "id": "di halaman ini"
+  },
+  "ab_panel_site_toggle": {
+    "en": "Block ads on this site",
+    "id": "Blokir iklan di situs ini"
+  },
+  "ab_panel_unsupported": {
+    "en": "Blocking doesn't apply to this page.",
+    "id": "Pemblokiran tidak berlaku di halaman ini."
+  },
+  "ab_panel_total": {
+    "en": "Total blocked",
+    "id": "Total diblokir"
+  },
+  "ab_panel_rules": {
+    "en": "Active rules",
+    "id": "Aturan aktif"
+  },
+  "ab_panel_pick": {
+    "en": "Block an element on this page",
+    "id": "Blokir elemen di halaman ini"
+  },
+  "ab_panel_lists": {
+    "en": "Manage filter lists",
+    "id": "Atur daftar filter"
+  },
+  "ab_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "ab_status_paused": {
+    "en": "paused",
+    "id": "dijeda"
+  },
+  "ab_status_active": {
+    "en": "active",
+    "id": "aktif"
+  },
+  "ab_status_active_n": {
+    "en": "active · {1}",
+    "id": "aktif · {1}"
+  },
+  "ab_hero_paused": {
+    "en": "Blocking paused on all sites",
+    "id": "Pemblokiran dijeda di semua situs"
+  },
+  "ab_hero_allowed": {
+    "en": "Ads allowed on this site",
+    "id": "Iklan diizinkan di situs ini"
+  },
+  "ab_hero_blocked_page": {
+    "en": "Ads blocked on this page",
+    "id": "Iklan diblokir di halaman ini"
+  },
+  "ab_state_disabled": {
+    "en": "Ad Blocker is off",
+    "id": "Ad Blocker nonaktif"
+  },
+  "ab_state_paused": {
+    "en": "Paused on all sites",
+    "id": "Dijeda di semua situs"
+  },
+  "ab_state_blocked_site": {
+    "en": "Ads blocked on this site",
+    "id": "Iklan diblokir di situs ini"
+  },
+  "ab_pause_resume": {
+    "en": "Resume blocking",
+    "id": "Lanjutkan pemblokiran"
+  },
+  "ab_pause_all": {
+    "en": "Pause on all sites",
+    "id": "Jeda di semua situs"
+  },
+  "ab_toast_allowed": {
+    "en": "{1} added to allowed sites",
+    "id": "{1} ditambahkan ke situs yang diizinkan"
+  },
+  "ab_toast_unblocked": {
+    "en": "Blocking is back on at {1}",
+    "id": "Pemblokiran aktif lagi di {1}"
+  },
+  "ab_toast_resumed": {
+    "en": "Blocking resumed",
+    "id": "Pemblokiran dilanjutkan"
+  },
+  "ab_picker_open_failed": {
+    "en": "Can't open the element picker on this page",
+    "id": "Tidak bisa membuka pemilih elemen di halaman ini"
+  },
+  "ab_pk_title": {
+    "en": "Block element",
+    "id": "Blokir elemen"
+  },
+  "ab_pk_hint": {
+    "en": "Point at an ad or element you want to hide, then click. Press Esc to cancel.",
+    "id": "Arahkan kursor ke iklan atau elemen yang ingin disembunyikan, lalu klik. Tekan Esc untuk batal."
+  },
+  "ab_pk_scope": {
+    "en": "Scope",
+    "id": "Cakupan"
+  },
+  "ab_pk_selector_aria": {
+    "en": "Element selector",
+    "id": "Selector elemen"
+  },
+  "ab_pk_cancel": {
+    "en": "Cancel",
+    "id": "Batal"
+  },
+  "ab_pk_preview": {
+    "en": "Preview",
+    "id": "Pratinjau"
+  },
+  "ab_pk_block": {
+    "en": "Block",
+    "id": "Blokir"
+  },
+  "ab_pk_invalid": {
+    "en": "Invalid selector",
+    "id": "Selector tidak valid"
+  },
+  "ab_pk_matches_one": {
+    "en": "{1} element matches",
+    "id": "{1} elemen cocok"
+  },
+  "ab_pk_matches_other": {
+    "en": "{1} elements match",
+    "id": "{1} elemen cocok"
+  },
+  "ab_pk_hint2": {
+    "en": "Drag \"Scope\" to pick a larger wrapping element, or edit the selector.",
+    "id": "Geser \"Cakupan\" untuk memilih elemen pembungkus yang lebih besar, atau ubah selector-nya."
+  },
+  "ab_pk_unpreview": {
+    "en": "Cancel preview",
+    "id": "Batal pratinjau"
+  },
+  "ab_pk_save_failed": {
+    "en": "Couldn't save the filter",
+    "id": "Gagal menyimpan filter"
+  },
+  "ab_menu_block": {
+    "en": "Block element…",
+    "id": "Blokir elemen…"
+  },
+  "ab_err_quota": {
+    "en": "Rules from the filter update were skipped: rule quota is full",
+    "id": "Aturan dari pembaruan filter dilewati: kuota aturan penuh"
+  },
+  "ab_err_domain": {
+    "en": "Invalid domain",
+    "id": "Domain tidak valid"
+  },
+  "ab_err_off": {
+    "en": "Blocking is currently off.",
+    "id": "Pemblokiran sedang tidak aktif."
+  },
+  "ab_err_filter": {
+    "en": "Invalid filter",
+    "id": "Filter tidak valid"
+  },
+  "ab_err_filter_unsupported": {
+    "en": "Unsupported filter",
+    "id": "Filter tidak didukung"
+  },
+  "ab_err_url": {
+    "en": "Invalid URL",
+    "id": "URL tidak valid"
+  },
+  "ab_err_url_scheme": {
+    "en": "URL must be http(s)",
+    "id": "URL harus http(s)"
+  },
+  "ab_up_not_array": {
+    "en": "rules is not an array",
+    "id": "rules bukan array"
+  },
+  "ab_up_rule_id": {
+    "en": "invalid rule id",
+    "id": "id aturan tidak valid"
+  },
+  "ab_up_rule_priority": {
+    "en": "invalid priority for rule {1}",
+    "id": "prioritas aturan {1} tidak valid"
+  },
+  "ab_up_rule_action": {
+    "en": "action of rule {1} is not allowed",
+    "id": "aksi aturan {1} tidak diizinkan"
+  },
+  "ab_up_rule_condition": {
+    "en": "invalid condition in rule {1}",
+    "id": "kondisi aturan {1} tidak valid"
+  },
+  "ab_up_cond_forbidden": {
+    "en": "condition {1} is not allowed",
+    "id": "kondisi {1} tidak diizinkan"
+  },
+  "ab_up_cond_invalid": {
+    "en": "invalid condition {1}",
+    "id": "kondisi {1} tidak valid"
+  },
+  "ab_up_cosmetic": {
+    "en": "invalid element data",
+    "id": "data elemen tidak valid"
+  },
+  "ab_up_selector": {
+    "en": "invalid selector",
+    "id": "selector tidak valid"
+  },
+  "ab_up_checksum": {
+    "en": "checksum of {1} does not match",
+    "id": "checksum {1} tidak cocok"
+  },
+  "ab_up_feed_format": {
+    "en": "unknown feed format",
+    "id": "format feed tidak dikenal"
+  },
+  "ab_up_too_big": {
+    "en": "{1}: change is too large ({2} new rules, {3} removed); update the extension",
+    "id": "{1}: perubahan terlalu besar ({2} aturan baru, {3} dihapus); perbarui extension"
+  },
+  "ab_set_sub": {
+    "en": "Filters, allowed sites",
+    "id": "Filter, situs diizinkan"
+  },
+  "ab_set_desc": {
+    "en": "Filter lists, exceptions, and your own filters.",
+    "id": "Daftar filter, pengecualian, dan filter buatanmu sendiri."
+  },
+  "ab_stats": {
+    "en": "{1} network filters and {2} element filters active.",
+    "id": "{1} filter jaringan dan {2} filter elemen aktif."
+  },
+  "ab_stats_skipped": {
+    "en": "Skipped: {1}.",
+    "id": "Dilewati: {1}."
+  },
+  "ab_stats_failed_one": {
+    "en": "{1} rule rejected by Chrome.",
+    "id": "{1} aturan ditolak Chrome."
+  },
+  "ab_stats_failed_other": {
+    "en": "{1} rules rejected by Chrome.",
+    "id": "{1} aturan ditolak Chrome."
+  },
+  "ab_err_read": {
+    "en": "Ad Blocker settings could not be read",
+    "id": "Pengaturan Ad Blocker tidak bisa dibaca"
+  },
+  "ab_update_now": {
+    "en": "Update now",
+    "id": "Perbarui sekarang"
+  },
+  "ab_rules_active": {
+    "en": "active rules",
+    "id": "aturan aktif"
+  },
+  "ab_limit": {
+    "en": "Chrome's safe limit: {1} rules",
+    "id": "batas aman Chrome {1} aturan"
+  },
+  "ab_limit_over": {
+    "en": "over Chrome's safe limit of {1} rules",
+    "id": "melebihi batas aman Chrome {1} aturan"
+  },
+  "ab_over_toast": {
+    "en": "Over the safe limit of {1} rules. Chrome may not load some of them.",
+    "id": "Melebihi batas aman {1} aturan. Sebagian aturan mungkin tidak dimuat Chrome."
+  },
+  "ab_lists_title": {
+    "en": "Filter lists",
+    "id": "Daftar filter"
+  },
+  "ab_list_meta_network": {
+    "en": "{1} network filters",
+    "id": "{1} filter jaringan"
+  },
+  "ab_list_meta_cosmetic": {
+    "en": "{1} element filters",
+    "id": "{1} filter elemen"
+  },
+  "ab_list_meta_version": {
+    "en": "version {1}",
+    "id": "versi {1}"
+  },
+  "ab_list_meta_sources": {
+    "en": "Sources: {1}",
+    "id": "Sumber: {1}"
+  },
+  "ab_list_rules_title": {
+    "en": "rules",
+    "id": "aturan"
+  },
+  "ab_list_ads_title": {
+    "en": "Ads",
+    "id": "Iklan"
+  },
+  "ab_list_ads_desc": {
+    "en": "Ads across the web (combined EasyList, uBlock Origin, AdGuard, and Adblock Plus/AdBlock lists)",
+    "id": "Iklan di seluruh web (gabungan EasyList, uBlock Origin, AdGuard, dan daftar Adblock Plus/AdBlock)"
+  },
+  "ab_list_indonesia_title": {
+    "en": "Indonesia",
+    "id": "Indonesia"
+  },
+  "ab_list_indonesia_desc": {
+    "en": "Ads on Indonesian-language sites (ABPindo + AdBlockID)",
+    "id": "Iklan di situs berbahasa Indonesia (ABPindo + AdBlockID)"
+  },
+  "ab_list_security_title": {
+    "en": "Security",
+    "id": "Keamanan"
+  },
+  "ab_list_security_desc": {
+    "en": "Malicious sites, scams, and crypto miners",
+    "id": "Situs berbahaya, penipuan, dan penambang kripto"
+  },
+  "ab_list_privacy_title": {
+    "en": "Privacy",
+    "id": "Privasi"
+  },
+  "ab_list_privacy_desc": {
+    "en": "Trackers and analytics (EasyPrivacy, uBlock Privacy, AdGuard Tracking Protection)",
+    "id": "Pelacak dan analitik (EasyPrivacy, uBlock Privacy, AdGuard Tracking Protection)"
+  },
+  "ab_list_annoyances_title": {
+    "en": "Annoyances",
+    "id": "Gangguan"
+  },
+  "ab_list_annoyances_desc": {
+    "en": "Cookie pop-ups, social media widgets, notification prompts, and other annoyances",
+    "id": "Pop-up cookie, widget media sosial, notifikasi, dan gangguan lain"
+  },
+  "ab_upd_status": {
+    "en": "Filter version {1} · checked {2}",
+    "id": "Versi filter {1} · dicek {2}"
+  },
+  "ab_upd_current": {
+    "en": "bundled filters are already the latest",
+    "id": "filter bawaan sudah yang terbaru"
+  },
+  "ab_upd_updated": {
+    "en": "updated {1}",
+    "id": "diperbarui {1}"
+  },
+  "ab_upd_failed": {
+    "en": "failed: {1}",
+    "id": "gagal: {1}"
+  },
+  "ab_upd_note": {
+    "en": "note: {1}",
+    "id": "catatan: {1}"
+  },
+  "ab_upd_source": {
+    "en": "Source: {1}",
+    "id": "Sumber: {1}"
+  },
+  "ab_upd_none": {
+    "en": "(none)",
+    "id": "(tidak ada)"
+  },
+  "ab_updating": {
+    "en": "Updating…",
+    "id": "Memperbarui…"
+  },
+  "ab_upd_fail": {
+    "en": "Update failed: {1}",
+    "id": "Gagal memperbarui: {1}"
+  },
+  "ab_upd_fail_feed": {
+    "en": "the feed could not be fetched",
+    "id": "feed tidak bisa diambil"
+  },
+  "ab_upd_done": {
+    "en": "Filter lists are up to date",
+    "id": "Daftar filter sudah versi terbaru"
+  },
+  "ab_auto_update": {
+    "en": "Update filters automatically every day",
+    "id": "Perbarui filter otomatis setiap hari"
+  },
+  "ab_allow_placeholder": {
+    "en": "e.g. example.com",
+    "id": "contoh: detik.com"
+  },
+  "ab_allow_aria": {
+    "en": "Allowed domain",
+    "id": "Domain yang diizinkan"
+  },
+  "ab_add": {
+    "en": "Add",
+    "id": "Tambah"
+  },
+  "ab_allow_title": {
+    "en": "Allowed sites",
+    "id": "Situs diizinkan"
+  },
+  "ab_allow_desc": {
+    "en": "Ads aren't blocked on these sites (subdomains included). Useful for bank or shop sites that break when ads are blocked.",
+    "id": "Iklan tidak diblokir di situs ini (termasuk subdomainnya). Berguna untuk situs bank atau toko yang rusak bila iklan diblokir."
+  },
+  "ab_allow_empty": {
+    "en": "No allowed sites yet.",
+    "id": "Belum ada situs yang diizinkan."
+  },
+  "ab_remove_aria": {
+    "en": "Remove {1}",
+    "id": "Hapus {1}"
+  },
+  "ab_remove": {
+    "en": "Remove",
+    "id": "Hapus"
+  },
+  "ab_custom_title": {
+    "en": "My filters",
+    "id": "Filter saya"
+  },
+  "ab_custom_placeholder": {
+    "en": "||ads.example.com^\nexample.com##.ad-banner\n@@||good-site.com^$document",
+    "id": "||iklan.contoh.com^\ncontoh.com##.banner-iklan\n@@||situs-baik.com^$document"
+  },
+  "ab_save_filters": {
+    "en": "Save filters",
+    "id": "Simpan filter"
+  },
+  "ab_custom_desc": {
+    "en": "One filter per line, Adblock Plus syntax. Filters from \"Block element\" are saved here too. Filters that can't be translated exactly are skipped and counted.",
+    "id": "Satu filter per baris, sintaks Adblock Plus. Filter dari \"Blokir elemen\" juga tersimpan di sini. Filter yang tidak bisa diterjemahkan dengan tepat dilewati dan dihitung."
+  },
+  "ab_help_ex_ads": {
+    "en": "/ads/*.gif",
+    "id": "/iklan/*.gif"
+  },
+  "ab_help_ex_site": {
+    "en": "site.com##.class",
+    "id": "situs.com##.kelas"
+  },
+  "ab_help_ex_allow": {
+    "en": "@@||site.com^$document",
+    "id": "@@||situs.com^$document"
+  },
+  "ab_help_domain": {
+    "en": "block every request to that domain",
+    "id": "blokir semua permintaan ke domain itu"
+  },
+  "ab_help_url": {
+    "en": "block matching URLs",
+    "id": "blokir URL yang cocok"
+  },
+  "ab_help_third": {
+    "en": "third-party scripts only",
+    "id": "hanya skrip pihak ketiga"
+  },
+  "ab_help_hide_site": {
+    "en": "hide the element on that site",
+    "id": "sembunyikan elemen di situs itu"
+  },
+  "ab_help_hide_all": {
+    "en": "hide it on all sites",
+    "id": "sembunyikan di semua situs"
+  },
+  "ab_help_allow": {
+    "en": "allow the whole site",
+    "id": "izinkan seluruh situs."
+  },
+  "ab_saved": {
+    "en": "Saved. {1}",
+    "id": "Tersimpan. {1}"
+  },
+  "ab_badge_title": {
+    "en": "Blocked-ads count on the icon",
+    "id": "Jumlah iklan diblokir di ikon"
+  },
+  "ab_badge_desc": {
+    "en": "A small number on the toolbar icon for the active tab.",
+    "id": "Angka kecil di ikon toolbar untuk tab yang aktif."
+  },
+  "ab_yt_title": {
+    "en": "Block YouTube video ads",
+    "id": "Blokir iklan video YouTube"
+  },
+  "ab_yt_desc": {
+    "en": "Removes the ad schedule from the player data, and skips ads that still show up.",
+    "id": "Membuang jadwal iklan dari data pemutar, dan melewati iklan yang tetap muncul."
+  },
+  "ab_menu_title": {
+    "en": "\"Block element…\" right-click menu",
+    "id": "Menu klik kanan \"Blokir elemen…\""
+  },
+  "ab_menu_desc": {
+    "en": "Hide elements on a page from the right-click menu.",
+    "id": "Sembunyikan elemen di halaman lewat klik kanan."
+  },
+  "ab_license": {
+    "en": "license {1}",
+    "id": "lisensi {1}"
+  },
+  "ab_total_blocked": {
+    "en": "{1} requests blocked since install",
+    "id": "{1} permintaan diblokir sejak dipasang"
+  },
+  "ab_about_title": {
+    "en": "How it works and filter sources",
+    "id": "Cara kerja dan sumber filter"
+  },
+  "ab_about_desc": {
+    "en": "A local ad blocker that works like Adblock Plus: filter lists are compiled into Chrome declarativeNetRequest rules, and element hiding uses CSS. There are no \"Acceptable Ads\", no account, and no data is sent anywhere.",
+    "id": "Pemblokir iklan lokal yang meniru cara kerja Adblock Plus: filter list dikompilasi menjadi aturan declarativeNetRequest Chrome, dan penyembunyian elemen memakai CSS. Tidak ada \"iklan yang diizinkan\", tidak ada akun, dan tidak ada data yang dikirim ke mana pun."
+  },
+  "ab_built": {
+    "en": "Bundled filter lists compiled {1} (feed {2}). Update by running filter-bot/bot.mjs --update-extension, then reload the extension.",
+    "id": "Filter list bawaan dikompilasi {1} (feed {2}). Perbarui dengan menjalankan filter-bot/bot.mjs --update-extension lalu muat ulang extension."
+  },
+  "ab_behaviour": {
+    "en": "Behavior",
+    "id": "Perilaku"
+  },
+  "ab_exceptions": {
+    "en": "Exceptions",
+    "id": "Pengecualian"
+  },
+  "ab_help_ex_all": {
+    "en": "##.class",
+    "id": "##.kelas"
+  }
+}

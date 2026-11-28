@@ -1,14 +1,16 @@
 // Module registry and on/off state. Importable from the service worker and extension pages.
 // `panel`: popup panel script; `settings`: settings section script (render(root, ctx), summary).
+import { t } from './i18n.js';
+
 export const MODULES_KEY = 'core:modules';
 
 export const MODULES = [
   { id: 'adblock', name: 'Ad Blocker', icon: 'shield', panel: 'modules/adblock/panel.js', settings: 'modules/adblock/settings.js' },
   { id: 'tabs', name: 'Tab Manager', icon: 'layers', panel: 'modules/tabs/panel.js', settings: 'modules/tabs/settings.js' },
-  { id: 'notes', name: 'Catatan Tempel', icon: 'note', panel: 'modules/notes/panel.js', settings: 'modules/notes/settings.js' },
-  { id: 'translate', name: 'Terjemah & Ringkas', icon: 'globe', panel: 'modules/translate/panel.js', settings: 'modules/translate/settings.js' },
+  { id: 'notes', name: t('core_mod_notes'), icon: 'note', panel: 'modules/notes/panel.js', settings: 'modules/notes/settings.js' },
+  { id: 'translate', name: t('core_mod_translate'), icon: 'globe', panel: 'modules/translate/panel.js', settings: 'modules/translate/settings.js' },
   { id: 'shot', name: 'Screenshot', icon: 'camera', panel: 'modules/shot/panel.js', settings: 'modules/shot/settings.js' },
-  { id: 'unlock', name: 'Buka Klik Kanan', icon: 'hand', panel: 'modules/unlock/panel.js', settings: 'modules/unlock/settings.js' },
+  { id: 'unlock', name: t('core_mod_unlock'), icon: 'hand', panel: 'modules/unlock/panel.js', settings: 'modules/unlock/settings.js' },
   { id: 'lock', name: 'Browser Lock', icon: 'lock', panel: 'modules/lock/panel.js', settings: 'modules/lock/settings.js' },
 ];
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-<img src="assets/screenshots/hero-id.png" alt="My Chrome Universe: dashboard Tab Manager dan popup ekstensi" width="100%">
+<img src="assets/screenshots/id/hero.png" alt="My Chrome Universe: dashboard Tab Manager dan popup ekstensi" width="100%">
 
 # My Chrome Universe
 
@@ -35,6 +35,7 @@ Kebanyakan ekstensi gratis dibayar dengan datamu. Ad blocker menjual "iklan yang
 - 🚫 **Tanpa "Acceptable Ads".** Iklan diblokir karena kamu ingin iklan diblokir, bukan karena ada yang membayar supaya iklannya lolos.
 - 🧾 **Terbuka sepenuhnya.** Setiap baris kode bisa kamu baca di repo ini. Tidak ada kode yang diunduh dari luar lalu dijalankan.
 - 🧩 **Satu ekstensi, bukan tujuh.** Lebih sedikit ekstensi berarti lebih sedikit pihak yang bisa membaca halamanmu.
+- 🌍 **Mengikuti bahasamu.** Tampilannya berbahasa Indonesia atau Inggris, otomatis mengikuti bahasa Chrome. Tidak perlu diatur.
 
 > [!NOTE]
 > Hanya ada dua hal yang pernah menghubungi internet, dan keduanya transparan. Lihat [Ke mana saja MCU terhubung](#ke-mana-saja-mcu-terhubung).
@@ -44,7 +45,7 @@ Kebanyakan ekstensi gratis dibayar dengan datamu. Ad blocker menjual "iklan yang
 ## ✨ Sekilas
 
 <div align="center">
-<img src="assets/screenshots/popups.png" alt="Popup MCU: beranda, Ad Blocker, Terjemah & Ringkas, Browser Lock" width="100%">
+<img src="assets/screenshots/id/popups.png" alt="Popup MCU: beranda, Ad Blocker, Terjemah & Ringkas, Browser Lock" width="100%">
 <sub>Popup ekstensi: beranda modul, Ad Blocker, Terjemah & Ringkas, dan Browser Lock.</sub>
 </div>
 
@@ -118,7 +119,7 @@ Lalu ikuti langkah 3 sampai 6 di atas dan pilih folder `my-chrome-universe`. Unt
 5. *(Opsional)* Kalau ingin memakai fitur terjemah, isi API key Claude di **Pengaturan → Terjemah & Ringkas**.
 
 > [!TIP]
-> Bahasa antarmuka MCU adalah Bahasa Indonesia. Jika bahasa browsermu Indonesia, daftar filter iklan khusus situs Indonesia juga otomatis aktif.
+> MCU tampil dalam Bahasa Indonesia jika bahasa Chrome-mu Indonesia, dan dalam Bahasa Inggris untuk bahasa lainnya. Ganti di `chrome://settings/languages`. Daftar filter iklan khusus situs Indonesia juga otomatis aktif jika bahasa browsermu Indonesia.
 
 ---
 
@@ -129,7 +130,7 @@ Lalu ikuti langkah 3 sampai 6 di atas dan pilih folder `my-chrome-universe`. Unt
 Memblokir iklan, pelacak, dan situs berbahaya memakai `declarativeNetRequest` bawaan Chrome. Daftar filter sudah dibundel di dalam ekstensi, jadi MCU langsung bekerja tanpa internet.
 
 <div align="center">
-<img src="assets/screenshots/picker.png" alt="Pemilih elemen: menyorot elemen yang akan diblokir" width="80%">
+<img src="assets/screenshots/id/picker.png" alt="Pemilih elemen: menyorot elemen yang akan diblokir" width="80%">
 <br><sub>Pemilih elemen: arahkan kursor ke iklan, klik, lalu Blokir.</sub>
 </div>
 
@@ -159,7 +160,7 @@ Memblokir iklan, pelacak, dan situs berbahaya memakai `declarativeNetRequest` ba
 Mengganti halaman **New Tab** dengan dashboard untuk menyimpan dan menata tab. Struktur datanya **Ruang → Koleksi → Tab**.
 
 <div align="center">
-<img src="assets/screenshots/dashboard-dark.png" alt="Dashboard Tab Manager (tema gelap)" width="100%">
+<img src="assets/screenshots/id/dashboard-dark.png" alt="Dashboard Tab Manager (tema gelap)" width="100%">
 <sub>Dashboard di halaman New Tab: Ruang di kiri, Koleksi di tengah, Tab terbuka di kanan.</sub>
 </div>
 
@@ -172,7 +173,7 @@ Mengganti halaman **New Tab** dengan dashboard untuk menyimpan dan menata tab. S
 - **Hapus dengan aman.** Setiap penghapusan bisa dibatalkan lewat tombol **Urungkan**.
 
 <div align="center">
-<img src="assets/screenshots/palette.png" alt="Palet perintah Ctrl+K" width="100%">
+<img src="assets/screenshots/id/palette.png" alt="Palet perintah Ctrl+K" width="100%">
 <sub>Palet perintah (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> atau <kbd>/</kbd>): cari tab, koleksi, dan catatan, atau jalankan perintah.</sub>
 </div>
 
@@ -187,7 +188,7 @@ Mengganti halaman **New Tab** dengan dashboard untuk menyimpan dan menata tab. S
 <details>
 <summary><b>Lihat dashboard dalam tema terang</b></summary>
 <br>
-<img src="assets/screenshots/dashboard-light.png" alt="Dashboard Tab Manager (tema terang)" width="100%">
+<img src="assets/screenshots/id/dashboard-light.png" alt="Dashboard Tab Manager (tema terang)" width="100%">
 </details>
 
 ### 📝 Catatan Tempel
@@ -195,7 +196,7 @@ Mengganti halaman **New Tab** dengan dashboard untuk menyimpan dan menata tab. S
 Tempel catatan berwarna langsung di atas halaman web. Saat halaman itu dibuka lagi, catatanmu muncul di tempat yang sama.
 
 <div align="center">
-<img src="assets/screenshots/notes-page.png" alt="Catatan tempel di sebuah halaman web" width="80%">
+<img src="assets/screenshots/id/notes-page.png" alt="Catatan tempel di sebuah halaman web" width="80%">
 <br><sub>Catatan bisa digeser, diubah ukurannya, disematkan, dan diberi warna.</sub>
 </div>
 
@@ -209,7 +210,7 @@ Tempel catatan berwarna langsung di atas halaman web. Saat halaman itu dibuka la
 - **Tersimpan per alamat halaman** dan tetap muncul di situs SPA (YouTube, Reddit, dll.) saat kamu berpindah halaman. Satu situs tidak bisa membaca catatan situs lain.
 
 <div align="center">
-<img src="assets/screenshots/notes-board.png" alt="Papan semua catatan di dashboard" width="100%">
+<img src="assets/screenshots/id/notes-board.png" alt="Papan semua catatan di dashboard" width="100%">
 <sub>Papan "Semua catatan": semua catatan dari semua halaman di satu tempat, lengkap dengan pencarian.</sub>
 </div>
 
@@ -227,7 +228,7 @@ Terjemahan berkualitas tinggi dengan **Claude** (Anthropic), memakai **API key m
 > **Tidak ada yang diterjemahkan otomatis.** Teks baru dikirim ke Anthropic **setelah kamu mengklik** tombol terjemah. Selama tidak diklik, tidak ada satu kata pun yang keluar dari browsermu. Deteksi bahasa dilakukan di perangkat.
 
 <div align="center">
-<img src="assets/screenshots/youtube.png" alt="Subtitle terjemahan di pemutar YouTube" width="80%">
+<img src="assets/screenshots/id/youtube.png" alt="Subtitle terjemahan di pemutar YouTube" width="80%">
 <br><sub>Tombol "Terjemahkan subtitle" dan "Ringkas" di pojok video YouTube.</sub>
 </div>
 
@@ -241,7 +242,7 @@ Terjemahan berkualitas tinggi dengan **Claude** (Anthropic), memakai **API key m
 | **Reddit** | Tombol **Terjemahkan** per post dan per komentar (Reddit baru dan old.reddit.com). |
 | **WhatsApp Web** | **Terjemahkan** setiap pesan masuk, dan tombol **Ubah ke Inggris** untuk mengubah pesan yang sedang kamu ketik. Pesan tidak pernah dikirim otomatis; kamu tetap yang menekan Enter. |
 
-- **Bahasa tujuan:** Indonesia (bawaan), Inggris, Melayu, Jepang, Korea, Mandarin, Arab, Spanyol, Prancis, Jerman.
+- **Bahasa tujuan:** bawaannya mengikuti bahasa browser (Inggris jika bahasa Chrome tidak ada di daftar), dan bisa diganti kapan saja: Indonesia, Inggris, Melayu, Jepang, Korea, Mandarin, Arab, Spanyol, Prancis, Jerman.
 - **Batas biaya harian** (bawaan **US$0,50**). Saat tercapai, terjemahan berhenti sampai besok. Pemakaian hari ini terlihat di popup.
 - **Cache terjemahan.** Video dan halaman yang pernah diterjemahkan dibuka lagi **gratis** dari cache lokal. Cache bisa dihapus kapan saja.
 - **Daftar situs yang tidak diterjemahkan** untuk menyembunyikan tombol di situs tertentu.
@@ -251,7 +252,7 @@ Terjemahan berkualitas tinggi dengan **Claude** (Anthropic), memakai **API key m
 ### 📸 Screenshot
 
 <div align="center">
-<img src="assets/screenshots/shot-chooser.png" alt="Pilihan mode screenshot" width="80%">
+<img src="assets/screenshots/id/shot-chooser.png" alt="Pilihan mode screenshot" width="80%">
 <br><sub>Tiga mode: Pilih area, Layar terlihat, dan Halaman penuh.</sub>
 </div>
 
@@ -263,7 +264,7 @@ Terjemahan berkualitas tinggi dengan **Claude** (Anthropic), memakai **API key m
 - Bisa dibuka dari klik kanan **"Screenshot…"**, pintasan keyboard, atau popup.
 
 <div align="center">
-<img src="assets/screenshots/shot-editor.png" alt="Editor screenshot" width="100%">
+<img src="assets/screenshots/id/shot-editor.png" alt="Editor screenshot" width="100%">
 <sub>Editor: pena, panah, kotak, teks, stabilo, sensor (blur), dan potong.</sub>
 </div>
 
@@ -288,8 +289,8 @@ Kunci browsermu dengan password supaya orang lain tidak bisa melihat tab dan dat
 
 <table>
 <tr>
-<td width="50%"><img src="assets/screenshots/lock.png" alt="Layar kunci"></td>
-<td width="50%"><img src="assets/screenshots/lock-recovery.png" alt="Kode pemulihan"></td>
+<td width="50%"><img src="assets/screenshots/id/lock.png" alt="Layar kunci"></td>
+<td width="50%"><img src="assets/screenshots/id/lock-recovery.png" alt="Kode pemulihan"></td>
 </tr>
 <tr>
 <td align="center"><sub>Layar kunci</sub></td>
@@ -311,7 +312,7 @@ Kunci browsermu dengan password supaya orang lain tidak bisa melihat tab dan dat
 MCU punya **dua gaya desain** lengkap yang bisa kamu ganti kapan saja. Perubahan langsung berlaku di semua halaman ekstensi.
 
 <div align="center">
-<img src="assets/screenshots/styles.png" alt="Perbandingan gaya Semesta dan Jalur" width="100%">
+<img src="assets/screenshots/id/styles.png" alt="Perbandingan gaya Semesta dan Jalur" width="100%">
 </div>
 
 <br>
@@ -325,11 +326,11 @@ MCU punya **dua gaya desain** lengkap yang bisa kamu ganti kapan saja. Perubahan
 <details>
 <summary><b>Lihat halaman Pengaturan dan gaya Jalur lainnya</b></summary>
 <br>
-<img src="assets/screenshots/settings.png" alt="Halaman Pengaturan" width="100%">
+<img src="assets/screenshots/id/settings.png" alt="Halaman Pengaturan" width="100%">
 <br><br>
-<img src="assets/screenshots/jalur-lock.png" alt="Layar kunci gaya Jalur" width="100%">
+<img src="assets/screenshots/id/jalur-lock.png" alt="Layar kunci gaya Jalur" width="100%">
 <br><br>
-<img src="assets/screenshots/jalur-editor.png" alt="Editor screenshot gaya Jalur" width="100%">
+<img src="assets/screenshots/id/jalur-editor.png" alt="Editor screenshot gaya Jalur" width="100%">
 </details>
 
 Semua pengaturan ada di satu halaman (**Pengaturan**, ikon ⚙️ di popup), lengkap dengan pencarian dan indikator **Tersimpan**.
@@ -498,6 +499,15 @@ npm --prefix tools/shots test
 
 ```bash
 git archive --format=zip --prefix=my-chrome-universe/ -o my-chrome-universe.zip HEAD
+```
+
+### Terjemahan
+
+Teks antarmuka ada di `tools/i18n/*.json` (setiap kunci punya teks `en` dan `id`; `{1}` menandai sisipan). Setelah mengubahnya:
+
+```bash
+node tools/i18n/build.mjs        # menulis _locales/en dan _locales/id
+node tools/i18n/i18n.check.mjs   # semua kunci ada, tidak ada teks yang belum diterjemahkan di kode
 ```
 
 ### Kontribusi

@@ -35,6 +35,7 @@ function page() {
   };
   const chrome = {
     storage: { local: { get: async () => ({}) } },
+    i18n: { getMessage: () => '', getUILanguage: () => 'en' },
     runtime: { sendMessage: (m) => new Promise((resolve) => sent.push({ m, resolve })) },
   };
   const ctx = { window, document, chrome, location: { origin: 'https://www.youtube.com' }, requestAnimationFrame() {}, setTimeout: (fn) => fn(), clearTimeout() {}, Number };
@@ -57,9 +58,9 @@ const btn = (p, label) => walk(p.player).find((n) => n.attrs['aria-label']?.star
   p.sent[0].resolve({ ok: true, chunks: [], done: false, next: 0 });
   await flush();
   assert.equal(paid(p).length, 0);
-  assert.ok(btn(p, 'Terjemahkan subtitle'), 'a translate button must be offered');
+  assert.ok(btn(p, 'tr_yt_translate'), 'a translate button must be offered');
   assert.equal(p.player.classList.has('tr-on'), false, "YouTube's own captions stay until a translation shows");
-  btn(p, 'Terjemahkan subtitle').click();
+  btn(p, 'tr_yt_translate').click();
   await flush();
   assert.equal(paid(p).length, 1, 'the click starts the paid translation');
 }
@@ -72,7 +73,7 @@ const btn = (p, label) => walk(p.player).find((n) => n.attrs['aria-label']?.star
   await flush();
   assert.equal(paid(p).length, 0);
   assert.equal(p.player.classList.has('tr-on'), true, 'cached translation shows and hides the native captions');
-  assert.equal(btn(p, 'Terjemahkan subtitle')?.hidden ?? true, true, 'nothing left to translate: no translate button');
+  assert.equal(btn(p, 'tr_yt_translate')?.hidden ?? true, true, 'nothing left to translate: no translate button');
 }
 
 // A → B → A while A's paid request is still out: the stale loop must not keep paying.
@@ -81,7 +82,7 @@ const btn = (p, label) => walk(p.player).find((n) => n.attrs['aria-label']?.star
   p.lines('aaaaaaaaaaa');
   p.sent[0].resolve({ ok: true, chunks: [], done: false, next: 0 });
   await flush();
-  btn(p, 'Terjemahkan subtitle').click();
+  btn(p, 'tr_yt_translate').click();
   await flush();
   const first = paid(p)[0];
   p.nav();
@@ -99,11 +100,11 @@ const btn = (p, label) => walk(p.player).find((n) => n.attrs['aria-label']?.star
   p.lines('ccccccccccc');
   p.sent[0].resolve({ ok: true, chunks: [], done: false, next: 0 });
   await flush();
-  btn(p, 'Terjemahkan subtitle').click();
+  btn(p, 'tr_yt_translate').click();
   await flush();
   paid(p)[0].resolve({ ok: false, error: 'Isi API key Claude di pengaturan Terjemah & Ringkas.', chunks: [] });
   await flush();
   assert.equal(p.player.classList.has('tr-on'), false, 'native captions must come back when nothing translated');
-  assert.equal(btn(p, 'Terjemahkan subtitle')?.hidden, false, 'the button must stay for a retry');
+  assert.equal(btn(p, 'tr_yt_translate')?.hidden, false, 'the button must stay for a retry');
 }
 console.log('yt-content ok');

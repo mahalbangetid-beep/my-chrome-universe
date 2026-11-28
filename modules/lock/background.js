@@ -2,6 +2,7 @@ import { createPasswordRecord, verifyPassword, generateRecoveryCode, normalizeRe
 import { guardAction, lockStatus, messageAllowed, senderAllowed, LOCK_PATH, SETUP_PATH } from '../../core/gate.js';
 import { isModuleEnabled, setModuleState } from '../../core/modules.js';
 import { WELCOME_KEY } from '../../ui/appearance.js';
+import { t } from '../../core/i18n.js';
 
 const LOCK_URL = chrome.runtime.getURL(LOCK_PATH);
 const SETUP_URL = chrome.runtime.getURL(SETUP_PATH);
@@ -297,16 +298,16 @@ async function rotateRecoveryCode(extra = {}) {
 function currentPasswordError(check) {
   return {
     ok: false,
-    error: check.error === 'lockout' ? 'Terlalu banyak percobaan. Coba lagi nanti.' : 'Password saat ini salah.',
+    error: check.error === 'lockout' ? t('lk_err_too_many') : t('lk_err_current_wrong'),
     retryAt: check.retryAt,
   };
 }
 
 function validateNewPassword(password, confirm) {
   if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
-    return `Password minimal ${MIN_PASSWORD_LENGTH} karakter.`;
+    return t('lk_err_min_len', MIN_PASSWORD_LENGTH);
   }
-  if (password !== confirm) return 'Kedua password tidak sama.';
+  if (password !== confirm) return t('lk_err_mismatch');
   return null;
 }
 
@@ -334,7 +335,7 @@ const handlers = {
   },
 
   async 'lock:setup'({ password, confirm }) {
-    const exists = { ok: false, error: 'Password sudah diatur. Ganti lewat halaman Pengaturan.' };
+    const exists = { ok: false, error: t('lk_err_exists') };
     if (await getAuth()) return exists;
     const invalid = validateNewPassword(password, confirm);
     if (invalid) return { ok: false, error: invalid };
@@ -365,7 +366,7 @@ const handlers = {
   // used one is spent). It never unlocks by itself; the lock screen then unlocks with
   // the new password. Works whenever a password exists, locked or not.
   async 'lock:recover'({ code, password, confirm }) {
-    if (!(await getAuth())) return { ok: false, error: 'Belum ada password.' };
+    if (!(await getAuth())) return { ok: false, error: t('lk_err_none') };
     // Validate the new password first so a typo does not cost an attempt.
     const invalid = validateNewPassword(password, confirm);
     if (invalid) return { ok: false, error: invalid };
@@ -375,13 +376,13 @@ const handlers = {
   },
 
   async 'lock:newRecoveryCode'({ current }) {
-    if ((await lockStatus()) !== 'open') return { ok: false, error: 'Browser sedang terkunci.' };
+    if ((await lockStatus()) !== 'open') return { ok: false, error: t('lk_err_locked') };
     const check = await checkSecret(current, 'lock:auth', () => rotateRecoveryCode());
     return check.ok ? check : currentPasswordError(check);
   },
 
   async 'lock:changePassword'({ current, password, confirm }) {
-    if (await isLocked()) return { ok: false, error: 'Browser sedang terkunci.' };
+    if (await isLocked()) return { ok: false, error: t('lk_err_locked') };
     // Validated and written in the same queue turn as the check, so no other check or
     // recovery can slip in between.
     const check = await checkSecret(current, 'lock:auth', async () => {
@@ -398,9 +399,9 @@ const handlers = {
   // Turning the lock off needs the current password (same throttle as unlocking); the
   // password stays stored, so turning it back on needs nothing and does not lock at once.
   async 'lock:setEnabled'({ enabled, current }) {
-    if (typeof enabled !== 'boolean') return { ok: false, error: 'Permintaan tidak valid.' };
-    if (await isLocked()) return { ok: false, error: 'Browser sedang terkunci.' };
-    if (!(await getAuth())) return { ok: false, error: 'Buat password terlebih dahulu.' };
+    if (typeof enabled !== 'boolean') return { ok: false, error: t('lk_err_invalid') };
+    if (await isLocked()) return { ok: false, error: t('lk_err_locked') };
+    if (!(await getAuth())) return { ok: false, error: t('lk_err_create_first') };
     if (!enabled) {
       const check = await checkPassword(current);
       if (!check.ok) return currentPasswordError(check);
@@ -412,7 +413,7 @@ const handlers = {
   },
 
   async 'lock:saveSettings'({ settings }) {
-    if (await isLocked()) return { ok: false, error: 'Browser sedang terkunci.' };
+    if (await isLocked()) return { ok: false, error: t('lk_err_locked') };
     const clean = {
       idleMinutes: Math.max(0, Math.min(240, Number(settings?.idleMinutes) || 0)),
       lockOnScreenLock: Boolean(settings?.lockOnScreenLock),

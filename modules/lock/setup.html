@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atur Password - Browser Lock</title>
+  <title data-i18n="lk_setup_title">Set Password - Browser Lock</title>
   <link rel="icon" href="/icons/icon32.png">
   <script src="/ui/styles.js"></script>
   <script src="/ui/boot.js"></script>
@@ -12,7 +12,7 @@
   <div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="sky" aria-hidden="true"></canvas>
 
-  <main class="scene login" id="login" aria-label="Atur password" inert>
+  <main class="scene login" id="login" data-i18n-aria="lk_set_pw" aria-label="Set password" inert>
     <div class="orbit-clip" aria-hidden="true"><div class="orbits">
       <div class="ring"><b></b></div>
       <div class="ring"><b></b><b class="small"></b></div>
@@ -23,41 +23,40 @@
       <div class="l-top"><span class="mark">MCU</span><span>My Chrome Universe</span></div>
       <div><p class="clock" id="clock"></p><p class="date" id="date"></p></div>
     </div>
-    <p class="gate-foot" aria-hidden="true"><i data-ic="clock"></i><span>Pengaturan awal Browser Lock</span></p>
+    <p class="gate-foot" aria-hidden="true"><i data-ic="clock"></i><span data-i18n="lk_setup_foot">Browser Lock first-time setup</span></p>
 
     <div class="login-card">
       <form class="face" id="form">
         <div class="lc-mark"><i data-ic="key"></i></div>
-        <p class="gate-step mono">Langkah 1 dari 2</p>
-        <h1>Atur password browser</h1>
-        <p class="sub">Password ini akan diminta setiap kali browser dibuka.</p>
+        <p class="gate-step mono" data-i18n="lk_step1">Step 1 of 2</p>
+        <h1 data-i18n="lk_setup_h">Set a browser password</h1>
+        <p class="sub" data-i18n="lk_setup_sub">This password is asked every time the browser opens.</p>
         <div class="field">
-          <label for="password">Password baru</label>
+          <label for="password" data-i18n="lk_new_pw">New password</label>
           <input class="input" type="password" id="password" autocomplete="new-password" required>
         </div>
         <div class="field">
-          <label for="confirm">Ulangi password</label>
+          <label for="confirm" data-i18n="lk_repeat_pw">Repeat password</label>
           <input class="input" type="password" id="confirm" autocomplete="new-password" required>
         </div>
-        <button type="submit" class="btn primary block btn-unlock rp" id="save"><span class="lbl">Simpan password</span><span class="spin"></span><span class="done"><i data-ic="check"></i></span></button>
+        <button type="submit" class="btn primary block btn-unlock rp" id="save"><span class="lbl" data-i18n="lk_save_pw">Save password</span><span class="spin"></span><span class="done"><i data-ic="check"></i></span></button>
         <p class="msg" id="msg" role="alert"></p>
-        <p class="note">Setelah password disimpan, kamu mendapat kode pemulihan untuk berjaga-jaga bila lupa password.</p>
+        <p class="note" data-i18n="lk_setup_note">After you save the password, you get a recovery code in case you forget it.</p>
       </form>
 
       <div class="face" id="recovery" hidden>
         <div class="lc-mark"><i data-ic="shieldCheck"></i></div>
-        <p class="gate-step mono">Langkah 2 dari 2</p>
-        <h1>Kode pemulihan</h1>
-        <p class="sub">Password tersimpan.</p>
+        <p class="gate-step mono" data-i18n="lk_step2">Step 2 of 2</p>
+        <h1 data-i18n="lk_recovery_code">Recovery code</h1>
+        <p class="sub" data-i18n="lk_pw_saved">Password saved.</p>
         <p class="code" id="code"></p>
-        <p class="note">Simpan kode pemulihan ini di tempat aman. Kode ini hanya ditampilkan sekali dan bisa membuka
-          browser bila kamu lupa password.</p>
-        <button type="button" class="btn primary block btn-unlock rp" id="noted"><span class="lbl">Saya sudah mencatatnya</span></button>
+        <p class="note" data-i18n="lk_note_code">Keep this recovery code somewhere safe. It is shown only once and can open the browser if you forget your password.</p>
+        <button type="button" class="btn primary block btn-unlock rp" id="noted"><span class="lbl" data-i18n="lk_noted">I have written it down</span></button>
       </div>
     </div>
   </main>
 
-  <section class="scene" id="welcome" aria-label="Sambutan" hidden></section>
+  <section class="scene" id="welcome" data-i18n-aria="lk_aria_welcome" aria-label="Welcome" hidden></section>
   <canvas id="fx" aria-hidden="true"></canvas>
   <script type="module" src="setup.js"></script>
 </body>

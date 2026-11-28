@@ -2,6 +2,7 @@
 // The popup removes everything a panel adds to <head> when the panel closes.
 import { icon } from '../ui/icons.js';
 import { sheetHref } from '../ui/appearance.js';
+import { t } from './i18n.js';
 
 // Adds a module stylesheet by registry key once; resolves when it has loaded (or failed).
 export function loadStyles(key) {
@@ -19,9 +20,9 @@ export function offNotice() {
   const box = document.createElement('div');
   box.className = 'mcu-off';
   const text = document.createElement('p');
-  text.textContent = 'Fitur ini sedang nonaktif.';
+  text.textContent = t('core_off_title');
   const hint = document.createElement('span');
-  hint.textContent = 'Nyalakan lewat sakelar di kartunya pada halaman utama popup.';
+  hint.textContent = t('core_off_hint');
   box.append(icon('pause'), text, hint);
   return box;
 }

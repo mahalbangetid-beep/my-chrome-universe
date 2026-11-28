@@ -1,12 +1,13 @@
 // Claude Messages API client, used only by the service worker (the only holder of the API key).
 // Raw fetch: the extension has no build step to bundle the SDK.
 import { costUsd, parseTranslations, isEcho, numbered } from './store.js';
+import { t } from '../../core/i18n.js';
 
 const URL_ = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-5-5';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const STATUS_ERRORS = { 401: 'API key ditolak.', 403: 'API key tidak punya akses.', 429: 'Terlalu banyak permintaan, coba lagi sebentar.' };
+const statusError = (status) => ({ 401: t('tr_err_key_rejected'), 403: t('tr_err_key_no_access'), 429: t('tr_err_rate') })[status];
 const retryable = (status) => status === 429 || status >= 500;
 
 export async function callClaude({ apiKey, system, user, effort, maxTokens, fetchImpl = fetch }) {
@@ -26,25 +27,25 @@ export async function callClaude({ apiKey, system, user, effort, maxTokens, fetc
     try {
       res = await fetchImpl(URL_, init);
     } catch {
-      return { ok: false, error: 'Tidak bisa menghubungi Claude.' };
+      return { ok: false, error: t('tr_err_unreachable') };
     }
     if (!res.ok) {
       if (attempt === 0 && retryable(res.status)) {
         await sleep(2000);
         continue;
       }
-      return { ok: false, status: res.status, error: STATUS_ERRORS[res.status] || `Claude menjawab error ${res.status}.` };
+      return { ok: false, status: res.status, error: statusError(res.status) || t('tr_err_claude_status', res.status) };
     }
     const body = { text: '', stop_reason: null, usage: { input_tokens: 0, output_tokens: 0 }, error: null };
     // The tokens read before a cut-off stream are still billed.
-    if (!(await readStream(res.body, body).then(() => true, () => false)) || body.error) return { ok: false, error: 'Tidak bisa menghubungi Claude.', usd: costUsd(body.usage) };
+    if (!(await readStream(res.body, body).then(() => true, () => false)) || body.error) return { ok: false, error: t('tr_err_unreachable'), usd: costUsd(body.usage) };
     const usd = costUsd(body.usage);
-    if (body.stop_reason === 'refusal') return { ok: false, error: 'Model menolak teks ini.', usd };
-    if (body.stop_reason === 'max_tokens') return { ok: false, error: 'Jawaban terpotong.', usd };
-    if (!body.stop_reason) return { ok: false, error: 'Jawaban terputus.', usd };
+    if (body.stop_reason === 'refusal') return { ok: false, error: t('tr_err_refused'), usd };
+    if (body.stop_reason === 'max_tokens') return { ok: false, error: t('tr_err_truncated'), usd };
+    if (!body.stop_reason) return { ok: false, error: t('tr_err_interrupted'), usd };
     return { ok: true, text: body.text, usd };
   }
-  return { ok: false, error: 'Tidak bisa menghubungi Claude.' };
+  return { ok: false, error: t('tr_err_unreachable') };
 }
 
 // Server-sent events → { text, stop_reason, usage, error }. Only text deltas count; thinking is skipped.
@@ -96,7 +97,7 @@ export async function translateBatch({ apiKey, lang, texts, inline = false, fetc
   const user = `Translate every string into ${langName(lang)} (${lang}). Reply with a JSON object with the same ${texts.length} keys.\n\n${JSON.stringify(numbered(texts))}`;
   const r = await callClaude({ apiKey, system, user, effort: 'low', maxTokens: 16000, fetchImpl });
   const items = r.ok ? parseTranslations(r.text, texts.length) : null;
-  if (items && isEcho(texts, items)) return { ok: false, error: 'Model tidak menerjemahkan teks ini.', usd: r.usd || 0, items: null };
+  if (items && isEcho(texts, items)) return { ok: false, error: t('tr_err_not_translated'), usd: r.usd || 0, items: null };
   return { ok: r.ok, error: r.error, usd: r.usd || 0, items };
 }
 

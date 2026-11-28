@@ -9,22 +9,38 @@ export const CACHE_PREFIX = 'tr:c:';
 
 export const LIMITS = { dailyUsd: 0.5, articleWords: 8000, cacheEntries: 500, chunkLines: 25, maxLines: 5000, maxLineChars: 500 };
 export const PRICE = { inPerTok: 0.10 / 1e6, outPerTok: 0.50 / 1e6 };
-export const SETTINGS_DEFAULTS = { lang: 'id', dailyUsd: LIMITS.dailyUsd, subtitles: true, articles: true, excludedSites: [] };
+export const TARGET_LANGS = ['id', 'en', 'ms', 'ja', 'ko', 'zh', 'ar', 'es', 'fr', 'de'];
+export const SETTINGS_DEFAULTS = { dailyUsd: LIMITS.dailyUsd, subtitles: true, articles: true, excludedSites: [] };
 
 const LANG_RE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 const HOST_RE = /^[a-z0-9.-]{1,253}$/;
 
-export function cleanSettings(raw) {
+// The target language follows the browser's UI language; a stored choice always wins (see cleanSettings).
+export function defaultLang(uiLang) {
+  const b = base(uiLang);
+  return TARGET_LANGS.includes(b) ? b : 'en';
+}
+
+export function cleanSettings(raw, fallbackLang = 'en') {
   const s = raw && typeof raw === 'object' ? raw : {};
   const usd = Number(s.dailyUsd);
   const sites = Array.isArray(s.excludedSites) ? s.excludedSites : [];
   return {
-    lang: typeof s.lang === 'string' && LANG_RE.test(s.lang) ? s.lang : SETTINGS_DEFAULTS.lang,
+    lang: typeof s.lang === 'string' && LANG_RE.test(s.lang) ? s.lang : fallbackLang,
     dailyUsd: Number.isFinite(usd) ? Math.min(50, Math.max(0.01, usd)) : SETTINGS_DEFAULTS.dailyUsd,
     subtitles: typeof s.subtitles === 'boolean' ? s.subtitles : SETTINGS_DEFAULTS.subtitles,
     articles: typeof s.articles === 'boolean' ? s.articles : SETTINGS_DEFAULTS.articles,
     excludedSites: [...new Set(sites.filter((h) => typeof h === 'string').map((h) => h.toLowerCase()).filter((h) => HOST_RE.test(h)))].slice(0, 500),
   };
+}
+
+// What tr:saveSettings writes: the language is stored only once the user has chosen one, so until then
+// it keeps following the browser's language.
+export function settingsToStore(stored, patch, fallbackLang) {
+  const raw = { ...(stored && typeof stored === 'object' ? stored : {}), ...patch };
+  const next = cleanSettings(raw, fallbackLang);
+  if (!(typeof raw.lang === 'string' && LANG_RE.test(raw.lang))) delete next.lang;
+  return next;
 }
 
 const base = (lang) => String(lang || '').slice(0, 2).toLowerCase();

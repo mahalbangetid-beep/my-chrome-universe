@@ -35,6 +35,8 @@ export function startSite() {
 // ---------- stored data ----------
 
 const T0 = Date.parse('2026-11-10T08:00:00');
+// Sample data in the harness language (MCU_LANG): Indonesian keeps the baselines, English feeds the README shots.
+const L = (id, en) => ((process.env.MCU_LANG || 'id') === 'en' ? en : id);
 const card = (id, url, title, n) => ({ id, url, title, createdAt: T0 + n * 60000 });
 const col = (id, name, cards, extra = {}) => ({ id, name, starred: false, collapsed: false, createdAt: T0, cards, ...extra });
 
@@ -43,22 +45,22 @@ export const TAB_DATA = {
   activeSpaceId: 'sp1',
   settings: { theme: 'auto', closeAfterSave: false },
   spaces: [
-    { id: 'sp1', name: 'Kerja', collections: [
-      col('c1', 'Disimpan', [
-        card('k1', 'https://example.com/laporan-q3', 'Laporan kuartal ketiga', 1),
-        card('k2', 'https://example.org/panduan-gaya', 'Panduan gaya penulisan', 2),
-        card('k3', 'https://example.net/rapat', 'Catatan rapat mingguan', 3),
+    { id: 'sp1', name: L('Kerja', 'Work'), collections: [
+      col('c1', L('Disimpan', 'Saved'), [
+        card('k1', 'https://example.com/laporan-q3', L('Laporan kuartal ketiga', 'Third-quarter report'), 1),
+        card('k2', 'https://example.org/panduan-gaya', L('Panduan gaya penulisan', 'Writing style guide'), 2),
+        card('k3', 'https://example.net/rapat', L('Catatan rapat mingguan', 'Weekly meeting notes'), 3),
       ]),
-      col('c2', 'Riset', [
-        card('k4', 'https://example.com/pasar', 'Peta pasar 2026', 4),
-        card('k5', 'https://example.org/survei', 'Hasil survei pengguna', 5),
+      col('c2', L('Riset', 'Research'), [
+        card('k4', 'https://example.com/pasar', L('Peta pasar 2026', 'Market map 2026'), 4),
+        card('k5', 'https://example.org/survei', L('Hasil survei pengguna', 'User survey results'), 5),
       ], { starred: true }),
-      col('c3', 'Bacaan', [card('k6', 'https://example.net/esai', 'Esai tentang kerja pelan', 6)]),
+      col('c3', L('Bacaan', 'Reading'), [card('k6', 'https://example.net/esai', L('Esai tentang kerja pelan', 'An essay on slow work'), 6)]),
     ] },
-    { id: 'sp2', name: 'Pribadi', collections: [
-      col('c4', 'Resep', [card('k7', 'https://example.com/resep-soto', 'Resep soto ayam', 7)]),
-      col('c5', 'Liburan', [card('k8', 'https://example.org/danau', 'Penginapan dekat danau', 8)]),
-      col('c6', 'Belanja', []),
+    { id: 'sp2', name: L('Pribadi', 'Personal'), collections: [
+      col('c4', L('Resep', 'Recipes'), [card('k7', 'https://example.com/resep-soto', L('Resep soto ayam', 'Chicken soup recipe'), 7)]),
+      col('c5', L('Liburan', 'Holiday'), [card('k8', 'https://example.org/danau', L('Penginapan dekat danau', 'Cabin by the lake'), 8)]),
+      col('c6', L('Belanja', 'Shopping'), []),
     ] },
   ],
 };
@@ -67,14 +69,14 @@ const note = (id, text, x, y, color, pinned = false) =>
   ({ id, text, x, y, w: 220, h: 170, z: 1, color, pinned, created: T0, updated: T0 });
 const NOTES_URL = `${SITE}/notes.html`;
 export const NOTES = [
-  note('n1', 'Tiket kereta: beli hari Kamis, kursi dekat jendela.', 40, 60, 'surya'),
-  note('n2', 'Bawa payung lipat dan jaket tipis.', 300, 90, 'ion', true),
-  note('n3', 'Warung sarapan buka jam 6, tutup jam 10.', 560, 40, 'nova'),
-  note('n4', 'Tanya harga sewa perahu kecil.', 120, 300, 'langit'),
+  note('n1', L('Tiket kereta: beli hari Kamis, kursi dekat jendela.', 'Train tickets: buy on Thursday, window seat.'), 40, 60, 'surya'),
+  note('n2', L('Bawa payung lipat dan jaket tipis.', 'Pack a folding umbrella and a light jacket.'), 300, 90, 'ion', true),
+  note('n3', L('Warung sarapan buka jam 6, tutup jam 10.', 'Breakfast place opens at 6, closes at 10.'), 560, 40, 'nova'),
+  note('n4', L('Tanya harga sewa perahu kecil.', 'Ask about renting a small boat.'), 120, 300, 'langit'),
 ];
 
 export function storageSeed({ lock }) {
-  const page = { url: NOTES_URL, title: 'Halaman catatan', notes: NOTES };
+  const page = { url: NOTES_URL, title: L('Halaman catatan', 'Notes page'), notes: NOTES };
   return {
     'tm:data': TAB_DATA,
     'tm:guideSeen': true,
@@ -90,6 +92,9 @@ export function storageSeed({ lock }) {
 
 // ---------- extension ----------
 
+// UI language the extension sees through chrome.i18n: Indonesian keeps the Semesta baselines; en for README shots.
+export const LANG = process.env.MCU_LANG || 'id';
+
 export async function launch() {
   const ext = buildExt();
   writeFileSync(join(ext, '__seed.html'), '<!DOCTYPE html><title>seed</title>');
@@ -99,12 +104,13 @@ export async function launch() {
     headless: true,
     viewport: { width: 1280, height: 900 },
     deviceScaleFactor: 1,
-    locale: 'id-ID',
+    locale: LANG === 'id' ? 'id-ID' : 'en-US',
+    env: { ...process.env, LANGUAGE: LANG, LANG: LANG === 'id' ? 'id_ID.UTF-8' : 'en_US.UTF-8' },
     timezoneId: 'Asia/Jakarta',
     colorScheme: 'light',
     reducedMotion: 'reduce',
     // No network except the fixture site: the ad blocker's filter-list update then fails fast instead of stamping real dates.
-    args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+    args: [`--lang=${LANG}`, `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
       // Software, single-threaded raster: blurred shadows and gradients otherwise differ by 1 level between loads.
       '--disable-gpu', '--num-raster-threads=1', '--force-color-profile=srgb'],
   });
@@ -207,6 +213,6 @@ export async function putFixtureShot(ctx) {
     g.fillStyle = '#9fb8a0'; g.fillRect(470, 280, 370, 110);
     g.fillStyle = '#333'; for (let i = 0; i < 4; i++) g.fillRect(60, 430 + i * 28, 780 - i * 90, 10);
     const blob = await c.convertToBlob({ type: 'image/png' });
-    return putShot({ blob, shapes: [], host: 'example.com', title: 'Contoh halaman' });
+    return putShot({ blob, shapes: [], host: 'example.com', title: 'Contoh halaman' }); // runs in the page: no L() there; the editor shows only the host
   });
 }

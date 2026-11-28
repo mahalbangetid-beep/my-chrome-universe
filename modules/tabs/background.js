@@ -1,4 +1,5 @@
-import { STORAGE_KEY, INBOX_NAME, applyOp, normalize, emptyData, findCollection, findSpace, isSavableUrl, search, sessionName } from './store.js';
+import { STORAGE_KEY, INBOX_NAME, applyOp, normalize, emptyData, findCollection, findInbox, findSpace, isSavableUrl, search, sessionName } from './store.js';
+import { t } from '../../core/i18n.js';
 import { registerMenuProvider } from '../../core/menus.js';
 import { guardAction, lockStatus, messageAllowed, senderAllowed } from '../../core/gate.js';
 import { isModuleEnabled } from '../../core/modules.js';
@@ -49,7 +50,7 @@ async function saveSession({ windowId, tabIds, close, name, spaceId, keepTabId }
     ? (await chrome.tabs.query({})).filter((t) => tabIds.includes(t.id))
     : await chrome.tabs.query(windowId ? { windowId } : { currentWindow: true });
   tabs = tabs.filter((t) => isSavableUrl(t.url || t.pendingUrl) && !isDashboard(t.url || t.pendingUrl));
-  if (!tabs.length) return { ok: false, error: 'Tidak ada tab yang bisa disimpan.' };
+  if (!tabs.length) return { ok: false, error: t('tm_err_no_tabs') };
 
   const result = await op({ type: 'collection/create', spaceId, name: name || sessionName(), tabs: tabs.map(tabInfo) });
 
@@ -69,9 +70,9 @@ async function saveSession({ windowId, tabIds, close, name, spaceId, keepTabId }
 async function openCollection({ collectionId, mode = 'current', cardIds }) {
   const data = await load();
   const found = findCollection(data, collectionId);
-  if (!found) return { ok: false, error: 'Koleksi tidak ditemukan' };
+  if (!found) return { ok: false, error: t('tm_err_col_missing') };
   const cards = cardIds ? found.collection.cards.filter((c) => cardIds.includes(c.id)) : found.collection.cards;
-  if (!cards.length) return { ok: false, error: 'Koleksi kosong' };
+  if (!cards.length) return { ok: false, error: t('tm_err_col_empty') };
 
   let windowId;
   let tabIds = [];
@@ -120,12 +121,12 @@ async function closeDuplicateTabs() {
   return { ok: true, closed: duplicates.length };
 }
 
-// Saves one tab to the "Disimpan" collection of the active space (created on demand).
+// Saves one tab to the inbox collection (INBOX_NAME) of the active space (created on demand).
 async function saveToInbox(tab) {
-  if (!isSavableUrl(tab.url)) return { ok: false, error: 'Halaman ini tidak bisa disimpan.' };
+  if (!isSavableUrl(tab.url)) return { ok: false, error: t('tm_cant_save_page') };
   return mutate((data) => {
     const space = findSpace(data, data.activeSpaceId);
-    let inbox = space.collections.find((c) => c.name === INBOX_NAME);
+    let inbox = findInbox(space);
     if (!inbox) {
       const { id } = applyOp(data, { type: 'collection/create', spaceId: space.id, name: INBOX_NAME });
       inbox = findCollection(data, id).collection;
@@ -177,9 +178,9 @@ const MENU = { root: 'tm-root', saveTab: 'tm-save-tab', saveSession: 'tm-save-se
 // The shared menu (core/menus.js) asks for our items on every rebuild.
 registerMenuProvider('tabs', async () => [
   { id: MENU.root, title: 'Tab Manager', contexts: ['page', 'action'] },
-  { id: MENU.saveTab, parentId: MENU.root, title: 'Simpan tab ini', contexts: ['page', 'action'] },
-  { id: MENU.saveSession, parentId: MENU.root, title: 'Simpan semua tab (sesi)', contexts: ['page', 'action'] },
-  { id: MENU.open, parentId: MENU.root, title: 'Buka Tab Manager', contexts: ['page', 'action'] },
+  { id: MENU.saveTab, parentId: MENU.root, title: t('tm_save_this_tab'), contexts: ['page', 'action'] },
+  { id: MENU.saveSession, parentId: MENU.root, title: t('tm_menu_save_session'), contexts: ['page', 'action'] },
+  { id: MENU.open, parentId: MENU.root, title: t('tm_open_manager'), contexts: ['page', 'action'] },
 ]);
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
@@ -203,7 +204,7 @@ function escapeXml(text) {
   return String(text).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
 }
 
-chrome.omnibox.setDefaultSuggestion({ description: 'Cari tab tersimpan di Tab Manager' });
+chrome.omnibox.setDefaultSuggestion({ description: t('tm_omnibox_default') });
 
 chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
   // Typing is not an action, so no setup tab is opened here; just reveal nothing.

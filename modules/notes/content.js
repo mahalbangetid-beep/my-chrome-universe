@@ -7,6 +7,7 @@
   try { window.__mcuNotes?.destroy(); } catch { /* the old copy's context is gone */ }
   for (const old of document.querySelectorAll('mcu-notes')) old.remove();
 
+  const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
   const SAVE_DELAY = 600;
   const FONTS = {
     sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
@@ -95,7 +96,7 @@
 
   let alive = true;
   let pageUrl = null;
-  const LOCKED_MESSAGE = 'Terkunci, catatan belum disimpan';
+  const LOCKED_MESSAGE = t('nt_c_locked');
   let hidden = false;
   let icons = false;
   let topZ = 1;
@@ -112,8 +113,8 @@
     return chrome.runtime.sendMessage({ type, ...payload }).catch(() => null);
   };
 
-  const dateFormat = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const fmtDate = (t) => (t ? dateFormat.format(new Date(t)) : '');
+  const dateFormat = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtDate = (ts) => (ts ? dateFormat.format(new Date(ts)) : '');
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animated = () => motion !== 'minimal';
 
@@ -139,24 +140,24 @@
       if (e.target === el && e.animationName !== 'nt-out') el.classList.remove('enter', 'appear', 'flash');
     });
     el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', 'Catatan');
+    el.setAttribute('aria-label', t('nt_c_label'));
     const button = (cls, attrs, ...children) => make('button', { class: cls, type: 'button', ...attrs }, ...children);
     el.append(
       make('header', { class: 'bar' },
         make('span', { class: 'orbit', 'aria-hidden': 'true' }),
         make('span', { class: 'date' }),
         button('b-pin', {}, icon('pin')),
-        button('b-more', { 'aria-label': 'Menu catatan', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, icon('more'))),
-      make('textarea', { spellcheck: 'true', placeholder: 'Tulis catatan…', 'aria-label': 'Isi catatan' }),
-      make('span', { class: 'grip', title: 'Ubah ukuran', 'aria-hidden': 'true' }),
-      button('orb', { 'aria-label': 'Buka catatan' }, icon('note')),
+        button('b-more', { 'aria-label': t('nt_c_menu'), 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, icon('more'))),
+      make('textarea', { spellcheck: 'true', placeholder: t('nt_c_placeholder'), 'aria-label': t('nt_c_text_aria') }),
+      make('span', { class: 'grip', title: t('nt_c_resize'), 'aria-hidden': 'true' }),
+      button('orb', { 'aria-label': t('nt_c_open') }, icon('note')),
       make('div', { class: 'menu', role: 'menu', hidden: '' },
-        make('p', { class: 'menu-label' }, 'Warna'),
-        make('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Warna catatan' },
+        make('p', { class: 'menu-label' }, t('nt_c_color')),
+        make('div', { class: 'swatches', role: 'radiogroup', 'aria-label': t('nt_c_color_aria') },
           ...COLORS.map(([id, name]) => button(`swatch c-${id}`, { role: 'radio', 'data-color': id, 'aria-label': name, title: name }))),
         button('item i-pin', { role: 'menuitem' }, icon('pin'), make('span')),
-        button('item i-copy', { role: 'menuitem' }, icon('copy'), make('span', {}, 'Salin teks')),
-        button('item i-delete danger', { role: 'menuitem' }, icon('trash'), make('span', {}, 'Hapus catatan'))));
+        button('item i-copy', { role: 'menuitem' }, icon('copy'), make('span', {}, t('nt_copy_text'))),
+        button('item i-delete danger', { role: 'menuitem' }, icon('trash'), make('span', {}, t('nt_delete_note')))));
     const view = {
       el,
       text: el.querySelector('textarea'),
@@ -184,7 +185,7 @@
     el.style.height = `${data.h}px`;
     el.style.zIndex = String(data.z || 1);
     el.querySelector('.date').textContent = fmtDate(data.updated || data.created);
-    const pinLabel = data.pinned ? 'Lepas sematan' : 'Sematkan di layar';
+    const pinLabel = data.pinned ? t('nt_c_unpin') : t('nt_c_pin');
     const pinButton = el.querySelector('.b-pin');
     pinButton.setAttribute('aria-label', pinLabel);
     pinButton.title = pinLabel;
@@ -362,7 +363,7 @@
       view.text.select();
       document.execCommand('copy');
     }
-    toast('Teks catatan disalin');
+    toast(t('nt_copied'));
   }
 
   function dropView(view, { animate = animated() } = {}) {
@@ -380,8 +381,8 @@
     dropView(view);
     if (!snapshot.id) return;
     await send('nt:delete', { id: snapshot.id });
-    toast('Catatan dihapus', {
-      action: 'Urungkan',
+    toast(t('nt_deleted'), {
+      action: t('nt_undo'),
       onAction: async () => {
         const result = await send('nt:save', { note: snapshot });
         if (result?.ok) addView(result.note, { entrance: 'enter' });
@@ -437,7 +438,7 @@
       if (!result?.ok) {
         if (result?.error === 'locked') { toast(LOCKED_MESSAGE); return; } // keep the typed text
         dropView(view);
-        toast(result?.error || 'Catatan gagal disimpan.');
+        toast(result?.error || t('nt_c_save_fail'));
         return;
       }
       adopt(view, result.note);

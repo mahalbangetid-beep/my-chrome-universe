@@ -5,6 +5,7 @@ import { animate, installEffects } from '/ui/motion.js';
 import { createSky } from '/ui/sky.js';
 import { playWelcome } from '/ui/welcome.js';
 import { showCode, startGateClock } from './gate.js';
+import { applyI18n } from '../../core/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const scene = $('login');
@@ -18,6 +19,7 @@ const code = $('code');
 let sky = null;
 let busy = false;
 
+applyI18n();
 hydrateIcons();
 installEffects();
 startGateClock();

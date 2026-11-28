@@ -1,0 +1,622 @@
+{
+  "nt_all_deleted": {
+    "en": "All notes deleted",
+    "id": "Semua catatan dihapus"
+  },
+  "nt_backup_desc": {
+    "en": "JSON can be imported again (also on another computer); CSV is for opening in a spreadsheet.",
+    "id": "JSON bisa diimpor kembali (juga di komputer lain); CSV untuk dibuka di spreadsheet."
+  },
+  "nt_backup_kw": {
+    "en": "backup export import csv ekspor impor",
+    "id": "backup ekspor impor export import csv"
+  },
+  "nt_backup_title": {
+    "en": "Notes backup",
+    "id": "Cadangan catatan"
+  },
+  "nt_bad_backup": {
+    "en": "This file is not a Sticky Notes backup.",
+    "id": "File ini bukan cadangan Catatan Tempel."
+  },
+  "nt_bad_json": {
+    "en": "This file is not valid JSON.",
+    "id": "File ini bukan JSON yang valid."
+  },
+  "nt_board_desc": {
+    "en": "All notes from all pages on one board in the Tab Manager dashboard (New Tab), with search.",
+    "id": "Semua catatan dari semua halaman dalam satu papan di dashboard Tab Manager (New Tab), lengkap dengan pencarian."
+  },
+  "nt_board_empty_hint": {
+    "en": "Open any web page, right-click, and choose \"Add a note here\". All your notes will be collected here.",
+    "id": "Buka halaman web mana pun, klik kanan, lalu pilih “Tempel catatan di sini”. Semua catatanmu akan terkumpul di sini."
+  },
+  "nt_board_kw": {
+    "en": "board all notes dashboard view papan semua catatan lihat",
+    "id": "papan semua catatan dashboard lihat"
+  },
+  "nt_board_meta_1page": {
+    "en": "{1} notes on {2} page",
+    "id": "{1} catatan di {2} halaman"
+  },
+  "nt_board_meta_one": {
+    "en": "{1} note on {2} page",
+    "id": "{1} catatan di {2} halaman"
+  },
+  "nt_board_meta_other": {
+    "en": "{1} notes on {2} pages",
+    "id": "{1} catatan di {2} halaman"
+  },
+  "nt_board_none": {
+    "en": "No notes yet",
+    "id": "Belum ada catatan"
+  },
+  "nt_board_off_hint": {
+    "en": "Tab Manager is off; you can still view note contents in the page list below",
+    "id": "Tab Manager sedang nonaktif; isi catatan tetap bisa dilihat di daftar halaman di bawah"
+  },
+  "nt_board_open": {
+    "en": "Open board",
+    "id": "Buka papan"
+  },
+  "nt_board_show_fail": {
+    "en": "Couldn't show the note",
+    "id": "Catatan tidak bisa ditampilkan"
+  },
+  "nt_board_title": {
+    "en": "Board of all notes",
+    "id": "Papan semua catatan"
+  },
+  "nt_c_color": {
+    "en": "Color",
+    "id": "Warna"
+  },
+  "nt_c_color_aria": {
+    "en": "Note color",
+    "id": "Warna catatan"
+  },
+  "nt_c_label": {
+    "en": "Note",
+    "id": "Catatan"
+  },
+  "nt_c_locked": {
+    "en": "Locked, note not saved",
+    "id": "Terkunci, catatan belum disimpan"
+  },
+  "nt_c_menu": {
+    "en": "Note menu",
+    "id": "Menu catatan"
+  },
+  "nt_c_open": {
+    "en": "Open note",
+    "id": "Buka catatan"
+  },
+  "nt_c_pin": {
+    "en": "Pin to screen",
+    "id": "Sematkan di layar"
+  },
+  "nt_c_placeholder": {
+    "en": "Write a note…",
+    "id": "Tulis catatan…"
+  },
+  "nt_c_resize": {
+    "en": "Resize",
+    "id": "Ubah ukuran"
+  },
+  "nt_c_save_fail": {
+    "en": "Couldn't save the note.",
+    "id": "Catatan gagal disimpan."
+  },
+  "nt_c_text_aria": {
+    "en": "Note content",
+    "id": "Isi catatan"
+  },
+  "nt_c_unpin": {
+    "en": "Unpin",
+    "id": "Lepas sematan"
+  },
+  "nt_clear_aria": {
+    "en": "Delete notes on {1}",
+    "id": "Hapus catatan di {1}"
+  },
+  "nt_clear_body_one": {
+    "en": "{1} note on {2} will be deleted and can't be restored.",
+    "id": "{1} catatan di {2} akan dihapus dan tidak bisa dikembalikan."
+  },
+  "nt_clear_body_other": {
+    "en": "{1} notes on {2} will be deleted and can't be restored.",
+    "id": "{1} catatan di {2} akan dihapus dan tidak bisa dikembalikan."
+  },
+  "nt_clear_confirm": {
+    "en": "Sure? Delete {1}",
+    "id": "Yakin? Hapus {1}"
+  },
+  "nt_clear_page": {
+    "en": "Delete this page's notes",
+    "id": "Hapus catatan halaman ini"
+  },
+  "nt_clear_title": {
+    "en": "Delete this page's notes?",
+    "id": "Hapus catatan halaman ini?"
+  },
+  "nt_clearall_body": {
+    "en": "{1} will be deleted and can't be restored.",
+    "id": "{1} akan dihapus dan tidak bisa dikembalikan."
+  },
+  "nt_clearall_confirm": {
+    "en": "Delete all notes?",
+    "id": "Hapus semua catatan?"
+  },
+  "nt_clearall_desc": {
+    "en": "Deletes notes on all pages. Export first if you want to keep them.",
+    "id": "Menghapus catatan di semua halaman. Ekspor dulu bila ingin menyimpannya."
+  },
+  "nt_clearall_kw": {
+    "en": "delete reset hapus",
+    "id": "hapus reset"
+  },
+  "nt_clearall_title": {
+    "en": "Delete all notes",
+    "id": "Hapus semua catatan"
+  },
+  "nt_close": {
+    "en": "Close",
+    "id": "Tutup"
+  },
+  "nt_color_desc": {
+    "en": "You can still change each note's color from the ⋯ menu on the note.",
+    "id": "Warna setiap catatan tetap bisa diganti lewat menu ⋯ di catatannya."
+  },
+  "nt_color_kw": {
+    "en": "color colour warna",
+    "id": "warna color"
+  },
+  "nt_color_title": {
+    "en": "New note color",
+    "id": "Warna catatan baru"
+  },
+  "nt_copied": {
+    "en": "Note text copied",
+    "id": "Teks catatan disalin"
+  },
+  "nt_copy_fail": {
+    "en": "Couldn't copy text",
+    "id": "Gagal menyalin teks"
+  },
+  "nt_copy_text": {
+    "en": "Copy text",
+    "id": "Salin teks"
+  },
+  "nt_copy_text_aria": {
+    "en": "Copy note text",
+    "id": "Salin teks catatan"
+  },
+  "nt_count_here_one": {
+    "en": "{1} note on this page",
+    "id": "{1} catatan di halaman ini"
+  },
+  "nt_count_here_other": {
+    "en": "{1} notes on this page",
+    "id": "{1} catatan di halaman ini"
+  },
+  "nt_count_none": {
+    "en": "No notes on this page yet",
+    "id": "Belum ada catatan di halaman ini"
+  },
+  "nt_count_unsupported": {
+    "en": "This page doesn't support notes",
+    "id": "Halaman ini tidak mendukung catatan"
+  },
+  "nt_csv_changed": {
+    "en": "Changed",
+    "id": "Diubah"
+  },
+  "nt_csv_color": {
+    "en": "Color",
+    "id": "Warna"
+  },
+  "nt_csv_created": {
+    "en": "Created",
+    "id": "Dibuat"
+  },
+  "nt_csv_note": {
+    "en": "Note",
+    "id": "Catatan"
+  },
+  "nt_csv_pinned": {
+    "en": "Pinned",
+    "id": "Disematkan"
+  },
+  "nt_csv_title": {
+    "en": "Page title",
+    "id": "Judul halaman"
+  },
+  "nt_date_desc": {
+    "en": "Shows when the note was last changed in its top bar.",
+    "id": "Menampilkan kapan catatan terakhir diubah di bilah atasnya."
+  },
+  "nt_date_title": {
+    "en": "Date in the note bar",
+    "id": "Tanggal di bilah catatan"
+  },
+  "nt_del_here": {
+    "en": "Delete notes on this page",
+    "id": "Hapus catatan di halaman ini"
+  },
+  "nt_delete_fail": {
+    "en": "Couldn't delete",
+    "id": "Gagal menghapus"
+  },
+  "nt_delete_note": {
+    "en": "Delete note",
+    "id": "Hapus catatan"
+  },
+  "nt_deleted": {
+    "en": "Note deleted",
+    "id": "Catatan dihapus"
+  },
+  "nt_empty_note": {
+    "en": "(empty note)",
+    "id": "(catatan kosong)"
+  },
+  "nt_empty_short": {
+    "en": "(empty)",
+    "id": "(kosong)"
+  },
+  "nt_err_bad_request": {
+    "en": "Invalid request.",
+    "id": "Permintaan tidak valid."
+  },
+  "nt_err_bad_url": {
+    "en": "Invalid page address.",
+    "id": "Alamat halaman tidak valid."
+  },
+  "nt_err_limit": {
+    "en": "Limit of {1} notes per page reached.",
+    "id": "Batas {1} catatan per halaman tercapai."
+  },
+  "nt_err_no_answer": {
+    "en": "The page didn't respond. Reload the page and try again.",
+    "id": "Halaman tidak menjawab. Muat ulang halaman lalu coba lagi."
+  },
+  "nt_err_not_found": {
+    "en": "Note not found.",
+    "id": "Catatan tidak ditemukan."
+  },
+  "nt_err_not_here": {
+    "en": "Notes can't be added on this page.",
+    "id": "Catatan tidak bisa ditempel di halaman ini."
+  },
+  "nt_err_not_loaded": {
+    "en": "The page hasn't finished loading.",
+    "id": "Halaman belum selesai dimuat."
+  },
+  "nt_err_off": {
+    "en": "Sticky Notes is off.",
+    "id": "Catatan Tempel sedang nonaktif."
+  },
+  "nt_err_unknown_cmd": {
+    "en": "Unknown command.",
+    "id": "Perintah tidak dikenal."
+  },
+  "nt_export_csv": {
+    "en": "Export CSV",
+    "id": "Ekspor CSV"
+  },
+  "nt_export_fail": {
+    "en": "Couldn't export",
+    "id": "Gagal mengekspor"
+  },
+  "nt_export_json": {
+    "en": "Export JSON",
+    "id": "Ekspor JSON"
+  },
+  "nt_exported": {
+    "en": "Notes exported to a {1} file",
+    "id": "Catatan diekspor ke file {1}"
+  },
+  "nt_font_desc": {
+    "en": "Uses the system font, so nothing is loaded into websites.",
+    "id": "Memakai huruf bawaan sistem, jadi tidak ada yang dimuat ke situs."
+  },
+  "nt_font_kw": {
+    "en": "font huruf",
+    "id": "font huruf"
+  },
+  "nt_font_label": {
+    "en": "Note font",
+    "id": "Huruf catatan"
+  },
+  "nt_font_title": {
+    "en": "Font",
+    "id": "Huruf"
+  },
+  "nt_hide": {
+    "en": "Hide",
+    "id": "Sembunyikan"
+  },
+  "nt_icons_make": {
+    "en": "Collapse to icon",
+    "id": "Jadikan ikon"
+  },
+  "nt_icons_restore": {
+    "en": "Restore",
+    "id": "Kembalikan"
+  },
+  "nt_import_fail": {
+    "en": "Couldn't import",
+    "id": "Gagal mengimpor"
+  },
+  "nt_import_json": {
+    "en": "Import JSON",
+    "id": "Impor JSON"
+  },
+  "nt_imported_one": {
+    "en": "{1} note imported",
+    "id": "{1} catatan diimpor"
+  },
+  "nt_imported_other": {
+    "en": "{1} notes imported",
+    "id": "{1} catatan diimpor"
+  },
+  "nt_item_title": {
+    "en": "Show this note on the page",
+    "id": "Tampilkan catatan ini di halaman"
+  },
+  "nt_menu_new": {
+    "en": "Add a note here",
+    "id": "Tempel catatan di sini"
+  },
+  "nt_more": {
+    "en": "Show more",
+    "id": "Tampilkan lebih banyak"
+  },
+  "nt_no": {
+    "en": "no",
+    "id": "tidak"
+  },
+  "nt_no_answer": {
+    "en": "The page didn't respond.",
+    "id": "Halaman tidak menjawab."
+  },
+  "nt_note_count": {
+    "en": "Number of notes",
+    "id": "Jumlah catatan"
+  },
+  "nt_open_aria": {
+    "en": "Open {1}",
+    "id": "Buka {1}"
+  },
+  "nt_open_page": {
+    "en": "Open page",
+    "id": "Buka halaman"
+  },
+  "nt_page_cleared": {
+    "en": "Page notes deleted",
+    "id": "Catatan halaman dihapus"
+  },
+  "nt_page_show_notes": {
+    "en": "Show note contents",
+    "id": "Tampilkan isi catatan"
+  },
+  "nt_pages_empty_hint": {
+    "en": "No notes yet. Right-click on a web page → \"Add a note here\".",
+    "id": "Belum ada catatan. Klik kanan di halaman web → \"Tempel catatan di sini\"."
+  },
+  "nt_pages_kw": {
+    "en": "pages list summary url site halaman daftar ringkasan situs",
+    "id": "halaman daftar summary ringkasan url situs"
+  },
+  "nt_pages_none": {
+    "en": "No matching pages.",
+    "id": "Tidak ada halaman yang cocok."
+  },
+  "nt_pages_title": {
+    "en": "Pages with notes",
+    "id": "Halaman dengan catatan"
+  },
+  "nt_panel_all": {
+    "en": "All notes",
+    "id": "Semua catatan"
+  },
+  "nt_panel_clear": {
+    "en": "Delete all",
+    "id": "Hapus semua"
+  },
+  "nt_panel_clear_title": {
+    "en": "Delete all notes on this page",
+    "id": "Hapus semua catatan di halaman ini"
+  },
+  "nt_panel_here": {
+    "en": "Notes on this page",
+    "id": "Catatan di halaman ini"
+  },
+  "nt_panel_new": {
+    "en": "Add new note",
+    "id": "Tempel catatan baru"
+  },
+  "nt_pinned": {
+    "en": "Pinned",
+    "id": "Disematkan"
+  },
+  "nt_read_fail": {
+    "en": "Couldn't read this page.",
+    "id": "Gagal membaca halaman ini."
+  },
+  "nt_search_aria": {
+    "en": "Search pages with notes",
+    "id": "Cari halaman bercatatan"
+  },
+  "nt_search_none": {
+    "en": "No matching notes",
+    "id": "Tidak ada catatan yang cocok"
+  },
+  "nt_search_none_hint": {
+    "en": "Try another word, or clear the search.",
+    "id": "Coba kata lain, atau kosongkan pencarian."
+  },
+  "nt_search_ph": {
+    "en": "Search title or address…",
+    "id": "Cari judul atau alamat…"
+  },
+  "nt_set_desc": {
+    "en": "Sticky notes on web pages: how new notes look, the page list, and backups.",
+    "id": "Catatan tempel di halaman web: tampilan catatan baru, daftar halaman, dan cadangannya."
+  },
+  "nt_set_sub": {
+    "en": "Look, pages, backup",
+    "id": "Tampilan, halaman, cadangan"
+  },
+  "nt_show": {
+    "en": "Show",
+    "id": "Tampilkan"
+  },
+  "nt_show_on_page": {
+    "en": "Show on its page",
+    "id": "Tampilkan di halamannya"
+  },
+  "nt_size_kw": {
+    "en": "size big small ukuran besar kecil",
+    "id": "ukuran besar kecil size"
+  },
+  "nt_size_l": {
+    "en": "Large",
+    "id": "Besar"
+  },
+  "nt_size_label": {
+    "en": "Note text size",
+    "id": "Ukuran teks catatan"
+  },
+  "nt_size_m": {
+    "en": "Medium",
+    "id": "Sedang"
+  },
+  "nt_size_s": {
+    "en": "Small",
+    "id": "Kecil"
+  },
+  "nt_size_title": {
+    "en": "Text size",
+    "id": "Ukuran teks"
+  },
+  "nt_status_count_one": {
+    "en": "{1} note",
+    "id": "{1} catatan"
+  },
+  "nt_status_count_other": {
+    "en": "{1} notes",
+    "id": "{1} catatan"
+  },
+  "nt_status_none": {
+    "en": "no notes yet",
+    "id": "belum ada catatan"
+  },
+  "nt_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "nt_status_on": {
+    "en": "on",
+    "id": "aktif"
+  },
+  "nt_this_tab": {
+    "en": "This tab",
+    "id": "Tab ini"
+  },
+  "nt_title_a": {
+    "en": "Sticky",
+    "id": "Catatan"
+  },
+  "nt_title_b": {
+    "en": "Notes",
+    "id": "Tempel"
+  },
+  "nt_undo": {
+    "en": "Undo",
+    "id": "Urungkan"
+  },
+  "nt_view": {
+    "en": "View",
+    "id": "Lihat"
+  },
+  "nt_web_only": {
+    "en": "Notes can only be added on web pages (http/https).",
+    "id": "Catatan hanya bisa ditempel di halaman situs web (http/https)."
+  },
+  "nt_yes": {
+    "en": "yes",
+    "id": "ya"
+  },
+  "un_disable": {
+    "en": "Turn off for this site",
+    "id": "Matikan di situs ini"
+  },
+  "un_enable": {
+    "en": "Turn on for this site",
+    "id": "Aktifkan di situs ini"
+  },
+  "un_err_bad_site": {
+    "en": "Invalid site.",
+    "id": "Situs tidak valid."
+  },
+  "un_foot": {
+    "en": "Right-click, text selection, and Ctrl+C are restored on all sites except the excluded ones. Changes apply after the page is reloaded.",
+    "id": "Klik kanan, pilih teks, dan Ctrl+C dibuka kembali di semua situs, kecuali situs yang dikecualikan. Perubahan berlaku setelah halaman dimuat ulang."
+  },
+  "un_list_desc": {
+    "en": "On these sites right-click is not unlocked, usually because the site has its own right-click menu (editor, chat, map). Add them from the popup on the site.",
+    "id": "Di situs ini klik kanan tidak dibuka, biasanya karena situsnya punya menu klik kanan sendiri (editor, chat, peta). Tambahkan lewat popup di situsnya."
+  },
+  "un_list_kw": {
+    "en": "site excluded except right click copy situs kecuali klik kanan",
+    "id": "situs kecuali klik kanan copy"
+  },
+  "un_list_title": {
+    "en": "Excluded sites",
+    "id": "Situs yang dikecualikan"
+  },
+  "un_none": {
+    "en": "None. Right-click is unlocked on all sites.",
+    "id": "Tidak ada. Klik kanan dibuka di semua situs."
+  },
+  "un_remove": {
+    "en": "Remove",
+    "id": "Hapus"
+  },
+  "un_reset": {
+    "en": "Restore default list",
+    "id": "Kembalikan daftar bawaan"
+  },
+  "un_set_desc": {
+    "en": "Restores right-click, text selection, and copy on sites that block them.",
+    "id": "Membuka kembali klik kanan, pilih teks, dan salin di situs yang memblokirnya."
+  },
+  "un_set_sub": {
+    "en": "Excluded sites",
+    "id": "Situs dikecualikan"
+  },
+  "un_state_off": {
+    "en": "Excluded on this site",
+    "id": "Dikecualikan di situs ini"
+  },
+  "un_state_on": {
+    "en": "Active on this site",
+    "id": "Aktif di situs ini"
+  },
+  "un_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "un_status_on": {
+    "en": "on",
+    "id": "aktif"
+  },
+  "un_this_tab": {
+    "en": "This tab",
+    "id": "Tab ini"
+  },
+  "un_web_only": {
+    "en": "Websites only",
+    "id": "Hanya untuk situs web"
+  }
+}

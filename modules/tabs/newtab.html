@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-sheets="tokens components newtab board">
+<html lang="en" data-sheets="tokens components newtab board">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tab Manager</title>
+  <title data-i18n="tm_page_title">Tab Manager</title>
   <link rel="icon" href="../../icons/icon32.png">
   <script src="../../ui/styles.js"></script>
   <script src="../../ui/boot.js"></script>
@@ -17,29 +17,29 @@
   <div class="tm" id="tm">
     <header class="tm-top">
       <div class="brand"><svg class="logo" viewBox="0 0 40 40" data-logo></svg><span class="brand-name"><b>My Chrome Universe</b><small>Tab Manager</small></span></div>
-      <button class="cmd" id="open-palette" type="button" aria-haspopup="dialog" aria-label="Cari tab, koleksi, atau perintah"><i data-ic="search"></i><span>Cari tab, koleksi, atau ketik perintah…</span><kbd id="palette-kbd">Ctrl K</kbd></button>
+      <button class="cmd" id="open-palette" type="button" aria-haspopup="dialog" aria-label="Search tabs, collections, or commands" data-i18n-aria="tm_open_palette_aria"><i data-ic="search"></i><span data-i18n="tm_open_palette">Search tabs, collections, or type a command…</span><kbd id="palette-kbd">Ctrl K</kbd></button>
       <div class="top-right">
-        <a class="chip chip-ab rp" id="chip-ab" data-line="adblock" href="../../options.html#adblock" title="Ad Blocker: total iklan diblokir" hidden><i data-ic="shield"></i><b id="ab-count">0</b><span>iklan diblokir</span></a>
-        <button class="chip chip-lock rp" type="button" id="tm-lock" title="Kunci browser (Alt+Shift+L)" hidden><i data-ic="lock"></i><span>Kunci</span></button>
-        <button class="icon-btn rp" type="button" id="theme-btn" aria-label="Ganti tema" title="Ganti tema"><i data-ic="moon"></i></button>
-        <button class="icon-btn rp" type="button" id="guide-btn" aria-label="Lihat kerangka Tab Manager" title="Kerangka" aria-expanded="false" aria-controls="guide-card"><i data-ic="help"></i></button>
-        <a class="icon-btn rp spin-hover" id="settings-btn" href="../../options.html#tabs" aria-label="Pengaturan" title="Pengaturan"><i data-ic="settings"></i></a>
-        <button class="icon-btn rp only-narrow" type="button" id="open-drawer" aria-label="Tab terbuka" title="Tab terbuka"><i data-ic="window"></i></button>
+        <a class="chip chip-ab rp" id="chip-ab" data-line="adblock" href="../../options.html#adblock" title="Ad Blocker: total ads blocked" data-i18n-title="tm_chip_ab_title" hidden><i data-ic="shield"></i><b id="ab-count">0</b><span data-i18n="tm_chip_ab">ads blocked</span></a>
+        <button class="chip chip-lock rp" type="button" id="tm-lock" title="Lock browser (Alt+Shift+L)" data-i18n-title="tm_lock_title" hidden><i data-ic="lock"></i><span data-i18n="tm_lock">Lock</span></button>
+        <button class="icon-btn rp" type="button" id="theme-btn" aria-label="Switch theme" data-i18n-aria="tm_theme_switch" title="Switch theme" data-i18n-title="tm_theme_switch"><i data-ic="moon"></i></button>
+        <button class="icon-btn rp" type="button" id="guide-btn" aria-label="Show the Tab Manager layout" data-i18n-aria="tm_guide_aria" title="Layout" data-i18n-title="tm_guide_title" aria-expanded="false" aria-controls="guide-card"><i data-ic="help"></i></button>
+        <a class="icon-btn rp spin-hover" id="settings-btn" href="../../options.html#tabs" aria-label="Settings" data-i18n-aria="tm_settings" title="Settings" data-i18n-title="tm_settings"><i data-ic="settings"></i></a>
+        <button class="icon-btn rp only-narrow" type="button" id="open-drawer" aria-label="Open tabs" data-i18n-aria="tm_open_tabs" title="Open tabs" data-i18n-title="tm_open_tabs"><i data-ic="window"></i></button>
       </div>
-      <span class="zone-tag" data-n="4" style="--i:3">Cari &amp; perintah</span>
+      <span class="zone-tag" data-n="4" style="--i:3" data-i18n="tm_zone_search">Search &amp; commands</span>
     </header>
 
-    <aside class="tm-rail" aria-label="Ruang">
+    <aside class="tm-rail" aria-label="Spaces" data-i18n-aria="tm_spaces">
       <div class="greet"><p class="clock" id="clock">--.--</p><p class="greet-text" id="greet"></p></div>
-      <div class="rail-head"><h3 class="sec">Ruang</h3><button class="icon-btn sm rp" type="button" id="add-space" aria-label="Ruang baru" title="Ruang baru"><i data-ic="plus"></i></button></div>
+      <div class="rail-head"><h3 class="sec" data-i18n="tm_spaces">Spaces</h3><button class="icon-btn sm rp" type="button" id="add-space" aria-label="New space" data-i18n-aria="tm_new_space" title="New space" data-i18n-title="tm_new_space"><i data-ic="plus"></i></button></div>
       <div class="space-list" id="space-list"><span class="space-ind" id="space-ind" hidden></span></div>
-      <h3 class="sec starred-head">Berbintang</h3>
+      <h3 class="sec starred-head" data-i18n="tm_starred">Starred</h3>
       <ul class="starred" id="starred"></ul>
       <div class="rail-notes" id="rail-notes" hidden>
-        <h3 class="sec notes-head">Catatan Tempel</h3>
-        <button class="notes-entry rp" type="button" id="notes-entry" title="Semua catatan yang ditempel di halaman web"><i data-ic="note"></i><span class="notes-label">Semua catatan</span><span class="space-n" id="notes-n">0</span></button>
+        <h3 class="sec notes-head" data-i18n="tm_sticky_notes">Sticky Notes</h3>
+        <button class="notes-entry rp" type="button" id="notes-entry" title="All notes pinned on web pages" data-i18n-title="tm_notes_entry_title"><i data-ic="note"></i><span class="notes-label" data-i18n="tm_all_notes">All notes</span><span class="space-n" id="notes-n">0</span></button>
       </div>
-      <span class="zone-tag" data-n="1" style="--i:0">Ruang</span>
+      <span class="zone-tag" data-n="1" style="--i:0" data-i18n="tm_spaces">Spaces</span>
     </aside>
 
     <main class="tm-main" id="tm-main">
@@ -47,55 +47,55 @@
         <div class="main-head" id="main-head">
           <div class="main-title"><p class="eyebrow" id="space-meta"></p><h1 id="space-title"></h1></div>
           <div class="main-actions" id="main-actions">
-            <button class="btn ghost sm rp" type="button" id="fold-all"><i data-ic="fold"></i><span>Lipat semua</span></button>
-            <button class="btn primary sm rp" type="button" id="add-col"><i data-ic="plus"></i>Koleksi baru</button>
-            <button class="icon-btn sm rp" type="button" id="space-menu" aria-label="Opsi ruang" title="Opsi ruang" aria-haspopup="menu"><i data-ic="more"></i></button>
+            <button class="btn ghost sm rp" type="button" id="fold-all"><i data-ic="fold"></i><span data-i18n="tm_fold_all">Collapse all</span></button>
+            <button class="btn primary sm rp" type="button" id="add-col"><i data-ic="plus"></i><span data-i18n="tm_new_collection">New collection</span></button>
+            <button class="icon-btn sm rp" type="button" id="space-menu" aria-label="Space options" data-i18n-aria="tm_space_options" title="Space options" data-i18n-title="tm_space_options" aria-haspopup="menu"><i data-ic="more"></i></button>
           </div>
           <div class="main-actions" id="notes-actions" hidden>
-            <label class="nb-search"><i data-ic="search"></i><input class="input" id="nb-q" type="search" placeholder="Cari isi, judul, atau alamat…" autocomplete="off" aria-label="Cari catatan"></label>
-            <a class="btn ghost sm rp" href="../../options.html#notes"><i data-ic="sliders"></i>Pengaturan catatan</a>
+            <label class="nb-search"><i data-ic="search"></i><input class="input" id="nb-q" type="search" placeholder="Search text, title, or address…" data-i18n-placeholder="tm_nb_search_ph" autocomplete="off" aria-label="Search notes" data-i18n-aria="tm_nb_search_aria"></label>
+            <a class="btn ghost sm rp" href="../../options.html#notes"><i data-ic="sliders"></i><span data-i18n="tm_notes_settings">Notes settings</span></a>
           </div>
           <div class="main-actions" id="search-actions" hidden>
-            <button class="btn ghost sm rp" type="button" id="clear-search"><i data-ic="x"></i>Tutup pencarian</button>
+            <button class="btn ghost sm rp" type="button" id="clear-search"><i data-ic="x"></i><span data-i18n="tm_close_search">Close search</span></button>
           </div>
         </div>
         <div class="cols" id="cols"></div>
       </div>
-      <span class="zone-tag" data-n="2" style="--i:1">Koleksi</span>
+      <span class="zone-tag" data-n="2" style="--i:1" data-i18n="tm_collections">Collections</span>
     </main>
 
-    <aside class="tm-open" id="tm-open" aria-label="Tab terbuka">
+    <aside class="tm-open" id="tm-open" aria-label="Open tabs" data-i18n-aria="tm_open_tabs">
       <div class="open-head">
-        <h3>Tab terbuka <span class="pill" id="open-count">0</span></h3>
-        <button class="btn ghost sm rp" type="button" id="dedupe" title="Tutup tab yang URL-nya sama"><i data-ic="copy"></i>Hapus duplikat <span class="dot-badge" id="dup-count" hidden>0</span></button>
+        <h3><span data-i18n="tm_open_tabs">Open tabs</span> <span class="pill" id="open-count">0</span></h3>
+        <button class="btn ghost sm rp" type="button" id="dedupe" title="Close tabs with the same URL" data-i18n-title="tm_dedupe_title"><i data-ic="copy"></i><span data-i18n="tm_dedupe">Remove duplicates</span> <span class="dot-badge" id="dup-count" hidden>0</span></button>
       </div>
       <div class="save-box">
-        <button class="btn primary block rp" type="button" id="save-session"><i data-ic="download"></i>Simpan sesi</button>
-        <label class="check"><input type="checkbox" id="close-after"><span class="box"></span>Tutup tab setelah disimpan</label>
+        <button class="btn primary block rp" type="button" id="save-session"><i data-ic="download"></i><span data-i18n="tm_save_session">Save session</span></button>
+        <label class="check"><input type="checkbox" id="close-after"><span class="box"></span><span data-i18n="tm_close_after">Close tabs after saving</span></label>
       </div>
       <div id="windows"></div>
-      <p class="drag-hint"><i data-ic="hand"></i>Tarik tab ke koleksi atau ruang untuk menyimpannya.</p>
-      <span class="zone-tag" data-n="3" style="--i:2">Tab terbuka</span>
+      <p class="drag-hint"><i data-ic="hand"></i><span data-i18n="tm_drag_hint">Drag a tab to a collection or space to save it.</span></p>
+      <span class="zone-tag" data-n="3" style="--i:2" data-i18n="tm_open_tabs">Open tabs</span>
     </aside>
     <div class="drawer-scrim" id="drawer-scrim"></div>
   </div>
 
   <div class="guide-card" id="guide-card" hidden role="dialog" aria-labelledby="guide-title">
-    <h2 id="guide-title">Kerangka Tab Manager</h2>
+    <h2 id="guide-title" data-i18n="tm_guide_heading">Tab Manager layout</h2>
     <ol class="guide-steps">
-      <li><b data-n="1">Ruang</b><span>Kelompok besar seperti Kerja, Kuliah, Hiburan. Satu ruang aktif dalam satu waktu.</span></li>
-      <li><b data-n="2">Koleksi</b><span>Kumpulan tab tersimpan di dalam ruang. Bisa dibintangi, dilipat, dan dibuka sekaligus.</span></li>
-      <li><b data-n="3">Tab terbuka</b><span>Tab yang sedang terbuka di browser. Tarik ke koleksi, atau simpan semuanya sebagai sesi.</span></li>
-      <li><b data-n="4">Cari &amp; perintah</b><span>Tekan <span class="kbd-name">Ctrl K</span> atau / untuk mencari tab tersimpan atau menjalankan perintah.</span></li>
+      <li><b data-n="1" data-i18n="tm_spaces">Spaces</b><span data-i18n="tm_guide_spaces">Big groups like Work, School, Fun. One space is active at a time.</span></li>
+      <li><b data-n="2" data-i18n="tm_collections">Collections</b><span data-i18n="tm_guide_cols">Saved tabs grouped inside a space. They can be starred, collapsed, and opened all at once.</span></li>
+      <li><b data-n="3" data-i18n="tm_open_tabs">Open tabs</b><span data-i18n="tm_guide_open">Tabs currently open in the browser. Drag them into a collection, or save them all as a session.</span></li>
+      <li><b data-n="4" data-i18n="tm_zone_search">Search &amp; commands</b><span id="guide-search">Press <span class="kbd-name">Ctrl K</span> or / to search saved tabs or run commands.</span></li>
     </ol>
-    <div class="guide-foot"><span>Alurnya: buka tab → simpan ke koleksi → buka lagi kapan saja.</span><button class="btn primary sm rp" type="button" id="guide-close">Mengerti</button></div>
+    <div class="guide-foot"><span data-i18n="tm_guide_flow">The flow: open a tab → save it to a collection → reopen it anytime.</span><button class="btn primary sm rp" type="button" id="guide-close" data-i18n="tm_got_it">Got it</button></div>
   </div>
 
   <div class="palette" id="palette" hidden>
-    <div class="pal-box" role="dialog" aria-modal="true" aria-label="Cari dan perintah">
-      <div class="pal-input"><i data-ic="search"></i><input id="pal-q" placeholder="Cari tab tersimpan atau ketik perintah…" autocomplete="off" spellcheck="false" aria-label="Cari tab tersimpan atau perintah" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>Esc</kbd></div>
-      <div class="pal-list" id="pal-list" role="listbox" aria-label="Hasil"></div>
-      <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> pilih</span><span><kbd>Enter</kbd> jalankan</span><span><kbd class="kbd-mod">Ctrl</kbd> <kbd>Enter</kbd> buka tab</span><span><kbd>Esc</kbd> tutup</span></div>
+    <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search and commands" data-i18n-aria="tm_pal_aria">
+      <div class="pal-input"><i data-ic="search"></i><input id="pal-q" placeholder="Search saved tabs or type a command…" data-i18n-placeholder="tm_pal_ph" autocomplete="off" spellcheck="false" aria-label="Search saved tabs or commands" data-i18n-aria="tm_pal_input_aria" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>Esc</kbd></div>
+      <div class="pal-list" id="pal-list" role="listbox" aria-label="Results" data-i18n-aria="tm_results"></div>
+      <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="tm_pal_select">select</span></span><span><kbd>Enter</kbd> <span data-i18n="tm_pal_run">run</span></span><span><kbd class="kbd-mod">Ctrl</kbd> <kbd>Enter</kbd> <span data-i18n="tm_pal_open_tab">open tab</span></span><span><kbd>Esc</kbd> <span data-i18n="tm_pal_close">close</span></span></div>
     </div>
   </div>
 

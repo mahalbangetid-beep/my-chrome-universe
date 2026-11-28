@@ -21,9 +21,6 @@ Ad Blocker · Tab Manager · Sticky Notes · Translate & Summarize · Screenshot
 
 </div>
 
-> [!NOTE]
-> **Interface language:** the extension's interface is currently in **Indonesian**. English, picked automatically from your Chrome language, is in progress. Feature names in this README use the English labels that version will show.
-
 ---
 
 ## 🌌 Why My Chrome Universe exists
@@ -38,6 +35,7 @@ Most free extensions are paid for with your data. Ad blockers sell "acceptable a
 - 🚫 **No "Acceptable Ads".** Ads are blocked because you want them blocked, not let through because someone paid.
 - 🧾 **Fully open.** Every line of code is in this repo. No code is downloaded from elsewhere and run.
 - 🧩 **One extension instead of seven.** Fewer extensions means fewer parties that can read your pages.
+- 🌍 **Speaks your language.** The interface is in English or Indonesian and simply follows Chrome's own language. Nothing to set up.
 
 > [!NOTE]
 > Only two things ever reach the internet, and both are out in the open. See [Where MCU connects](#where-mcu-connects).
@@ -121,7 +119,7 @@ Then follow steps 3 to 6 above and pick the `my-chrome-universe` folder. To upda
 5. *(Optional)* To use translation, paste a Claude API key in **Settings → Translate & Summarize**.
 
 > [!TIP]
-> If your browser language is Indonesian, the Indonesian ad filter list turns on automatically.
+> MCU speaks English or Indonesian and follows Chrome's language: set Chrome to Indonesian (`chrome://settings/languages`) and MCU switches to Indonesian, including the Indonesian ad filter list.
 
 ---
 
@@ -185,7 +183,7 @@ Replaces the **New Tab** page with a dashboard for saving and organising tabs. T
 - **Address bar search.** Type `tm` and a space to search saved tabs straight from the omnibox.
 - **Popup.** Save the active tab or every tab in the window to a collection of your choice (or a new one), with an option to **close tabs after saving**.
 - **Backup and import.** Export/import **JSON** (choose *Add* or *Replace all*), import **Toby** export files, and **import Chrome bookmarks** (each folder becomes a collection). The bookmarks permission is only requested when you click that button.
-- **"Tab Manager layout" guide** explains the dashboard's four zones the first time you open it.
+- **"Show the Tab Manager layout"** guide explains the dashboard's four zones the first time you open it.
 
 <details>
 <summary><b>See the dashboard in the light theme</b></summary>
@@ -204,10 +202,10 @@ Pin colourful notes right on top of a web page. Open that page again and your no
 
 <br>
 
-- **Three ways to add a note:** **New sticky note** in the popup, right-click **"Stick a note here"** (selected text becomes the note), or a shortcut you set yourself.
+- **Three ways to add a note:** **Add new note** in the popup, right-click **"Add a note here"** (selected text becomes the note), or a shortcut you set yourself.
 - **Drag and resize**, in **7 colours**: Surya, Ion, Nova, Nebula, Langit, Bulan, Malam.
 - **Pin to screen.** The note stays in view while the page scrolls.
-- **Make it an icon.** Shrink a note to a small orb so it doesn't cover the page.
+- **Collapse to icon.** Shrink a note to a small orb so it doesn't cover the page.
 - **Copy text**, **Delete** (with undo), and the **last-edited date** in the note bar.
 - **Saved per page address**, and they come back on SPA sites (YouTube, Reddit, etc.) as you move between pages. One site can never read another site's notes.
 
@@ -244,7 +242,7 @@ High-quality translation by **Claude** (Anthropic), with **your own API key**. M
 | **Reddit** | A **Translate** button on each post and comment (new Reddit and old.reddit.com). |
 | **WhatsApp Web** | **Translate** any incoming message, plus a **Change to English** button for the message you are typing. Nothing is ever sent for you; you still press Enter. |
 
-- **Target language:** Indonesian, English, Malay, Japanese, Korean, Chinese, Arabic, Spanish, French, German.
+- **Target language:** follows your browser's language by default (English if Chrome's language isn't on the list), and you can change it any time: Indonesian, English, Malay, Japanese, Korean, Chinese, Arabic, Spanish, French, German.
 - **Daily spending cap** (default **US$0.50**). Once it is reached, translation stops until the next day. Today's usage shows in the popup.
 - **Translation cache.** Videos and pages you translated before open again **for free** from the local cache. You can clear the cache any time.
 - **Sites not to translate** hides the buttons on chosen sites.
@@ -283,7 +281,7 @@ Many sites block right-click, text selection or copying. This module **turns the
 
 - Restores **right-click**, **text selection** and **copy** (Ctrl+C).
 - Ships with an **exclusion list** for web apps that need their own right-click: Google Docs/Drive/Gmail, Figma, Canva, Notion, Miro, Office, VS Code for the web, Discord, WhatsApp Web, Telegram Web, Slack, YouTube and more.
-- From the popup: **Turn off on this site** or **Turn on on this site**. The exclusion list can be edited or reset to the default.
+- From the popup: **Turn off for this site** or **Turn on for this site**. The exclusion list can be edited or reset to the default.
 
 ### 🔐 Browser Lock
 
@@ -353,7 +351,7 @@ All settings live on one page (**Settings**, the ⚙️ icon in the popup), with
 
 Every shortcut can be changed at `chrome://extensions/shortcuts`.
 
-**Right-click menu:** *Block element…* · *Tab Manager* (Save this tab, Save all tabs, Open Tab Manager) · *Stick a note here* · *Screenshot…*
+**Right-click menu:** *Block element…* · *Tab Manager* (Save this tab, Save all tabs, Open Tab Manager) · *Add a note here* · *Screenshot…*
 
 ---
 
@@ -502,6 +500,17 @@ npm --prefix tools/shots test
 ```bash
 git archive --format=zip --prefix=my-chrome-universe/ -o my-chrome-universe.zip HEAD
 ```
+
+### Translations
+
+UI text lives in `tools/i18n/*.json` (one file per area, each key with `en` and `id` text; `{1}` marks a substitution). After editing:
+
+```bash
+node tools/i18n/build.mjs        # writes _locales/en and _locales/id
+node tools/i18n/i18n.check.mjs   # every key exists, no untranslated text left in the code
+```
+
+Adding a language means adding its text to every key and to `LANGS` in `tools/i18n/lib.mjs`.
 
 ### Contributing
 

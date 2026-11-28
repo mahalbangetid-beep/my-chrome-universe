@@ -9,7 +9,7 @@ export const cleanSettings = (raw) => ({ format: raw?.format === 'jpg' ? 'jpg' :
 const pad = (n) => String(n).padStart(2, '0');
 
 export function fileName(host, date, fmt) {
-  const h = String(host || '').toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9.-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'halaman';
+  const h = String(host || '').toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9.-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'halaman'; // i18n-ok: download file name stays as is
   const d = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
   return `screenshot-${h}-${d}.${fmt === 'jpg' ? 'jpg' : 'png'}`;
 }

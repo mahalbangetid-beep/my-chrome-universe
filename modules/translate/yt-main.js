@@ -71,7 +71,7 @@
   // yt-content.js writes the target language onto <html> after reading the settings.
   async function targetLang() {
     for (let i = 0; i < 30 && !document.documentElement.dataset.trLang; i++) await sleep(100);
-    return document.documentElement.dataset.trLang || 'id';
+    return document.documentElement.dataset.trLang || 'en'; // yt-content.js always sets it first (from the stored or browser language)
   }
 
   async function run() {

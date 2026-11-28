@@ -3,25 +3,33 @@
 import { h, tagRows, toggleRow, button, msgLine, showMsg, errorText, rowMsg, itemText, switchEl } from '../../core/settings-ui.js';
 import { icon } from '../../ui/icons.js';
 import { countUp, shake } from '../../ui/motion.js';
+import { t, tn, LOCALE } from '../../core/i18n.js';
 
-export const summary = { sub: 'Filter, situs diizinkan', desc: 'Daftar filter, pengecualian, dan filter buatanmu sendiri.' };
+export const summary = { sub: t('ab_set_sub'), desc: t('ab_set_desc') };
 
 // Chrome guarantees this many static rules per extension; more may not load.
 const SAFE_RULES = 30000;
-const number = new Intl.NumberFormat('id-ID');
-const dateTime = (iso) => (iso ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '–');
+const number = new Intl.NumberFormat(LOCALE);
+const dateTime = (iso) => (iso ? new Date(iso).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' }) : '–');
+
+// Feed titles come from the updater; known ids get a translated text, unknown ids keep the feed's.
+const listText = (list, field) => {
+  const key = `ab_list_${list.id}_${field === 'title' ? 'title' : 'desc'}`;
+  const text = t(key);
+  return text === key ? list[field] : text;
+};
 
 function describeStats(stats, failed = []) {
   const skipped = Object.entries(stats.skipped || {});
-  let text = `${stats.network} filter jaringan dan ${stats.cosmetic} filter elemen aktif.`;
-  if (skipped.length) text += ` Dilewati: ${skipped.map(([reason, n]) => `${n} (${reason})`).join(', ')}.`;
-  if (failed.length) text += ` ${failed.length} aturan ditolak Chrome.`;
+  let text = t('ab_stats', stats.network, stats.cosmetic);
+  if (skipped.length) text += ` ${t('ab_stats_skipped', skipped.map(([reason, n]) => `${n} (${reason})`).join(', '))}`;
+  if (failed.length) text += ` ${tn('ab_stats_failed', failed.length)}`;
   return text;
 }
 
 export async function render(root, ctx) {
   let data = await ctx.send('ab:getOptions');
-  if (!data?.ok) throw new Error(errorText(data, 'Pengaturan Ad Blocker tidak bisa dibaca'));
+  if (!data?.ok) throw new Error(errorText(data, t('ab_err_read')));
   const refresh = async () => {
     const next = await ctx.send('ab:getOptions');
     if (next?.ok) data = next;
@@ -29,17 +37,17 @@ export async function render(root, ctx) {
 
   // ---------- filter lists ----------
   const updateStatus = h('span', { class: 'item-desc', id: 'update-status' });
-  const updateBtn = h('button', { class: 'btn ghost sm rp refresh-btn', type: 'button', id: 'update-now' }, icon('refresh'), h('span', {}, 'Perbarui sekarang'));
+  const updateBtn = h('button', { class: 'btn ghost sm rp refresh-btn', type: 'button', id: 'update-now' }, icon('refresh'), h('span', {}, t('ab_update_now')));
   const ruleTotal = h('b', { id: 'rule-total' }, '0');
   const fill = h('i', { id: 'meter-fill' });
   const meter = h('div', { class: 'meter' },
-    h('div', { class: 'meter-top' }, h('span', {}, ruleTotal, ' aturan aktif'), h('span', { class: 'faint', id: 'meter-limit' }, `batas aman Chrome ${number.format(SAFE_RULES)} aturan`)),
+    h('div', { class: 'meter-top' }, h('span', {}, ruleTotal, ` ${t('ab_rules_active')}`), h('span', { class: 'faint', id: 'meter-limit' }, t('ab_limit', number.format(SAFE_RULES)))),
     h('div', { class: 'meter-bar' }, fill));
   const listBox = h('div', { class: 'lists', id: 'lists' });
   const listsItem = h('div', { class: 'item block' },
-    h('div', { class: 'item-row' }, itemText('Daftar filter', updateStatus, { msgId: 'lists-msg' }), updateBtn),
+    h('div', { class: 'item-row' }, itemText(t('ab_lists_title'), updateStatus, { msgId: 'lists-msg' }), updateBtn),
     meter, listBox);
-  listsItem.dataset.searchExtra = data.lists.map((l) => `${l.title} ${l.description}`).join(' ').toLowerCase();
+  listsItem.dataset.searchExtra = data.lists.map((l) => `${listText(l, 'title')} ${listText(l, 'description')}`).join(' ').toLowerCase();
   const listsMsg = rowMsg(listsItem);
 
   let lastTotal = null;
@@ -51,10 +59,10 @@ export async function render(root, ctx) {
     const over = total > SAFE_RULES;
     meter.classList.toggle('over', over);
     meter.querySelector('#meter-limit').textContent = over
-      ? `melebihi batas aman Chrome ${number.format(SAFE_RULES)} aturan`
-      : `batas aman Chrome ${number.format(SAFE_RULES)} aturan`;
+      ? t('ab_limit_over', number.format(SAFE_RULES))
+      : t('ab_limit', number.format(SAFE_RULES));
     if (over && lastTotal !== null && lastTotal <= SAFE_RULES) {
-      ctx.toast(`Melebihi batas aman ${number.format(SAFE_RULES)} aturan. Sebagian aturan mungkin tidak dimuat Chrome.`, { icon: 'info' });
+      ctx.toast(t('ab_over_toast', number.format(SAFE_RULES)), { icon: 'info' });
     }
     lastTotal = total;
   }
@@ -68,7 +76,7 @@ export async function render(root, ctx) {
     const enabled = new Set(data.settings.enabledLists);
     listBox.replaceChildren(...data.lists.map((list) => {
       const id = `ab-list-${list.id}`;
-      const { input, el } = switchEl({ id, checked: enabled.has(list.id), dataset: { list: list.id }, 'aria-label': list.title });
+      const { input, el } = switchEl({ id, checked: enabled.has(list.id), dataset: { list: list.id }, 'aria-label': listText(list, 'title') });
       input.addEventListener('change', async () => {
         showMsg(listsMsg, '');
         const run = listQueue.then(() => ctx.send('ab:saveSettings', { patch: { enabledLists: switchedOn() } }));
@@ -83,14 +91,14 @@ export async function render(root, ctx) {
         ctx.markSaved();
       });
       const meta = [
-        `${number.format(list.networkFilters)} filter jaringan`,
-        `${number.format(list.cosmeticFilters)} filter elemen`,
-        list.version && `versi ${list.version}`,
-        (list.sources || []).length && `Sumber: ${list.sources.map((s) => s.title).join(', ')}`,
+        t('ab_list_meta_network', number.format(list.networkFilters)),
+        t('ab_list_meta_cosmetic', number.format(list.cosmeticFilters)),
+        list.version && t('ab_list_meta_version', list.version),
+        (list.sources || []).length && t('ab_list_meta_sources', list.sources.map((s) => s.title).join(', ')),
       ].filter(Boolean).join(' · ');
       return h('label', { for: id },
-        h('span', { class: 'lt' }, h('b', {}, list.title), h('span', {}, list.description), h('span', { class: 'meta' }, meta)),
-        h('span', { class: 'n', title: 'aturan' }, number.format(list.ruleCount || 0)),
+        h('span', { class: 'lt' }, h('b', {}, listText(list, 'title')), h('span', {}, listText(list, 'description')), h('span', { class: 'meta' }, meta)),
+        h('span', { class: 'n', title: t('ab_list_rules_title') }, number.format(list.ruleCount || 0)),
         el);
     }));
   }
@@ -98,13 +106,13 @@ export async function render(root, ctx) {
   function renderUpdate() {
     const feed = data.feed || {};
     const version = feed.feedVersion && feed.status !== 'current' ? feed.feedVersion : data.bundleVersion;
-    let text = `Versi filter ${version || '–'} · dicek ${dateTime(feed.checkedAt)}`;
-    if (feed.status === 'current') text += ' · filter bawaan sudah yang terbaru';
-    if (feed.status === 'updated') text += ` · diperbarui ${dateTime(feed.updatedAt)}`;
-    if (feed.error) text += ` · ${feed.status === 'error' ? 'gagal' : 'catatan'}: ${feed.error}`;
+    let text = t('ab_upd_status', version || '–', dateTime(feed.checkedAt));
+    if (feed.status === 'current') text += ` · ${t('ab_upd_current')}`;
+    if (feed.status === 'updated') text += ` · ${t('ab_upd_updated', dateTime(feed.updatedAt))}`;
+    if (feed.error) text += ` · ${t(feed.status === 'error' ? 'ab_upd_failed' : 'ab_upd_note', feed.error)}`;
     updateStatus.textContent = text;
     updateStatus.classList.toggle('err', feed.status === 'error');
-    updateSource.textContent = `Sumber: ${data.feedUrl || '(tidak ada)'}`;
+    updateSource.textContent = t('ab_upd_source', data.feedUrl || t('ab_upd_none'));
     autoUpdate.input.checked = data.settings.autoUpdate;
   }
 
@@ -113,7 +121,7 @@ export async function render(root, ctx) {
     showMsg(listsMsg, '');
     updateBtn.classList.add('busy');
     updateBtn.disabled = true;
-    updateBtn.lastChild.textContent = 'Memperbarui…';
+    updateBtn.lastChild.textContent = t('ab_updating');
     const result = await ctx.send('ab:updateFilters');
     await refresh();
     renderUpdate();
@@ -121,35 +129,35 @@ export async function render(root, ctx) {
     updateMeter();
     updateBtn.classList.remove('busy');
     updateBtn.disabled = false;
-    updateBtn.lastChild.textContent = 'Perbarui sekarang';
-    if (!result?.ok) return showMsg(listsMsg, `Gagal memperbarui: ${errorText(result, 'feed tidak bisa diambil')}`);
+    updateBtn.lastChild.textContent = t('ab_update_now');
+    if (!result?.ok) return showMsg(listsMsg, t('ab_upd_fail', errorText(result, t('ab_upd_fail_feed'))));
     ctx.markSaved();
-    ctx.toast('Daftar filter sudah versi terbaru', { icon: 'refresh' });
+    ctx.toast(t('ab_upd_done'), { icon: 'refresh' });
   });
 
   const updateSource = h('span', { class: 'item-desc', id: 'update-source' });
   const autoUpdate = toggleRow(ctx, {
-    id: 'opt-autoupdate', title: 'Perbarui filter otomatis setiap hari', checked: data.settings.autoUpdate, desc: updateSource,
+    id: 'opt-autoupdate', title: t('ab_auto_update'), checked: data.settings.autoUpdate, desc: updateSource,
     save: (on) => ctx.send('ab:saveSettings', { patch: { autoUpdate: on } }),
   });
   autoUpdate.item.dataset.searchExtra = 'feed update github';
 
   // ---------- allowlist ----------
-  const allowInput = h('input', { class: 'input', id: 'allow-input', placeholder: 'contoh: detik.com', 'aria-label': 'Domain yang diizinkan', autocomplete: 'off' });
+  const allowInput = h('input', { class: 'input', id: 'allow-input', placeholder: t('ab_allow_placeholder'), 'aria-label': t('ab_allow_aria'), autocomplete: 'off' });
   const allowForm = h('form', { class: 'inline-form', id: 'allow-form' }, allowInput,
-    h('button', { class: 'btn primary sm rp', type: 'submit' }, icon('plus'), 'Tambah'));
+    h('button', { class: 'btn primary sm rp', type: 'submit' }, icon('plus'), t('ab_add')));
   const chips = h('div', { class: 'chips', id: 'allowlist' });
   const allowMsg = msgLine('allow-msg');
   const allowItem = h('div', { class: 'item block' },
-    itemText('Situs diizinkan', 'Iklan tidak diblokir di situs ini (termasuk subdomainnya). Berguna untuk situs bank atau toko yang rusak bila iklan diblokir.'),
+    itemText(t('ab_allow_title'), t('ab_allow_desc')),
     allowForm, allowMsg, chips);
-  allowItem.dataset.searchExtra = 'allowlist pengecualian domain';
+  allowItem.dataset.searchExtra = 'allowlist pengecualian domain exceptions allowed sites';
 
   function renderAllowlist(fresh = null) {
     const list = data.settings.allowlist;
-    if (!list.length) return chips.replaceChildren(h('span', { class: 'chips-empty' }, 'Belum ada situs yang diizinkan.'));
+    if (!list.length) return chips.replaceChildren(h('span', { class: 'chips-empty' }, t('ab_allow_empty')));
     chips.replaceChildren(...list.map((domain) => {
-      const remove = h('button', { class: 'icon-btn xs', type: 'button', 'aria-label': `Hapus ${domain}`, title: 'Hapus' }, icon('x'));
+      const remove = h('button', { class: 'icon-btn xs', type: 'button', 'aria-label': t('ab_remove_aria', domain), title: t('ab_remove') }, icon('x'));
       const chip = h('span', { class: `domain-chip${domain === fresh ? ' fresh' : ''}` }, h('span', {}, domain), remove);
       remove.addEventListener('click', async () => {
         showMsg(allowMsg, '');
@@ -190,25 +198,25 @@ export async function render(root, ctx) {
 
   // ---------- custom filters ----------
   const custom = h('textarea', {
-    class: 'input', id: 'custom', spellcheck: 'false', 'aria-label': 'Filter saya',
-    placeholder: '||iklan.contoh.com^\ncontoh.com##.banner-iklan\n@@||situs-baik.com^$document',
+    class: 'input', id: 'custom', spellcheck: 'false', 'aria-label': t('ab_custom_title'),
+    placeholder: t('ab_custom_placeholder'),
   });
   custom.value = data.settings.customFilters;
   const customMsg = h('span', { class: 'st-msg', id: 'custom-msg', role: 'status' });
-  const saveCustom = button('Simpan filter', { id: 'save-custom', ic: 'check', cls: 'btn primary sm rp' });
-  const code = (t) => h('code', {}, t);
+  const saveCustom = button(t('ab_save_filters'), { id: 'save-custom', ic: 'check', cls: 'btn primary sm rp' });
+  const code = (text) => h('code', {}, text);
   const customItem = h('div', { class: 'item block' },
-    itemText('Filter saya', 'Satu filter per baris, sintaks Adblock Plus. Filter dari "Blokir elemen" juga tersimpan di sini. Filter yang tidak bisa diterjemahkan dengan tepat dilewati dan dihitung.'),
+    itemText(t('ab_custom_title'), t('ab_custom_desc')),
     custom,
     h('div', { class: 'form-foot' }, customMsg, saveCustom),
     h('p', { class: 'help' },
-      code('||domain.com^'), ' blokir semua permintaan ke domain itu · ',
-      code('/iklan/*.gif'), ' blokir URL yang cocok · ',
-      code('||cdn.com^$script,third-party'), ' hanya skrip pihak ketiga · ',
-      code('situs.com##.kelas'), ' sembunyikan elemen di situs itu · ',
-      code('##.kelas'), ' sembunyikan di semua situs · ',
-      code('@@||situs.com^$document'), ' izinkan seluruh situs.'));
-  customItem.dataset.searchExtra = 'custom adblock plus sintaks';
+      code('||domain.com^'), ` ${t('ab_help_domain')} · `,
+      code(t('ab_help_ex_ads')), ` ${t('ab_help_url')} · `,
+      code('||cdn.com^$script,third-party'), ` ${t('ab_help_third')} · `,
+      code(t('ab_help_ex_site')), ` ${t('ab_help_hide_site')} · `,
+      code(t('ab_help_ex_all')), ` ${t('ab_help_hide_all')} · `,
+      code(t('ab_help_ex_allow')), ` ${t('ab_help_allow')}`));
+  customItem.dataset.searchExtra = 'custom adblock plus sintaks syntax filters';
   if (data.settings.customFilters.trim()) customMsg.textContent = describeStats(data.custom);
   saveCustom.addEventListener('click', async () => {
     const result = await ctx.send('ab:saveCustomFilters', { text: custom.value });
@@ -220,16 +228,16 @@ export async function render(root, ctx) {
     }
     const problem = Object.keys(result.stats.skipped || {}).length || result.failed.length;
     customMsg.classList.toggle('err', !!problem);
-    customMsg.textContent = `Tersimpan. ${describeStats(result.stats, result.failed)}`;
+    customMsg.textContent = t('ab_saved', describeStats(result.stats, result.failed));
     ctx.burst(saveCustom, 18);
     ctx.markSaved();
   });
 
   // ---------- behaviour switches ----------
   const setting = (key) => (on) => ctx.send('ab:saveSettings', { patch: { [key]: on } });
-  const badge = toggleRow(ctx, { id: 'opt-badge', title: 'Jumlah iklan diblokir di ikon', desc: 'Angka kecil di ikon toolbar untuk tab yang aktif.', checked: data.settings.showBadge, save: setting('showBadge') });
-  const youtube = toggleRow(ctx, { id: 'opt-youtube', title: 'Blokir iklan video YouTube', desc: 'Membuang jadwal iklan dari data pemutar, dan melewati iklan yang tetap muncul.', checked: data.settings.youtube, save: setting('youtube') });
-  const menu = toggleRow(ctx, { id: 'opt-menu', title: 'Menu klik kanan "Blokir elemen…"', desc: 'Sembunyikan elemen di halaman lewat klik kanan.', checked: data.settings.contextMenu, save: setting('contextMenu') });
+  const badge = toggleRow(ctx, { id: 'opt-badge', title: t('ab_badge_title'), desc: t('ab_badge_desc'), checked: data.settings.showBadge, save: setting('showBadge') });
+  const youtube = toggleRow(ctx, { id: 'opt-youtube', title: t('ab_yt_title'), desc: t('ab_yt_desc'), checked: data.settings.youtube, save: setting('youtube') });
+  const menu = toggleRow(ctx, { id: 'opt-menu', title: t('ab_menu_title'), desc: t('ab_menu_desc'), checked: data.settings.contextMenu, save: setting('contextMenu') });
 
   // ---------- about / credits ----------
   const sources = new Map();
@@ -237,22 +245,22 @@ export async function render(root, ctx) {
   const credits = h('div', { class: 'credits', id: 'credits' }, [...sources.values()].map((s) => h('div', { class: 'credit' },
     h('b', {}, s.title),
     h('a', { href: s.homepage, target: '_blank', rel: 'noopener' }, s.homepage),
-    h('span', {}, `lisensi ${s.license}`))));
+    h('span', {}, t('ab_license', s.license)))));
   const built = h('p', { class: 'note', id: 'built' });
-  const total = h('b', { id: 'total' }, `${number.format(data.totalBlocked)} permintaan diblokir sejak dipasang`);
+  const total = h('b', { id: 'total' }, t('ab_total_blocked', number.format(data.totalBlocked)));
   const aboutItem = h('div', { class: 'item block' },
-    itemText('Cara kerja dan sumber filter', h('span', { class: 'item-desc' },
-      'Pemblokir iklan lokal yang meniru cara kerja Adblock Plus: filter list dikompilasi menjadi aturan declarativeNetRequest Chrome, dan penyembunyian elemen memakai CSS. Tidak ada "iklan yang diizinkan", tidak ada akun, dan tidak ada data yang dikirim ke mana pun. ',
+    itemText(t('ab_about_title'), h('span', { class: 'item-desc' },
+      `${t('ab_about_desc')} `,
       total, '.')),
     credits, built);
-  aboutItem.dataset.searchExtra = 'kredit lisensi tentang statistik';
+  aboutItem.dataset.searchExtra = 'kredit lisensi tentang statistik credits license about stats'; // i18n-ok: search keywords in both languages
   fetch(chrome.runtime.getURL('modules/adblock/lists.json')).then((r) => r.json()).then((lists) => {
-    built.textContent = `Filter list bawaan dikompilasi ${new Date(lists.builtAt).toLocaleString('id-ID')} (feed ${lists.feedVersion}). Perbarui dengan menjalankan filter-bot/bot.mjs --update-extension lalu muat ulang extension.`;
+    built.textContent = t('ab_built', new Date(lists.builtAt).toLocaleString(LOCALE), lists.feedVersion);
   }).catch(() => {});
 
   // Jalur groups the rows under these labels (Semesta hides them).
-  const behaviour = h('p', { class: 'item-sub' }, 'Perilaku');
-  const exceptions = h('p', { class: 'item-sub' }, 'Pengecualian');
+  const behaviour = h('p', { class: 'item-sub' }, t('ab_behaviour'));
+  const exceptions = h('p', { class: 'item-sub' }, t('ab_exceptions'));
   tagRows({ lists: listsItem, behaviour, autoupdate: autoUpdate, youtube, badge, menu, exceptions, allow: allowItem, custom: customItem, about: aboutItem });
   root.replaceChildren(listsItem, behaviour, autoUpdate.item, exceptions, allowItem, customItem, badge.item, youtube.item, menu.item, aboutItem);
   renderLists();

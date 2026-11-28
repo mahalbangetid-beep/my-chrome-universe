@@ -7,12 +7,11 @@ import { guardAction } from '../../core/gate.js';
 import { onModuleStatesChanged } from '../../core/modules.js';
 import { lockShortcut } from './common.js';
 import { collapseThenLock } from '../../ui/motion.js';
+import { t, tn } from '../../core/i18n.js';
 
-export const summary = { sub: 'Password, kunci otomatis', desc: 'Kapan browser terkunci dan cara membukanya kembali.' };
+export const summary = { sub: t('lk_set_sub'), desc: t('lk_set_desc') };
 
-const statusText = (on) => (on
-  ? 'Aktif: password diminta setiap kali browser dibuka. Mematikannya butuh password saat ini.'
-  : 'Nonaktif: browser tidak dikunci saat dibuka, saat tidak ada aktivitas, saat layar dikunci, maupun lewat shortcut. Password tetap tersimpan, jadi mengaktifkan kembali tidak perlu password baru.');
+const statusText = (on) => (on ? t('lk_status_on_desc') : t('lk_status_off_desc'));
 
 export async function render(root, ctx) {
   const [state, keys, incognito] = await Promise.all([ctx.send('lock:getState'), lockShortcut(), chrome.extension.isAllowedIncognitoAccess().catch(() => true)]);
@@ -37,23 +36,23 @@ export async function render(root, ctx) {
     return run;
   }
   const rows = [enabledRow(), idleRow(), screenRow(), lockNowRow(), changeRow(), recoveryRow(),
-    row({ title: 'Mode Incognito', desc: 'Kunci ini mencegah orang lain memakai browser secara langsung, tapi bukan enkripsi. Agar mode Incognito juga terkunci, aktifkan "Izinkan dalam mode Incognito" di chrome://extensions.' + (incognito ? '' : ' Saat ini belum diizinkan, jadi jendela Incognito tidak ikut terkunci.') })];
+    row({ title: t('lk_incog_title'), desc: t('lk_incog_desc') + (incognito ? '' : ` ${t('lk_incog_not_allowed')}`) })];
   tagRows(Object.fromEntries(['enabled', 'idle', 'screen', 'locknow', 'change', 'recovery', 'incognito'].map((k, i) => [k, rows[i]])));
   root.replaceChildren(...rows.map((r) => r.item || r));
   const lockNow = rows[3].button;
 
   // ---------- on/off ----------
   function enabledRow() {
-    const { input, el } = switchEl({ id: 'lock-enabled', checked: enabled, 'aria-label': 'Browser Lock aktif' });
+    const { input, el } = switchEl({ id: 'lock-enabled', checked: enabled, 'aria-label': t('lk_enabled_title') });
     const status = h('span', { class: 'item-desc', id: 'lock-status' }, statusText(enabled));
     const msg = msgLine('disable-msg');
-    const pass = field('disable-current', 'Password saat ini (wajib untuk mematikan)');
+    const pass = field('disable-current', t('lk_pw_current_req'));
     const form = h('form', { class: 'mini-form row-form', id: 'disable-form' }, pass,
       h('div', { class: 'btn-row' },
-        h('button', { class: 'btn danger rp', type: 'submit' }, 'Matikan Browser Lock'),
-        button('Batal', { id: 'disable-cancel', cls: 'btn ghost rp' })),
+        h('button', { class: 'btn danger rp', type: 'submit' }, t('lk_turn_off_btn')),
+        button(t('lk_cancel'), { id: 'disable-cancel', cls: 'btn ghost rp' })),
       msg);
-    const x = expandRow({ title: 'Browser Lock aktif', desc: status, trigger: el, body: form });
+    const x = expandRow({ title: t('lk_enabled_title'), desc: status, trigger: el, body: form });
 
     const sync = (on) => {
       enabled = on;
@@ -77,7 +76,7 @@ export async function render(root, ctx) {
       }
       sync(true);
       ctx.markSaved();
-      ctx.toast('Browser Lock diaktifkan', { icon: 'lock' });
+      ctx.toast(t('lk_toast_on'), { icon: 'lock' });
     });
     form.querySelector('#disable-cancel').addEventListener('click', () => {
       form.reset();
@@ -93,7 +92,7 @@ export async function render(root, ctx) {
       if (!result?.ok) return formError(form, msg, errorText(result));
       sync(false);
       ctx.markSaved();
-      ctx.toast('Browser Lock dimatikan. Aktifkan lagi kapan saja tanpa password baru.', { icon: 'check' });
+      ctx.toast(t('lk_toast_off'), { icon: 'check' });
     });
     // Switched elsewhere (popup card, another settings tab).
     onModuleStatesChanged((states) => { if (states.lock !== enabled) sync(states.lock); });
@@ -118,14 +117,14 @@ export async function render(root, ctx) {
     const show = () => {
       const v = Number(input.value);
       input.style.setProperty('--p', `${(v / 240) * 100}%`);
-      out.textContent = v ? `${v} menit` : 'Mati';
+      out.textContent = v ? tn('lk_minutes', v) : t('lk_off');
       input.setAttribute('aria-valuetext', out.textContent);
     };
     show();
     const item = h('div', { class: 'item' },
-      itemText(h('label', { for: 'idle' }, 'Kunci otomatis saat tidak aktif'), 'Geser ke 0 untuk mematikan kunci otomatis.'),
+      itemText(h('label', { for: 'idle' }, t('lk_idle_title')), t('lk_idle_desc')),
       h('div', { class: 'range' }, input, out));
-    item.dataset.searchExtra = 'idle menit waktu';
+    item.dataset.searchExtra = t('lk_idle_extra');
     // Saved while dragging (debounced) and once more on release.
     // Compared with the last value sent, not the last reply: a reply can still be on its way.
     let timer = 0;
@@ -148,28 +147,28 @@ export async function render(root, ctx) {
 
   function screenRow() {
     return toggleRow(ctx, {
-      id: 'screen-lock', title: 'Kunci saat layar komputer dikunci', checked: settings.lockOnScreenLock,
-      desc: 'Browser ikut terkunci ketika kamu mengunci layar komputer.',
+      id: 'screen-lock', title: t('lk_screen_title'), checked: settings.lockOnScreenLock,
+      desc: t('lk_screen_desc'),
       save: (on) => sendSettings({ lockOnScreenLock: on }),
     }).item;
   }
 
   function lockNowRow() {
-    const lockButton = button('Kunci', { id: 'lock-now', ic: 'lock', cls: 'btn sm rp' });
+    const lockButton = button(t('lk_btn_lock'), { id: 'lock-now', ic: 'lock', cls: 'btn sm rp' });
     lockButton.disabled = !enabled;
     lockButton.addEventListener('click', async () => {
       lockButton.disabled = true;
       const result = await collapseThenLock(document.getElementById('st') || document.body);
       if (result?.ok) return; // the lock sweep closes this page
       lockButton.disabled = !enabled;
-      ctx.toast(errorText(result, 'Gagal mengunci browser'), { icon: 'info' });
+      ctx.toast(errorText(result, t('lk_err_lock_failed')), { icon: 'info' });
     });
     const parts = (keys || '').split('+').filter(Boolean);
     const keyBox = h('span', { class: 'keys' });
     parts.forEach((k, i) => keyBox.append(...(i ? ['+'] : []), h('kbd', {}, k)));
-    if (!parts.length) keyBox.append(h('span', {}, 'Belum ada pintasan'));
+    if (!parts.length) keyBox.append(h('span', {}, t('lk_no_shortcut')));
     keyBox.append(lockButton);
-    const item = row({ title: 'Kunci sekarang', desc: 'Pintasan keyboard di mana saja di Chrome.', control: keyBox, extra: `${keys} shortcut` });
+    const item = row({ title: t('lk_lock_now'), desc: t('lk_locknow_desc'), control: keyBox, extra: t('lk_locknow_extra', keys) });
     return { item, button: lockButton };
   }
 
@@ -177,13 +176,13 @@ export async function render(root, ctx) {
   function changeRow() {
     const msg = msgLine('change-msg');
     const form = h('form', { class: 'mini-form', id: 'change-form' },
-      field('current', 'Password saat ini'),
-      field('new-password', 'Password baru', { autocomplete: 'new-password' }),
-      field('confirm', 'Ulangi password baru', { autocomplete: 'new-password' }),
-      h('div', { class: 'btn-row' }, h('button', { class: 'btn primary rp', type: 'submit' }, 'Simpan password')),
+      field('current', t('lk_pw_current')),
+      field('new-password', t('lk_new_pw'), { autocomplete: 'new-password' }),
+      field('confirm', t('lk_confirm_new'), { autocomplete: 'new-password' }),
+      h('div', { class: 'btn-row' }, h('button', { class: 'btn primary rp', type: 'submit' }, t('lk_save_pw'))),
       msg);
-    const trigger = expandButton('Ubah');
-    const x = expandRow({ title: 'Ganti password', desc: `Butuh password saat ini. Password baru minimal ${state.minLength || 8} karakter. Kode pemulihan tetap berlaku.`, trigger, body: form });
+    const trigger = expandButton(t('lk_change'));
+    const x = expandRow({ title: t('lk_change_title'), desc: t('lk_change_desc', state.minLength || 8), trigger, body: form });
     trigger.addEventListener('click', () => x.setOpen(!x.isOpen()));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -194,7 +193,7 @@ export async function render(root, ctx) {
       });
       if (!result?.ok) return formError(form, msg, errorText(result));
       form.reset();
-      showMsg(msg, 'Password berhasil diganti.', 'ok');
+      showMsg(msg, t('lk_pw_changed'), 'ok');
       ctx.markSaved();
     });
     return x;
@@ -203,15 +202,15 @@ export async function render(root, ctx) {
   function recoveryRow() {
     const msg = msgLine('recovery-msg');
     const form = h('form', { class: 'mini-form row-form', id: 'recovery-form' },
-      field('recovery-current', 'Password saat ini'),
-      h('div', { class: 'btn-row' }, h('button', { class: 'btn primary rp', type: 'submit' }, 'Buat kode pemulihan')),
+      field('recovery-current', t('lk_pw_current')),
+      h('div', { class: 'btn-row' }, h('button', { class: 'btn primary rp', type: 'submit' }, t('lk_create_code'))),
       msg);
     const code = h('p', { class: 'code', id: 'recovery-code' });
-    const noted = button('Saya sudah mencatatnya', { id: 'recovery-noted', cls: 'btn primary sm rp', ic: 'check' });
+    const noted = button(t('lk_noted'), { id: 'recovery-noted', cls: 'btn primary sm rp', ic: 'check' });
     const result = h('div', { class: 'code-box', id: 'recovery-result', hidden: true }, code,
-      h('p', {}, 'Simpan kode pemulihan ini di tempat aman. Kode ini hanya ditampilkan sekali dan bisa membuka browser bila kamu lupa password.'),
+      h('p', {}, t('lk_note_code')),
       h('div', { class: 'btn-row' }, noted));
-    const trigger = expandButton('Buat kode baru');
+    const trigger = expandButton(t('lk_new_code_btn'));
     // The code is removed from the page and the form comes back when it is noted or the row closes.
     const clearCode = () => {
       window.onbeforeunload = null;
@@ -220,8 +219,8 @@ export async function render(root, ctx) {
       form.hidden = false;
     };
     const x = expandRow({
-      title: 'Kode pemulihan',
-      desc: 'Kode pemulihan bisa membuka browser bila kamu lupa password. Membuat kode baru membuat kode yang lama tidak berlaku.',
+      title: t('lk_recovery_code'),
+      desc: t('lk_recovery_desc'),
       trigger, body: h('div', {}, form, result),
       onToggle: (open) => { if (!open) clearCode(); },
     });
@@ -242,7 +241,7 @@ export async function render(root, ctx) {
     });
     noted.addEventListener('click', () => {
       clearCode();
-      showMsg(msg, 'Kode pemulihan baru tersimpan. Kode yang lama tidak berlaku lagi.', 'ok');
+      showMsg(msg, t('lk_code_renewed'), 'ok');
     });
     return x;
   }
@@ -250,6 +249,6 @@ export async function render(root, ctx) {
 
 // No password yet (normally the page is sent to setup first): only the setup button.
 function renderSetup(root) {
-  const go = button('Atur password', { id: 'go-setup', cls: 'btn primary sm rp', ic: 'key', onclick: () => guardAction() });
-  root.replaceChildren(row({ title: 'Belum ada password', desc: 'Atur password dulu agar browser bisa dikunci.', control: go }));
+  const go = button(t('lk_set_pw'), { id: 'go-setup', cls: 'btn primary sm rp', ic: 'key', onclick: () => guardAction() });
+  root.replaceChildren(row({ title: t('lk_none_title'), desc: t('lk_none_desc'), control: go }));
 }

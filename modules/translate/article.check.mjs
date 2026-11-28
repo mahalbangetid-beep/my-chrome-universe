@@ -37,7 +37,7 @@ const document = {
 const chrome = {
   storage: { local: { get: async () => ({ 'tr:settings': { lang: 'id' } }) } },
   runtime: { sendMessage: async (m) => { sent.push(m); return { ok: true, items: m.blocks.map((b) => `ID:${b}`) }; }, onMessage: { addListener() {}, removeListener() {} } },
-  i18n: { detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: 'en' }] }) },
+  i18n: { getMessage: () => '', getUILanguage: () => 'en', detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: 'en' }] }) },
 };
 const ctx = {
   window: {}, document, chrome, location: { hostname: 'x.com' }, Node: { TEXT_NODE: 3, ELEMENT_NODE: 1, COMMENT_NODE: 8 },
@@ -106,18 +106,18 @@ assert.equal(sent.length, 2);
   const chromeBlog = {
     storage: { local: { get: async () => ({ 'tr:settings': { lang: 'id', excludedSites: [] } }) } },
     runtime: { sendMessage: async (m) => { sentBlog.push(m); return { ok: true, items: m.blocks.map((b) => `ID:${b}`) }; }, onMessage: { addListener() {}, removeListener() {} } },
-    i18n: { detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: 'en' }] }) },
+    i18n: { getMessage: () => '', getUILanguage: () => 'en', detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: 'en' }] }) },
   };
   vm.runInNewContext(code, { ...ctx, window: {}, document: doc, chrome: chromeBlog, location: { hostname: 'blog.example.com' } });
   await flush();
   assert.equal(sentBlog.length, 0, 'a blog must not be translated by itself');
   assert.equal(floating?.hidden, false, 'a foreign page gets the translate button');
-  assert.equal(floating.textContent, 'Terjemahkan halaman ini');
+  assert.equal(floating.textContent, 'tr_translate_page');
   floating.click();
   await flush();
   assert.equal(sentBlog.length, 1, 'the click translates the page');
   assert.equal(para.childNodes.map((n) => n.textContent).join(''), 'ID:Hello world from the blog');
-  assert.equal(floating.textContent, 'Lihat asli');
+  assert.equal(floating.textContent, 'tr_show_original');
 }
 // ---------- Reddit: per post and per comment, language from Chrome's detector ----------
 {
@@ -141,7 +141,7 @@ assert.equal(sent.length, 2);
   const chromeR = {
     storage: { local: { get: async () => ({ 'tr:settings': { lang: 'id' } }) } },
     runtime: { sendMessage: async (m) => { sentR.push(m); return { ok: true, items: m.blocks.map((b) => `ID:${b}`) }; }, onMessage: { addListener() {}, removeListener() {} } },
-    i18n: { detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: t.startsWith('Coba') ? 'id' : 'en' }] }) },
+    i18n: { getMessage: () => '', getUILanguage: () => 'en', detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: t.startsWith('Coba') ? 'id' : 'en' }] }) },
   };
   let obs = null;
   let winClick = null;
@@ -217,7 +217,7 @@ assert.equal(sent.length, 2);
   const chromeW = {
     storage: { local: { get: async () => ({ 'tr:settings': { lang: 'id' } }) } },
     runtime: { sendMessage: async (m) => { sentW.push(m); return { ok: true, items: m.blocks.map((b) => `EN:${b}`) }; }, onMessage: { addListener() {}, removeListener() {} } },
-    i18n: { detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: /^(Coba|Aku)/.test(t) ? 'id' : 'en' }] }) },
+    i18n: { getMessage: () => '', getUILanguage: () => 'en', detectLanguage: (t, cb) => cb({ isReliable: true, languages: [{ language: /^(Coba|Aku)/.test(t) ? 'id' : 'en' }] }) },
   };
   class DataTransfer { constructor() { this.d = {}; } setData(k, v) { this.d[k] = v; } getData(k) { return this.d[k]; } }
   class ClipboardEvent { constructor(type, o) { this.type = type; Object.assign(this, o); } }
@@ -236,13 +236,13 @@ assert.equal(sent.length, 2);
   await btnIn(list).click();
   await flush();
   assert.deepEqual([...sentW.shift().blocks], ['1. Ok but also time mentioned\n2. each platform separately'], 'the whole bubble goes out once, items not repeated');
-  assert.equal(beside?.attrs['aria-label'], 'Ubah ke Inggris', 'the compose row gets the English icon button');
+  assert.equal(beside?.attrs['aria-label'], 'tr_to_english', 'the compose row gets the English icon button');
   await beside.click();
   await flush();
   assert.equal(sentW[0].lang, 'en', 'what the owner types goes into English, not the reading language');
   assert.deepEqual([...sentW[0].blocks], ['Aku sampai jam tujuh']);
   assert.deepEqual(cmds, [['selectAll', undefined], ['insertText', 'EN:Aku sampai jam tujuh']], 'the typed text is replaced, never sent');
-  assert.equal(beside.attrs['aria-label'], 'Ubah ke Inggris');
+  assert.equal(beside.attrs['aria-label'], 'tr_to_english');
   // The editor ignored insertText: a paste event carries the translation instead.
   box.childNodes = [para('Aku capek')];
   insertWorks = false;
@@ -251,20 +251,20 @@ assert.equal(sent.length, 2);
   await flush();
   assert.equal(events.at(-1)?.type, 'paste', 'paste is the fallback when insertText changes nothing');
   assert.equal(box.childNodes[0].childNodes[0].nodeValue, 'EN:Aku capek');
-  assert.equal(beside.attrs['aria-label'], 'Ubah ke Inggris');
+  assert.equal(beside.attrs['aria-label'], 'tr_to_english');
   // Neither worked: the button says so instead of looking done.
   box.childNodes = [para('Aku lapar')];
   pasteWorks = false;
   await beside.click();
   await flush();
-  assert.equal(beside.attrs['aria-label'], 'WhatsApp menolak teks pengganti');
+  assert.equal(beside.attrs['aria-label'], 'tr_wa_rejected');
   // Typed on while the translation was on its way: the newer text stays.
   cmds.length = 0;
   chromeW.runtime.sendMessage = async () => { box.childNodes = [para('Aku sampai jam delapan')]; return { ok: true, items: ['EN:x'] }; };
   await beside.click();
   await flush();
   assert.equal(cmds.length, 0, 'text typed during the wait must not be overwritten');
-  assert.equal(beside.attrs['aria-label'], 'Teks berubah, klik lagi');
+  assert.equal(beside.attrs['aria-label'], 'tr_text_changed');
   // Older messages loaded while scrolling up, on a page that keeps changing: the first scheduled scan must still run.
   const older = msg('This is an older message');
   doc.querySelectorAll = (sel) => (sel === '[data-pre-plain-text]' ? [older, enMsg, idMsg, ownEn, list] : []);

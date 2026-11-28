@@ -26,13 +26,13 @@ r = await translateBatch({ apiKey: 'k', lang: 'id', texts: ['a', 'b'], fetchImpl
 assert.equal(r.items, null);
 r = await callClaude({ ...base, fetchImpl: reply(msg('', 'refusal')) });
 assert.equal(r.ok, false);
-assert.equal(r.error, 'Model menolak teks ini.');
+assert.equal(r.error, 'tr_err_refused');
 r = await callClaude({ ...base, fetchImpl: reply(msg('half', 'max_tokens')) });
-assert.equal(r.error, 'Jawaban terpotong.');
+assert.equal(r.error, 'tr_err_truncated');
 r = await callClaude({ ...base, fetchImpl: reply({ error: {} }, 401) });
-assert.equal(r.error, 'API key ditolak.');
+assert.equal(r.error, 'tr_err_key_rejected');
 r = await callClaude({ ...base, fetchImpl: async () => { throw new TypeError('offline'); } });
-assert.equal(r.error, 'Tidak bisa menghubungi Claude.');
+assert.equal(r.error, 'tr_err_unreachable');
 
 let sent;
 await callClaude({ ...base, fetchImpl: async (url, init) => { sent = { url, init }; return reply(msg('ok'))(); } });

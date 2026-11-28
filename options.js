@@ -1,4 +1,4 @@
-// Settings page: one scrolling page with a section per area (Umum, each module, Tentang).
+// Settings page: one scrolling page with a section per area (General, each module, About).
 // Order: lock gate → appearance → nav → every section renders → entrance; #<id> scrolls to a section.
 import { guardPage } from './core/page-guard.js';
 import { MODULES, getModuleStates, onModuleStatesChanged } from './core/modules.js';
@@ -8,7 +8,9 @@ import { hydrateIcons, icon } from './ui/icons.js';
 import { installEffects, toast, animate, motionLevel } from './ui/motion.js';
 import { createSky } from './ui/sky.js';
 import { general, about } from './settings-general.js';
+import { t, applyI18n } from './core/i18n.js';
 
+applyI18n();
 await guardPage('tab');
 
 const $ = (id) => document.getElementById(id);
@@ -23,14 +25,14 @@ const sky = !styleHas('sky') ? null : createSky($('sky'), { mode: 'calm', fxCanv
 const MODULE_ORDER = ['lock', 'tabs', 'notes', 'translate', 'shot', 'unlock', 'adblock'];
 const rank = (m) => (MODULE_ORDER.includes(m.id) ? MODULE_ORDER.indexOf(m.id) : MODULE_ORDER.length);
 const SECTIONS = [
-  { id: 'umum', name: 'Umum', icon: 'sliders', load: async () => general },
+  { id: 'umum', name: t('opt_general'), icon: 'sliders', load: async () => general },
   ...[...MODULES].sort((a, b) => rank(a) - rank(b)).map((m) => ({
     id: m.id, name: m.name, icon: m.icon, load: () => import(`./${m.settings}`),
   })),
-  { id: 'about', name: 'Tentang', icon: 'info', load: async () => about },
+  { id: 'about', name: t('opt_about'), icon: 'info', load: async () => about },
 ];
 
-// ---------- "Tersimpan" ----------
+// ---------- "Saved" pill ----------
 
 let savedTimer = 0;
 let onTimer = 0;
@@ -44,9 +46,9 @@ function markSaved() {
   clearTimeout(onTimer);
   onTimer = setTimeout(() => pill.classList.remove('on'), 1600);
   const d = new Date();
-  $('saved-text').textContent = `Tersimpan ${pad(d.getHours())}.${pad(d.getMinutes())}`;
+  $('saved-text').textContent = t('opt_saved_at', `${pad(d.getHours())}.${pad(d.getMinutes())}`);
   clearTimeout(savedTimer);
-  savedTimer = setTimeout(() => { $('saved-text').textContent = 'Tersimpan'; }, 4000);
+  savedTimer = setTimeout(() => { $('saved-text').textContent = t('opt_saved'); }, 4000);
 }
 
 // ---------- navigation ----------
@@ -213,7 +215,7 @@ function orderSections(style) {
   ids.forEach((id, i) => { const [a, b] = byId.get(id).nums; a.data = pad(i + 1); b.textContent = pad(i + 1); });
   if (focused && focused !== document.body) focused.focus({ preventScroll: true });
 }
-body.append(h('p', { class: 'st-empty', id: 'st-empty', hidden: true }, 'Tidak ada pengaturan yang cocok. Coba kata lain.'));
+body.append(h('p', { class: 'st-empty', id: 'st-empty', hidden: true }, t('opt_no_match')));
 
 // A section's rows are in the active style's rowOrder[section] (by data-row) when it has one, else as the section drew them.
 const baseRows = new Map(); // card -> its rows as rendered
@@ -240,7 +242,7 @@ async function renderSection({ s, desc, card, sub }) {
     await mod.render(card, ctx);
     baseRows.set(card, [...card.children]);
   } catch (err) {
-    card.replaceChildren(h('p', { class: 'st-error', role: 'alert' }, `Bagian ini gagal dimuat: ${err?.message || err}`));
+    card.replaceChildren(h('p', { class: 'st-error', role: 'alert' }, t('opt_section_failed', String(err?.message || err))));
   }
 }
 
@@ -251,7 +253,7 @@ orderRows(document.documentElement.dataset.style);
 watchAppearance((a) => { orderSections(a.style); orderRows(a.style); });
 indexItems();
 
-// "Kembali ke Tab Manager" only while the dashboard exists.
+// "Back to Tab Manager" only while the dashboard exists.
 const syncBack = (states) => { $('st-back').hidden = !states.tabs; };
 syncBack(await getModuleStates());
 onModuleStatesChanged(syncBack);
@@ -275,7 +277,7 @@ function arrange(style) {
     $('st-back').before(links);
     $('st-top').append(document.querySelector('.st-search'), $('saved'));
   }
-  navEl.setAttribute('aria-label', bar ? 'Pengaturan' : 'Bagian pengaturan');
+  navEl.setAttribute('aria-label', bar ? t('opt_settings') : t('opt_nav_aria'));
   if (focused && focused !== document.body) focused.focus({ preventScroll: true });
   const again = () => { const on = document.querySelector('.st-link.on'); if (on) setNav(on.dataset.sec); };
   requestAnimationFrame(again);

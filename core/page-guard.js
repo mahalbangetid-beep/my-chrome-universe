@@ -4,6 +4,7 @@
 import { lockStatus, guardAction, SETUP_PATH } from './gate.js';
 import { MODULES_KEY } from './modules.js';
 import { logo } from '../ui/icons.js';
+import { t } from './i18n.js';
 
 const never = () => new Promise(() => {});
 
@@ -70,8 +71,8 @@ export async function guardPage(kind) {
       document.body.replaceChildren();
       location.replace(chrome.runtime.getURL(SETUP_PATH));
     } else {
-      showNotice(kind, 'Buat password terlebih dahulu.', 'Browser Lock butuh password sebelum modul lain bisa dipakai.', {
-        label: 'Buat password',
+      showNotice(kind, t('core_guard_setup_title'), t('core_guard_setup_text'), {
+        label: t('core_guard_setup_btn'),
         run: async () => {
           await guardAction(); // opens or focuses the setup page
           if (kind === 'popup') window.close();
@@ -79,10 +80,10 @@ export async function guardPage(kind) {
       });
     }
   } else {
-    showNotice(kind, 'Browser terkunci.', kind === 'popup'
-      ? 'Buka layar kunci dan masukkan password untuk melanjutkan.'
-      : 'Masukkan password di layar kunci untuk melanjutkan.', kind === 'popup' && {
-      label: 'Buka layar kunci',
+    showNotice(kind, t('core_guard_locked_title'), kind === 'popup'
+      ? t('core_guard_locked_popup')
+      : t('core_guard_locked_tab'), kind === 'popup' && {
+      label: t('core_guard_open_lock'),
       run: async () => {
         await chrome.runtime.sendMessage({ type: 'lock:lock' }).catch(() => {});
         window.close();

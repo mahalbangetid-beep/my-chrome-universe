@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-sheets="tokens components popup">
+<html lang="en" data-sheets="tokens components popup">
 <head>
   <meta charset="utf-8">
   <title>My Chrome Universe</title>
@@ -10,18 +10,18 @@
   <!-- Revealed (circular, from the toolbar icon) once the lock gate is open and the home view is filled. -->
   <div class="pp" id="mcu-pop">
     <header class="pp-head" id="mcu-head">
-      <button class="icon-btn sm pp-back rp" type="button" id="mcu-back" aria-label="Kembali" title="Kembali" inert><i data-ic="arrowLeft"></i></button>
+      <button class="icon-btn sm pp-back rp" type="button" id="mcu-back" aria-label="Back" title="Back" data-i18n-aria="popup_back" data-i18n-title="popup_back" inert><i data-ic="arrowLeft"></i></button>
       <svg class="logo" viewBox="0 0 40 40" data-logo></svg>
       <div class="pp-title"><b id="mcu-title">My Chrome Universe</b><span class="status" id="mcu-status"></span></div>
-      <button class="icon-btn sm rp spin-hover" type="button" id="mcu-options" aria-label="Pengaturan" title="Pengaturan"><i data-ic="settings"></i></button>
+      <button class="icon-btn sm rp spin-hover" type="button" id="mcu-options" aria-label="Settings" title="Settings" data-i18n-aria="popup_settings" data-i18n-title="popup_settings"><i data-ic="settings"></i></button>
     </header>
     <div class="pp-views">
-      <section class="pv is-on" id="mcu-home" aria-label="Modul">
+      <section class="pv is-on" id="mcu-home" aria-label="Modules" data-i18n-aria="popup_modules">
         <div class="mcu-hero" id="mcu-hero" style="--i:0" hidden></div>
         <div class="mcu-cards" id="mcu-cards" style="--i:1"></div>
         <div class="pp-foot" style="--i:2">
           <button class="btn ghost sm rp" type="button" id="mcu-open-tabs" hidden><i data-ic="layers"></i>Tab Manager</button>
-          <button class="btn sm rp" type="button" id="mcu-lock-now" hidden><i data-ic="lock"></i><span>Kunci sekarang</span><small class="pp-keys" id="mcu-keys"></small></button>
+          <button class="btn sm rp" type="button" id="mcu-lock-now" hidden><i data-ic="lock"></i><span data-i18n="popup_lock_now">Lock now</span><small class="pp-keys" id="mcu-keys"></small></button>
         </div>
       </section>
       <section class="pv" id="mcu-panel" inert></section>

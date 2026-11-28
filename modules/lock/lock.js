@@ -5,6 +5,7 @@ import { animate, installEffects, motionLevel, shake, toast, wait } from '/ui/mo
 import { createSky } from '/ui/sky.js';
 import { playWelcome } from '/ui/welcome.js';
 import { showCode, startGateClock } from './gate.js';
+import { t, tn, LOCALE, applyI18n } from '../../core/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -38,6 +39,7 @@ let countdown = null;
 let busy = false;
 let sky = null;
 
+applyI18n();
 hydrateIcons();
 installEffects();
 startGateClock();
@@ -67,14 +69,14 @@ function startLockout(retryAt) {
       return;
     }
     for (const el of throttled) el.disabled = true;
-    showMessage(visibleMessage(), `Terlalu banyak percobaan salah. Coba lagi dalam ${left} detik.`);
+    showMessage(visibleMessage(), tn('lk_lockout', left));
   };
   tick();
   countdown = setInterval(tick, 1000);
 }
 
 function attemptsHint(result) {
-  return result.attemptsLeft > 0 ? ` Sisa ${result.attemptsLeft} percobaan sebelum dijeda.` : '';
+  return result.attemptsLeft > 0 ? ` ${tn('lk_attempts_left', result.attemptsLeft)}` : '';
 }
 
 function showView(view) {
@@ -118,7 +120,7 @@ function setLoading(btn, on) {
 // tab into the dashboard (it falls back on its own after a few seconds if this never arrives).
 async function leave(btn, msgEl) {
   scene.inert = true; // nothing can flip or submit the card during the success beat
-  showMessage(msgEl, 'Terbuka. Memulihkan tab…', 'ok');
+  showMessage(msgEl, t('lk_unlocked_msg'), 'ok');
   btn.classList.add('ok');
   card.classList.add('unlocked');
   const mark = card.querySelector('.face:not([hidden]) .lc-mark');
@@ -135,8 +137,8 @@ function enterLogin(fromStartup, savedTabs) {
   scene.classList.add('is-active');
   if (!fromStartup) {
     toast(savedTabs > 0
-      ? `Browser dikunci. ${savedTabs} tab disimpan dan akan dipulihkan setelah dibuka.`
-      : 'Browser dikunci.', { icon: 'lock' });
+      ? tn('lk_toast_locked_tabs', savedTabs)
+      : t('lk_toast_locked'), { icon: 'lock' });
   }
   if (!countdown) input.focus({ preventScroll: true });
 }
@@ -144,7 +146,7 @@ function enterLogin(fromStartup, savedTabs) {
 function showFoot(settings) {
   const minutes = settings?.idleMinutes || 0;
   if (!minutes) return;
-  $('foot-text').textContent = `Kunci otomatis setelah ${minutes} menit tidak aktif`;
+  $('foot-text').textContent = tn('lk_foot_idle', minutes);
   $('foot').hidden = false;
 }
 
@@ -161,7 +163,7 @@ eye.addEventListener('click', () => {
   const show = input.type === 'password';
   input.type = show ? 'text' : 'password';
   eye.innerHTML = ic(show ? 'eyeOff' : 'eye');
-  eye.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+  eye.setAttribute('aria-label', show ? t('lk_hide_pw') : t('lk_show_pw'));
   eye.setAttribute('aria-pressed', String(show));
   input.focus();
 });
@@ -170,7 +172,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (busy || countdown) return;
   if (!input.value) {
-    showMessage(msg, 'Masukkan password dulu.');
+    showMessage(msg, t('lk_enter_pw'));
     input.classList.add('err');
     rattle();
     input.focus();
@@ -200,7 +202,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  showMessage(msg, `Password salah.${attemptsHint(result)}`);
+  showMessage(msg, `${t('lk_wrong_pw')}${attemptsHint(result)}`);
   input.classList.add('err');
   rattle();
   input.focus();
@@ -250,7 +252,7 @@ recoverForm.addEventListener('submit', async (event) => {
 
   // 'wrong' means the code was checked; anything else is a message about the new password.
   if (result.error === 'wrong') {
-    showMessage(recoverMsg, `Kode pemulihan salah.${attemptsHint(result)}`);
+    showMessage(recoverMsg, `${t('lk_wrong_code')}${attemptsHint(result)}`);
     codeInput.focus();
   } else {
     showMessage(recoverMsg, result.error);
@@ -282,7 +284,7 @@ openButton.addEventListener('click', async () => {
   // Unexpected (e.g. a lockout started meanwhile): fall back to the normal password form.
   showView(form);
   if (result.error === 'lockout' && result.retryAt) startLockout(result.retryAt);
-  else showMessage(msg, 'Password baru sudah tersimpan. Masukkan password baru untuk membuka browser.');
+  else showMessage(msg, t('lk_new_saved_msg'));
 });
 
 // Listeners are in place; now decide how the screen enters.

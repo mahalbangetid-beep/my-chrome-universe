@@ -4,6 +4,7 @@
 // options.js's arrange() does. Nothing here changes what a control does.
 import { icon } from '../../../ui/icons.js';
 import { h } from '../common.js';
+import { t } from '../../../core/i18n.js';
 import { openDrawer, closeDrawer, drawerOpen } from './open-tabs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,7 +20,7 @@ function makeHooks() {
     bar: h('div', { class: 'bar', id: 'bar' }),
     tray: h('div', { class: 'tray-bar' }),
     toggle,
-    chips: h('ul', { class: 'chips', id: 'chips', 'aria-label': 'Tab di jendela ini' }),
+    chips: h('ul', { class: 'chips', id: 'chips', 'aria-label': t('tm_chips_aria') }),
     full: h('div', { class: 'tray-full' }, h('div', { class: 'tray-full-in' })),
   };
 }
@@ -61,7 +62,7 @@ export function arrangeLayout(on) {
     head.append(greet);
     rail.append($('space-list'), railHead, railNotes, railTag);
     hooks.bar.append(starredHead, $('starred'), ...actions, mainTag);
-    hooks.toggle.replaceChildren(icon('chevronDown'), 'Tab terbuka ', $('open-count'));
+    hooks.toggle.replaceChildren(icon('chevronDown'), `${t('tm_open_tabs')} `, $('open-count'));
     hooks.tray.append(hooks.toggle, hooks.chips, $('dedupe'), checkbox, $('save-session'));
     full.append($('windows'), q('.drag-hint', open) || q('.drag-hint', full));
     open.replaceChildren(hooks.tray, hooks.full, openHead, saveBox, openTag);
@@ -81,7 +82,7 @@ export function arrangeLayout(on) {
   hooks.tray.hidden = !strip;
   hooks.chips.hidden = !strip;
   hooks.full.hidden = !strip;
-  rail.setAttribute('aria-label', 'Ruang');
+  rail.setAttribute('aria-label', t('tm_spaces'));
   if (!first && focused && focused !== document.body && focused.isConnected) focused.focus({ preventScroll: true });
   return true;
 }

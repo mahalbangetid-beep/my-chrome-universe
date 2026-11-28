@@ -1,0 +1,375 @@
+{
+  "tr_err_key_rejected": {
+    "en": "API key rejected.",
+    "id": "API key ditolak."
+  },
+  "tr_err_key_no_access": {
+    "en": "API key has no access.",
+    "id": "API key tidak punya akses."
+  },
+  "tr_err_rate": {
+    "en": "Too many requests, try again in a moment.",
+    "id": "Terlalu banyak permintaan, coba lagi sebentar."
+  },
+  "tr_err_unreachable": {
+    "en": "Can't reach Claude.",
+    "id": "Tidak bisa menghubungi Claude."
+  },
+  "tr_err_claude_status": {
+    "en": "Claude returned error {1}.",
+    "id": "Claude menjawab error {1}.",
+    "note": "{1} = HTTP status code"
+  },
+  "tr_err_refused": {
+    "en": "The model refused this text.",
+    "id": "Model menolak teks ini."
+  },
+  "tr_err_truncated": {
+    "en": "The reply was cut off.",
+    "id": "Jawaban terpotong."
+  },
+  "tr_err_interrupted": {
+    "en": "The reply was interrupted.",
+    "id": "Jawaban terputus."
+  },
+  "tr_err_not_translated": {
+    "en": "The model did not translate this text.",
+    "id": "Model tidak menerjemahkan teks ini."
+  },
+  "tr_err_need_key": {
+    "en": "Enter your Claude API key in the Translate & Summarize settings.",
+    "id": "Isi API key Claude di pengaturan Terjemah & Ringkas."
+  },
+  "tr_err_limit": {
+    "en": "Daily spending limit reached.",
+    "id": "Batas biaya harian tercapai."
+  },
+  "tr_err_off": {
+    "en": "Translate & Summarize is off.",
+    "id": "Terjemah & Ringkas sedang nonaktif."
+  },
+  "tr_err_bad_request": {
+    "en": "Invalid request.",
+    "id": "Permintaan tidak valid."
+  },
+  "tr_err_notes_off": {
+    "en": "Turn on Sticky Notes to save summaries.",
+    "id": "Nyalakan Catatan Tempel untuk menyimpan ringkasan."
+  },
+  "tr_err_no_transcript": {
+    "en": "This video has no transcript.",
+    "id": "Video ini tidak punya transkrip."
+  },
+  "tr_err_mismatch": {
+    "en": "The translation does not match the original text.",
+    "id": "Terjemahan tidak cocok dengan teks asli."
+  },
+  "tr_err_bad_key": {
+    "en": "Invalid API key.",
+    "id": "API key tidak valid."
+  },
+  "tr_err_bad_site": {
+    "en": "Invalid site.",
+    "id": "Situs tidak valid."
+  },
+  "tr_err_page_untranslatable": {
+    "en": "This page can't be translated.",
+    "id": "Halaman ini tidak bisa diterjemahkan."
+  },
+  "tr_err_page_silent": {
+    "en": "The page did not respond. Reload it and try again.",
+    "id": "Halaman tidak menjawab. Muat ulang lalu coba lagi."
+  },
+  "tr_summary_prefix": {
+    "en": "Summary:",
+    "id": "Ringkasan:",
+    "note": "Starts the saved summary note; the code adds one space after it"
+  },
+  "tr_status_on": {
+    "en": "on",
+    "id": "aktif"
+  },
+  "tr_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "tr_status_need_key": {
+    "en": "API key needed",
+    "id": "perlu API key"
+  },
+  "tr_status_limit": {
+    "en": "daily limit reached",
+    "id": "batas harian tercapai"
+  },
+  "tr_translate_page": {
+    "en": "Translate this page",
+    "id": "Terjemahkan halaman ini"
+  },
+  "tr_open_settings": {
+    "en": "Set up Translate & Summarize",
+    "id": "Atur Terjemah & Ringkas"
+  },
+  "tr_this_tab": {
+    "en": "This tab",
+    "id": "Tab ini"
+  },
+  "tr_spend_today": {
+    "en": "Spent today: {1} of {2}",
+    "id": "Pemakaian hari ini {1} dari {2}"
+  },
+  "tr_auto_site": {
+    "en": "Translate automatically on this site",
+    "id": "Terjemahkan otomatis di situs ini"
+  },
+  "tr_skip_site": {
+    "en": "Don't translate this site",
+    "id": "Jangan terjemahkan situs ini"
+  },
+  "tr_err_read_settings": {
+    "en": "Couldn't read settings.",
+    "id": "Gagal membaca pengaturan."
+  },
+  "tr_info_need_key": {
+    "en": "Enter your Claude API key in settings to use this feature.",
+    "id": "Isi API key Claude di pengaturan supaya fitur ini bisa dipakai."
+  },
+  "tr_info_youtube": {
+    "en": "On YouTube, the \"Translate subtitles\" and \"Summarize\" buttons are at the top right of the video.",
+    "id": "Di YouTube, tombol Terjemahkan subtitle dan Ringkas ada di pojok kanan atas video."
+  },
+  "tr_info_web_only": {
+    "en": "Only web pages (http/https) can be translated.",
+    "id": "Hanya halaman situs web (http/https) yang bisa diterjemahkan."
+  },
+  "tr_err_translate_failed": {
+    "en": "Translation failed.",
+    "id": "Gagal menerjemahkan."
+  },
+  "tr_info_translating_page": {
+    "en": "Translating on the page.",
+    "id": "Sedang diterjemahkan di halaman."
+  },
+  "tr_continue": {
+    "en": "Continue translating",
+    "id": "Lanjutkan terjemahan"
+  },
+  "tr_show_original": {
+    "en": "Show original",
+    "id": "Lihat asli"
+  },
+  "tr_view_translation": {
+    "en": "Show translation",
+    "id": "Lihat terjemahan"
+  },
+  "tr_translate": {
+    "en": "Translate",
+    "id": "Terjemahkan"
+  },
+  "tr_show_translation": {
+    "en": "Show translation",
+    "id": "Tampilkan terjemahan"
+  },
+  "tr_hide_translation": {
+    "en": "Hide translation",
+    "id": "Sembunyikan terjemahan"
+  },
+  "tr_translating": {
+    "en": "Translating…",
+    "id": "Menerjemahkan…"
+  },
+  "tr_locked": {
+    "en": "Browser locked",
+    "id": "Browser terkunci"
+  },
+  "tr_locked_dot": {
+    "en": "Browser locked.",
+    "id": "Browser terkunci."
+  },
+  "tr_failed_retry": {
+    "en": "Failed, try again",
+    "id": "Gagal, coba lagi"
+  },
+  "tr_err_failed": {
+    "en": "Translation failed.",
+    "id": "Terjemahan gagal."
+  },
+  "tr_to_english": {
+    "en": "Change to English",
+    "id": "Ubah ke Inggris"
+  },
+  "tr_failed_with": {
+    "en": "Failed: {1}",
+    "id": "Gagal: {1}"
+  },
+  "tr_no_answer": {
+    "en": "no answer",
+    "id": "tidak ada jawaban"
+  },
+  "tr_text_changed": {
+    "en": "Text changed, click again",
+    "id": "Teks berubah, klik lagi"
+  },
+  "tr_wa_rejected": {
+    "en": "WhatsApp rejected the replacement text",
+    "id": "WhatsApp menolak teks pengganti"
+  },
+  "tr_yt_region": {
+    "en": "Translated subtitles",
+    "id": "Subtitle terjemahan"
+  },
+  "tr_yt_translate": {
+    "en": "Translate subtitles",
+    "id": "Terjemahkan subtitle"
+  },
+  "tr_yt_translate_aria": {
+    "en": "Translate this video's subtitles",
+    "id": "Terjemahkan subtitle video ini"
+  },
+  "tr_yt_summarize": {
+    "en": "Summarize",
+    "id": "Ringkas"
+  },
+  "tr_yt_summarize_aria": {
+    "en": "Summarize this video into a sticky note",
+    "id": "Ringkas video ini ke Catatan Tempel"
+  },
+  "tr_yt_hide_aria": {
+    "en": "Hide translated subtitles for this video",
+    "id": "Sembunyikan subtitle terjemahan untuk video ini"
+  },
+  "tr_yt_summarizing": {
+    "en": "Summarizing…",
+    "id": "Meringkas…"
+  },
+  "tr_yt_saved": {
+    "en": "Saved to Notes",
+    "id": "Tersimpan di Catatan"
+  },
+  "tr_yt_exists": {
+    "en": "Already in Notes",
+    "id": "Sudah ada di Catatan"
+  },
+  "tr_yt_summary_failed": {
+    "en": "Summary failed.",
+    "id": "Ringkasan gagal."
+  },
+  "tr_set_sub": {
+    "en": "API key, language, spending limit",
+    "id": "API key, bahasa, batas biaya"
+  },
+  "tr_set_desc": {
+    "en": "YouTube subtitle translation, summaries saved to Sticky Notes, and article translation use Claude Haiku.",
+    "id": "Terjemahan subtitle YouTube, ringkasan ke Catatan Tempel, dan terjemahan artikel memakai Claude Haiku."
+  },
+  "tr_key_title": {
+    "en": "Claude API key",
+    "id": "API key Claude"
+  },
+  "tr_key_desc": {
+    "en": "Stored only in this browser and used only by the extension to call Claude. Don't share this Chrome profile.",
+    "id": "Disimpan hanya di browser ini dan hanya dipakai oleh extension untuk memanggil Claude. Jangan bagikan profil Chrome ini."
+  },
+  "tr_key_extra": {
+    "en": "api key anthropic claude kunci",
+    "id": "api key kunci anthropic claude",
+    "note": "Search keywords, both languages"
+  },
+  "tr_key_save": {
+    "en": "Save",
+    "id": "Simpan"
+  },
+  "tr_key_clear": {
+    "en": "Delete",
+    "id": "Hapus"
+  },
+  "tr_key_saved": {
+    "en": "Saved: {1}",
+    "id": "Tersimpan: {1}",
+    "note": "{1} = masked key"
+  },
+  "tr_lang_title": {
+    "en": "Target language",
+    "id": "Bahasa tujuan"
+  },
+  "tr_lang_desc": {
+    "en": "Subtitles, summaries, and articles are translated into this language.",
+    "id": "Subtitle, ringkasan, dan artikel diterjemahkan ke bahasa ini."
+  },
+  "tr_lang_extra": {
+    "en": "language bahasa",
+    "id": "bahasa language",
+    "note": "Search keywords, both languages"
+  },
+  "tr_cap_aria": {
+    "en": "Daily spending limit in dollars",
+    "id": "Batas biaya harian dalam dolar"
+  },
+  "tr_cap_title": {
+    "en": "Daily spending limit (USD)",
+    "id": "Batas biaya harian (USD)"
+  },
+  "tr_cap_desc": {
+    "en": "After this limit, no calls are made to Claude until tomorrow. Spent today: {1}.",
+    "id": "Setelah batas ini, tidak ada panggilan ke Claude sampai besok. Pemakaian hari ini: {1}.",
+    "note": "{1} = dollar amount with $"
+  },
+  "tr_cap_extra": {
+    "en": "cost limit budget price dollar biaya batas harga dolar",
+    "id": "biaya batas budget harga dolar",
+    "note": "Search keywords, both languages"
+  },
+  "tr_subs_title": {
+    "en": "Translated YouTube subtitles",
+    "id": "Subtitle YouTube terjemahan"
+  },
+  "tr_subs_desc": {
+    "en": "Foreign-language videos with a transcript get \"Translate subtitles\" and \"Summarize\" buttons. You only pay when you click; videos already translated show right away. Music videos are skipped.",
+    "id": "Video berbahasa asing yang punya transkrip mendapat tombol Terjemahkan subtitle dan Ringkas. Biaya hanya saat diklik; video yang sudah pernah diterjemahkan langsung tampil. Video musik dilewati."
+  },
+  "tr_art_title": {
+    "en": "Translate buttons on articles & X",
+    "id": "Tombol terjemah di artikel & X"
+  },
+  "tr_art_desc": {
+    "en": "Foreign-language pages get a \"Translate this page\" button; on X, each foreign post gets its own button. You only pay when you click. Links and formatting are kept.",
+    "id": "Halaman berbahasa asing mendapat tombol Terjemahkan halaman ini; di X, setiap postingan asing mendapat tombol sendiri. Biaya hanya saat diklik. Link dan format tetap."
+  },
+  "tr_sites_title": {
+    "en": "Sites not translated",
+    "id": "Situs yang tidak diterjemahkan"
+  },
+  "tr_sites_desc": {
+    "en": "Add a site with the button in the popup while it is open.",
+    "id": "Tambahkan lewat tombol di popup saat membuka situsnya."
+  },
+  "tr_sites_extra": {
+    "en": "sites except exclude situs kecuali",
+    "id": "situs kecuali exclude",
+    "note": "Search keywords, both languages"
+  },
+  "tr_site_remove": {
+    "en": "Remove",
+    "id": "Hapus"
+  },
+  "tr_sites_empty": {
+    "en": "None yet.",
+    "id": "Belum ada."
+  },
+  "tr_cache_title": {
+    "en": "Translation cache",
+    "id": "Cache terjemahan"
+  },
+  "tr_cache_desc": {
+    "en": "Translated videos and articles are kept so they cost nothing again. Summaries are saved in Sticky Notes.",
+    "id": "Video dan artikel yang sudah diterjemahkan disimpan supaya tidak memakai biaya lagi. Ringkasan tersimpan di Catatan Tempel."
+  },
+  "tr_cache_clear": {
+    "en": "Clear cache",
+    "id": "Hapus cache"
+  },
+  "tr_cache_extra": {
+    "en": "cache clear delete hapus",
+    "id": "cache hapus",
+    "note": "Search keywords, both languages"
+  }
+}

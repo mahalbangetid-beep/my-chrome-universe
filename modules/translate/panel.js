@@ -3,6 +3,7 @@ import { getModuleStates } from '../../core/modules.js';
 import { loadStyles, offNotice, favTile } from '../../core/panel.js';
 import { errorText } from '../../core/dom.js';
 import { hydrateIcons, ic } from '../../ui/icons.js';
+import { t, applyI18n } from '../../core/i18n.js';
 
 const send = (type, payload = {}) => chrome.runtime.sendMessage({ type, ...payload });
 const usd = (n) => `$${(Number(n) || 0).toFixed(n < 0.1 ? 4 : 2)}`;
@@ -10,10 +11,10 @@ const usd = (n) => `$${(Number(n) || 0).toFixed(n < 0.1 ? 4 : 2)}`;
 const MARKUP = `
   <div class="tr-page" style="--i:0"><span id="tr-fav"></span><div class="grow"><b id="tr-host"></b><span id="tr-spend"></span></div></div>
   <p class="mcu-status tr-info" id="tr-info" role="status" hidden></p>
-  <button class="btn primary block rp" type="button" id="tr-now" style="--i:1"><i data-ic="globe"></i><span>Terjemahkan halaman ini</span></button>
+  <button class="btn primary block rp" type="button" id="tr-now" style="--i:1"><i data-ic="globe"></i><span data-i18n="tr_translate_page">Translate this page</span></button>
   <button class="btn ghost block sm rp" type="button" id="tr-site" style="--i:2"></button>
   <p class="mcu-msg" id="tr-msg" role="alert"></p>
-  <button class="btn ghost block sm rp" type="button" id="tr-settings" style="--i:3"><i data-ic="sliders"></i><span>Atur Terjemah &amp; Ringkas</span></button>
+  <button class="btn ghost block sm rp" type="button" id="tr-settings" style="--i:3"><i data-ic="sliders"></i><span data-i18n="tr_open_settings">Set up Translate &amp; Summarize</span></button>
 `;
 
 async function activeTab() {
@@ -22,11 +23,11 @@ async function activeTab() {
 }
 
 export async function status() {
-  if (!(await getModuleStates()).translate) return 'nonaktif';
+  if (!(await getModuleStates()).translate) return t('tr_status_off');
   const state = await send('tr:getState');
-  if (!state?.ok) return 'aktif';
-  if (!state.hasKey) return 'perlu API key';
-  return state.spendToday >= state.settings.dailyUsd ? 'batas harian tercapai' : 'aktif';
+  if (!state?.ok) return t('tr_status_on');
+  if (!state.hasKey) return t('tr_status_need_key');
+  return state.spendToday >= state.settings.dailyUsd ? t('tr_status_limit') : t('tr_status_on');
 }
 
 export async function render(root) {
@@ -38,6 +39,7 @@ export async function render(root) {
 
   const template = document.createElement('template');
   template.innerHTML = MARKUP;
+  applyI18n(template.content);
   hydrateIcons(template.content);
   root.replaceChildren(template.content);
   const $ = (id) => root.querySelector(`#${id}`);
@@ -49,18 +51,17 @@ export async function render(root) {
 
   const paint = () => {
     const s = state?.settings;
-    $('tr-host').textContent = state?.host || tab?.title || 'Tab ini';
-    $('tr-spend').textContent = s ? `Pemakaian hari ini ${usd(state.spendToday)} dari ${usd(s.dailyUsd)}` : '';
+    $('tr-host').textContent = state?.host || tab?.title || t('tr_this_tab');
+    $('tr-spend').textContent = s ? t('tr_spend_today', usd(state.spendToday), usd(s.dailyUsd)) : '';
     const web = !!state?.host && !state.host.endsWith('youtube.com');
     $('tr-now').disabled = !state?.hasKey || !web;
     $('tr-site').disabled = !web;
-    $('tr-site').innerHTML = state?.siteExcluded
-      ? `${ic('play')}<span>Terjemahkan otomatis di situs ini</span>`
-      : `${ic('pause')}<span>Jangan terjemahkan situs ini</span>`;
-    if (!state?.ok) msg.textContent = errorText(state, 'Gagal membaca pengaturan.');
-    else if (!state.hasKey) info('Isi API key Claude di pengaturan supaya fitur ini bisa dipakai.');
-    else if (state.host.endsWith('youtube.com')) info('Di YouTube, tombol Terjemahkan subtitle dan Ringkas ada di pojok kanan atas video.');
-    else if (!web) info('Hanya halaman situs web (http/https) yang bisa diterjemahkan.');
+    $('tr-site').innerHTML = `${ic(state?.siteExcluded ? 'play' : 'pause')}<span></span>`;
+    $('tr-site').lastElementChild.textContent = t(state?.siteExcluded ? 'tr_auto_site' : 'tr_skip_site');
+    if (!state?.ok) msg.textContent = errorText(state, t('tr_err_read_settings'));
+    else if (!state.hasKey) info(t('tr_info_need_key'));
+    else if (state.host.endsWith('youtube.com')) info(t('tr_info_youtube'));
+    else if (!web) info(t('tr_info_web_only'));
     else info('');
   };
   paint();
@@ -78,7 +79,7 @@ export async function render(root) {
     $('tr-now').disabled = true;
     const r = await send('tr:translatePage', { tabId: tab.id });
     $('tr-now').disabled = false;
-    if (!r?.ok) msg.textContent = errorText(r, 'Gagal menerjemahkan.');
-    else info('Sedang diterjemahkan di halaman.');
+    if (!r?.ok) msg.textContent = errorText(r, t('tr_err_translate_failed'));
+    else info(t('tr_info_translating_page'));
   });
 }

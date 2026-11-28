@@ -1,6 +1,7 @@
 // Pieces of the Jalur gate that need script: the clock on the left door and the recovery code in boxes.
 // Both are harmless under Semesta, which hides the clock's door and shows .code as plain text.
 import { styleHas } from '/ui/appearance.js';
+import { LOCALE } from '../../core/i18n.js';
 
 export function startGateClock() {
   const clock = document.getElementById('clock');
@@ -14,7 +15,7 @@ export function startGateClock() {
       clock.dataset.v = hh + mm;
       clock.innerHTML = `<span style="--i:0">${hh}</span><i>.</i><span style="--i:1">${mm}</span>`;
     }
-    date.textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+    date.textContent = d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
   };
   tick();
   setInterval(tick, 15000);

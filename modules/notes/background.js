@@ -9,6 +9,7 @@ import { isModuleEnabled, onModuleStatesChanged } from '../../core/modules.js';
 import { guardAction, messageAllowed, senderAllowed } from '../../core/gate.js';
 import { registerMenuProvider } from '../../core/menus.js';
 import { APPEARANCE_KEY } from '../../ui/appearance.js';
+import { t } from '../../core/i18n.js';
 
 const SCRIPT_ID = 'nt-notes';
 const SCRIPT_FILES = ['ui/styles.js', 'modules/notes/content.js']; // the registry first: content.js reads its CSS path from it
@@ -110,8 +111,8 @@ async function ensureScript(tabId) {
 }
 
 async function runInTab(tabId, message) {
-  if (!(await ensureScript(tabId))) return { ok: false, error: 'Catatan tidak bisa ditempel di halaman ini.' };
-  return (await tell(tabId, message)) || { ok: false, error: 'Halaman tidak menjawab. Muat ulang halaman lalu coba lagi.' };
+  if (!(await ensureScript(tabId))) return { ok: false, error: t('nt_err_not_here') };
+  return (await tell(tabId, message)) || { ok: false, error: t('nt_err_no_answer') };
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -154,16 +155,16 @@ async function syncContentScript({ injectOpenTabs = false } = {}) {
 
 // ---------- messages ----------
 
-const NOT_HERE = { ok: false, error: 'Catatan tidak bisa ditempel di halaman ini.' };
+const NOT_HERE = { ok: false, error: t('nt_err_not_here') };
 
 // Adds a note to a page from another module (Translate's video summaries). Same rules as nt:save.
 export async function addNote(url, title, text) {
   const key = pageKey(url);
   if (!key) return NOT_HERE;
-  if (!(await isModuleEnabled('notes'))) return { ok: false, error: 'Catatan Tempel sedang nonaktif.' };
+  if (!(await isModuleEnabled('notes'))) return { ok: false, error: t('nt_err_off') };
   const result = await serial(async () => {
     const page = (await readPage(key)) || { url: key, title: '', notes: [] };
-    if (page.notes.length >= LIMITS.notesPerPage) return { ok: false, error: `Batas ${LIMITS.notesPerPage} catatan per halaman tercapai.` };
+    if (page.notes.length >= LIMITS.notesPerPage) return { ok: false, error: t('nt_err_limit', LIMITS.notesPerPage) };
     const { color } = await readSettings();
     const note = cleanNote({ text, x: 24, y: 96, w: 360, h: 320 }, { color });
     page.notes.push(note);
@@ -191,12 +192,12 @@ export const handlers = {
     if (!here) return NOT_HERE;
     // The tab may already show the next page (single-page navigation) when the last typing is flushed.
     const url = typeof forUrl === 'string' && sameOrigin(forUrl, here) ? pageKey(forUrl) || here : here;
-    if (!(await isModuleEnabled('notes'))) return { ok: false, error: 'Catatan Tempel sedang nonaktif.' };
+    if (!(await isModuleEnabled('notes'))) return { ok: false, error: t('nt_err_off') };
     const result = await serial(async () => {
       const page = (await readPage(url)) || { url, title: '', notes: [] };
       const i = page.notes.findIndex((n) => n.id === note?.id);
       if (i < 0 && page.notes.length >= LIMITS.notesPerPage) {
-        return { ok: false, error: `Batas ${LIMITS.notesPerPage} catatan per halaman tercapai.` };
+        return { ok: false, error: t('nt_err_limit', LIMITS.notesPerPage) };
       }
       const { color } = await readSettings();
       const saved = cleanNote(note, { prev: i < 0 ? null : page.notes[i], color });
@@ -213,7 +214,7 @@ export const handlers = {
   async 'nt:delete'({ id }, sender) {
     const url = senderPage(sender);
     if (!url) return NOT_HERE;
-    if (!(await isModuleEnabled('notes'))) return { ok: false, error: 'Catatan Tempel sedang nonaktif.' };
+    if (!(await isModuleEnabled('notes'))) return { ok: false, error: t('nt_err_off') };
     await serial(async () => {
       const page = await readPage(url);
       if (!page) return;
@@ -239,7 +240,7 @@ export const handlers = {
   },
 
   async 'nt:command'({ tabId, command, id }) {
-    if (!(await isModuleEnabled('notes'))) return { ok: false, error: 'Catatan Tempel sedang nonaktif.' };
+    if (!(await isModuleEnabled('notes'))) return { ok: false, error: t('nt_err_off') };
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!pageKey(tab?.url)) return NOT_HERE;
     const messages = {
@@ -248,13 +249,13 @@ export const handlers = {
       toggleIcons: { type: 'nt:toggleIcons' },
       focus: { type: 'nt:focus', id },
     };
-    if (!messages[command]) return { ok: false, error: 'Perintah tidak dikenal.' };
+    if (!messages[command]) return { ok: false, error: t('nt_err_unknown_cmd') };
     return runInTab(tabId, messages[command]);
   },
 
   async 'nt:clearPage'({ url }) {
     const key = pageKey(url);
-    if (!key) return { ok: false, error: 'Alamat halaman tidak valid.' };
+    if (!key) return { ok: false, error: t('nt_err_bad_url') };
     await serial(async () => {
       const page = await readPage(key);
       if (page) await writePage({ ...page, notes: [] });
@@ -282,7 +283,7 @@ export const handlers = {
   // Shows a note on its page: an open tab of that page is brought forward, otherwise one is opened.
   async 'nt:open'({ url, id }) {
     const key = pageKey(url);
-    if (!key) return { ok: false, error: 'Alamat halaman tidak valid.' };
+    if (!key) return { ok: false, error: t('nt_err_bad_url') };
     let tab = (await chrome.tabs.query({})).find((t) => pageKey(t.url) === key);
     if (tab) {
       await chrome.tabs.update(tab.id, { active: true });
@@ -290,17 +291,17 @@ export const handlers = {
     } else {
       tab = await chrome.tabs.create({ url: key, active: true });
     }
-    if (!(await loaded(tab.id))) return { ok: false, error: 'Halaman belum selesai dimuat.' };
+    if (!(await loaded(tab.id))) return { ok: false, error: t('nt_err_not_loaded') };
     return runInTab(tab.id, { type: 'nt:focus', id });
   },
 
   async 'nt:deleteNote'({ url, id }) {
     const key = pageKey(url);
-    if (!key) return { ok: false, error: 'Alamat halaman tidak valid.' };
+    if (!key) return { ok: false, error: t('nt_err_bad_url') };
     const result = await serial(async () => {
       const page = await readPage(key);
       const note = page?.notes.find((n) => n.id === id);
-      if (!note) return { ok: false, error: 'Catatan tidak ditemukan.' };
+      if (!note) return { ok: false, error: t('nt_err_not_found') };
       await writePage({ ...page, notes: page.notes.filter((n) => n.id !== id) });
       return { ok: true, note, title: page.title };
     });
@@ -311,10 +312,10 @@ export const handlers = {
   // Undo of nt:deleteNote: the note comes back with its id and times.
   async 'nt:restoreNote'({ url, title, note }) {
     const key = pageKey(url);
-    if (!key || !note || typeof note !== 'object') return { ok: false, error: 'Permintaan tidak valid.' };
+    if (!key || !note || typeof note !== 'object') return { ok: false, error: t('nt_err_bad_request') };
     const result = await serial(async () => {
       const page = (await readPage(key)) || { url: key, title: cleanTitle(title), notes: [] };
-      if (page.notes.length >= LIMITS.notesPerPage) return { ok: false, error: `Batas ${LIMITS.notesPerPage} catatan per halaman tercapai.` };
+      if (page.notes.length >= LIMITS.notesPerPage) return { ok: false, error: t('nt_err_limit', LIMITS.notesPerPage) };
       const restored = cleanNote(note, { now: Number(note.updated) || Date.now() });
       page.notes = [...page.notes.filter((n) => n.id !== restored.id), restored];
       await writePage(page);
@@ -329,7 +330,7 @@ export const handlers = {
   },
 
   async 'nt:saveSettings'({ patch }) {
-    if (!patch || typeof patch !== 'object') return { ok: false, error: 'Permintaan tidak valid.' };
+    if (!patch || typeof patch !== 'object') return { ok: false, error: t('nt_err_bad_request') };
     const settings = await serial(async () => {
       const current = await readSettings();
       // Apply only the keys whose new value is valid.
@@ -349,7 +350,7 @@ export const handlers = {
   },
 
   async 'nt:import'({ backup, mode }) {
-    if (!['merge', 'replace'].includes(mode)) return { ok: false, error: 'Permintaan tidak valid.' };
+    if (!['merge', 'replace'].includes(mode)) return { ok: false, error: t('nt_err_bad_request') };
     let parsed;
     try {
       parsed = parseBackup(backup);
@@ -397,7 +398,7 @@ async function mayAct() {
 }
 
 registerMenuProvider('notes', async () => [
-  { id: MENU_ID, title: 'Tempel catatan di sini', contexts: ['page', 'selection'], documentUrlPatterns: WEB_MATCHES },
+  { id: MENU_ID, title: t('nt_menu_new'), contexts: ['page', 'selection'], documentUrlPatterns: WEB_MATCHES },
 ]);
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {

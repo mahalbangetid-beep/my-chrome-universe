@@ -2,10 +2,10 @@
 // that form the title, tagline, progress bar and "Lewati". Styles live in components.css (.welcome).
 import { hydrateIcons } from './icons.js';
 import { motionLevel, wait } from './motion.js';
+import { t } from '../core/i18n.js';
 
 const EYEBROW = 'Welcome to';
 const TITLE = ['My', 'Chrome', 'Universe'];
-const TAG = 'Ruang browsing pribadimu. Terkunci rapat, tab tertata, bebas iklan.';
 
 function build(container) {
   container.replaceChildren();
@@ -36,12 +36,12 @@ function build(container) {
   });
   const tag = document.createElement('p');
   tag.className = 'w-tag';
-  tag.textContent = TAG;
+  tag.textContent = t('ui_welcome_tag');
   center.append(eyebrow, title, tag);
 
   const foot = document.createElement('div');
   foot.className = 'w-foot';
-  foot.innerHTML = '<div class="w-progress"><i></i></div><button class="w-skip" type="button">Lewati <i data-ic="arrowRight"></i></button>';
+  foot.innerHTML = `<div class="w-progress"><i></i></div><button class="w-skip" type="button">${t('ui_welcome_skip')} <i data-ic="arrowRight"></i></button>`;
   hydrateIcons(foot);
 
   container.append(flash, ring, center, foot);

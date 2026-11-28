@@ -37,7 +37,8 @@ globalThis.MCU_STYLES = {
       lock: ['enabled', 'locknow', 'idle', 'screen', 'change', 'recovery', 'incognito'],
     },
     themeAction: true, // the theme button shows the theme a click switches to
-    paletteOrder: ['Buat koleksi baru', 'Buat ruang baru', 'Simpan sesi', 'Hapus tab duplikat', 'Lipat semua koleksi', 'Bentangkan semua koleksi', 'Tampilkan tab terbuka', 'Lihat semua catatan', 'Kunci browser', 'Ganti tema', 'Buka pengaturan', 'Tunjukkan kerangka', 'Ekspor data', 'Impor data', 'Impor bookmark', 'Pintasan keyboard'], // palette rows, by label start (DOM order; others follow in their own order)
+    // Palette rows, by label start (DOM order; others follow in their own order). Matched against the Indonesian sort label of each command id (dashboard/palette.js SORT_LABEL).
+    paletteOrder: ['Buat koleksi baru', 'Buat ruang baru', 'Simpan sesi', 'Hapus tab duplikat', 'Lipat semua koleksi', 'Bentangkan semua koleksi', 'Tampilkan tab terbuka', 'Lihat semua catatan', 'Kunci browser', 'Ganti tema', 'Buka pengaturan', 'Tunjukkan kerangka', 'Ekspor data', 'Impor data', 'Impor bookmark', 'Pintasan keyboard'], // i18n-ok: label starts that match the Indonesian palette rows
     strip: true, // Tab Manager: spaces as a strip under the title, open tabs as a tray at the bottom (DOM order follows, see dashboard/layout.js)
     bar: true, // Settings: top bar with the search, section index under the title
     tools: true, // Screenshot editor: tools in the header, options in a bar under the image (DOM order follows, see modules/shot/layout.js)

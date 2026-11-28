@@ -2,19 +2,20 @@
 import { h } from '../common.js';
 import { icon } from '../../../ui/icons.js';
 import { toast } from '../../../ui/motion.js';
+import { t } from '../../../core/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
 // Shows the reply's error, or `success` (text or fn(result)) when the operation worked.
 export async function act(promise, success, successIcon = 'check') {
   const result = await promise;
-  if (!result?.ok) toast(result?.error || 'Terjadi kesalahan', { icon: 'info' });
+  if (!result?.ok) toast(result?.error || t('tm_error_generic'), { icon: 'info' });
   else if (success) toast(typeof success === 'function' ? success(result) : success, { icon: successIcon });
   return result;
 }
 
 // Resolves to an object of field values, or null when cancelled.
-export function openDialog({ title, message, fields = [], submitLabel = 'Simpan', danger = false }) {
+export function openDialog({ title, message, fields = [], submitLabel = t('tm_save'), danger = false }) {
   const dialog = $('dialog');
   const form = $('dialog-form');
   return new Promise((resolve) => {
@@ -27,7 +28,7 @@ export function openDialog({ title, message, fields = [], submitLabel = 'Simpan'
           ? h('select', { class: 'input', id: `f-${f.name}`, name: f.name }, f.options.map((o) => h('option', { value: o.value, selected: o.value === f.value }, o.label)))
           : h('input', { class: 'input', id: `f-${f.name}`, name: f.name, type: f.type || 'text', value: f.value ?? '', required: f.required, autocomplete: 'off' }))),
       h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'btn ghost sm rp', onclick: () => dialog.close('cancel') }, 'Batal'),
+        h('button', { type: 'button', class: 'btn ghost sm rp', onclick: () => dialog.close('cancel') }, t('tm_cancel')),
         h('button', { type: 'submit', value: 'ok', class: `btn sm rp ${danger ? 'danger' : 'primary'}` }, submitLabel)),
     ].filter(Boolean));
     dialog.returnValue = '';
@@ -48,23 +49,23 @@ export async function askText(title, label, value = '') {
 // Asks how a picked backup file is imported; resolves to 'merge', 'replace' or null (cancelled).
 export async function askImportMode(fileName) {
   const choice = await openDialog({
-    title: 'Impor data',
-    message: `File: ${fileName}`,
+    title: t('tm_import_data'),
+    message: t('tm_file_name', fileName),
     fields: [{
       name: 'mode',
-      label: 'Cara impor',
+      label: t('tm_import_how'),
       value: 'merge',
       options: [
-        { value: 'merge', label: 'Tambahkan ke data yang ada' },
-        { value: 'replace', label: 'Ganti semua data yang ada' },
+        { value: 'merge', label: t('tm_import_merge') },
+        { value: 'replace', label: t('tm_import_replace') },
       ],
     }],
-    submitLabel: 'Impor',
+    submitLabel: t('tm_import'),
   });
   return choice?.mode || null;
 }
 
-export async function confirmDanger(title, message, submitLabel = 'Hapus') {
+export async function confirmDanger(title, message, submitLabel = t('tm_delete')) {
   return (await openDialog({ title, message, submitLabel, danger: true })) !== null;
 }
 

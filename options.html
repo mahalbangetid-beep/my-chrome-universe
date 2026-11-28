@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-sheets="tokens components options">
+<html lang="en" data-sheets="tokens components options">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pengaturan - My Chrome Universe</title>
+  <title data-i18n="opt_title">Settings - My Chrome Universe</title>
   <link rel="icon" href="icons/icon32.png">
   <script src="ui/styles.js"></script>
   <script src="ui/boot.js"></script>
@@ -15,18 +15,18 @@
 
   <!-- Hidden until the lock gate is open and every section has rendered. -->
   <div class="st" id="st">
-    <nav class="st-nav" data-in style="--in:from-left" aria-label="Bagian pengaturan">
-      <div class="st-brand"><svg class="logo" viewBox="0 0 40 40" data-logo></svg><b>Pengaturan<small>My Chrome Universe</small></b></div>
+    <nav class="st-nav" data-in style="--in:from-left" aria-label="Settings sections" data-i18n-aria="opt_nav_aria">
+      <div class="st-brand"><svg class="logo" viewBox="0 0 40 40" data-logo></svg><b><span data-i18n="opt_settings">Settings</span><small>My Chrome Universe</small></b></div>
       <div class="st-links" id="st-links"><span class="st-ind" id="st-ind"></span></div>
-      <button class="btn ghost sm rp st-back" type="button" id="st-back"><i data-ic="arrowLeft"></i>Kembali ke Tab Manager</button>
+      <button class="btn ghost sm rp st-back" type="button" id="st-back"><i data-ic="arrowLeft"></i><span data-i18n="opt_back_tabs">Back to Tab Manager</span></button>
     </nav>
     <main class="st-main" id="st-main">
       <div class="st-top" id="st-top" data-in style="--in:from-top;--base:100ms">
-        <div><h1>Pengaturan</h1><p>Semua modul diatur di satu tempat. Perubahan langsung tersimpan.</p></div>
-        <div class="st-search"><i data-ic="search"></i><input class="input" id="st-q" type="search" placeholder="Cari pengaturan, mis. password, YouTube, animasi" aria-label="Cari pengaturan" autocomplete="off"></div>
-        <span class="saved" id="saved" role="status"><i data-ic="check"></i><span id="saved-text">Tersimpan</span></span>
+        <div><h1 data-i18n="opt_settings">Settings</h1><p data-i18n="opt_intro">All modules are managed in one place. Changes are saved right away.</p></div>
+        <div class="st-search"><i data-ic="search"></i><input class="input" id="st-q" type="search" placeholder="Search settings, e.g. password, YouTube, motion" aria-label="Search settings" data-i18n-placeholder="opt_search_ph" data-i18n-aria="opt_search_aria" autocomplete="off"></div>
+        <span class="saved" id="saved" role="status"><i data-ic="check"></i><span id="saved-text" data-i18n="opt_saved">Saved</span></span>
       </div>
-      <nav class="st-idx" id="st-idx" aria-label="Bagian pengaturan" hidden></nav>
+      <nav class="st-idx" id="st-idx" aria-label="Settings sections" data-i18n-aria="opt_nav_aria" hidden></nav>
       <div class="st-body" id="st-body"></div>
     </main>
   </div>

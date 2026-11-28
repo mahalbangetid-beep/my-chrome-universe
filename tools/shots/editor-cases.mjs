@@ -3,7 +3,7 @@
 // `mockClick` reach the state (the tool chosen); `liveId` opens a shot that is not stored (the empty page), `mockHash` is the mockup's state. The mockup's colour set and Crop shortcut are not part of the design (owner).
 export const EDITOR_CASES = {
   'shot-editor': { live: '#ed-rail .ed-tool', mock: '.tools .tl' },
-  'shot-editor-select': { liveClick: '#ed-rail .ed-tool[aria-label^="Pilih"]', mockClick: '.tools [data-tool="select"]', live: '#ed-copy', mock: '#copy' },
+  'shot-editor-select': { liveClick: '#ed-rail .ed-tool[aria-label$="(V)"]', mockClick: '.tools [data-tool="select"]', live: '#ed-copy', mock: '#copy' },
   'shot-editor-empty': { liveId: 'sudah-hilang', mockHash: 'empty', live: '#ed-close', mock: '#v-empty .btn' },
-  'shot-editor-crop': { liveClick: '#ed-rail .ed-tool[aria-label^="Potong"]', mockClick: '.tools [data-tool="crop"]', live: '#ed-dl', mock: '#dl' },
+  'shot-editor-crop': { liveClick: '#ed-rail .ed-tool[aria-label$="(C)"]', mockClick: '.tools [data-tool="crop"]', live: '#ed-dl', mock: '#dl' },
 };

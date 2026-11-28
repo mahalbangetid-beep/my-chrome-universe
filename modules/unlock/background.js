@@ -3,6 +3,7 @@
 import { SETTINGS_KEY, DEFAULT_OFF, cleanSettings, excludeMatches, isOff, toggleSite } from './store.js';
 import { isModuleEnabled, onModuleStatesChanged } from '../../core/modules.js';
 import { messageAllowed, senderAllowed } from '../../core/gate.js';
+import { t } from '../../core/i18n.js';
 
 const ID = 'un-main';
 const readSettings = async () => cleanSettings((await chrome.storage.local.get(SETTINGS_KEY))[SETTINGS_KEY]);
@@ -44,7 +45,7 @@ export const handlers = {
     return { ok: true, settings, host, off: !!host && isOff(settings.offSites, host) };
   },
   async 'un:toggleSite'({ host }) {
-    if (!cleanSettings({ offSites: [host] }).offSites.length) return { ok: false, error: 'Situs tidak valid.' };
+    if (!cleanSettings({ offSites: [host] }).offSites.length) return { ok: false, error: t('un_err_bad_site') };
     const { offSites } = await readSettings();
     // A site covered by a listed parent domain is switched back on by removing that parent entry.
     const parent = offSites.find((s) => host === s || host.endsWith(`.${s}`));

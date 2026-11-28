@@ -2,6 +2,24 @@
 import assert from 'node:assert/strict';
 import * as s from './store.js';
 
+// Target language: follows the browser's language, a valid stored choice always wins.
+assert.equal(s.defaultLang('id'), 'id');
+assert.equal(s.defaultLang('en-US'), 'en');
+assert.equal(s.defaultLang('pt-BR'), 'en');
+assert.equal(s.defaultLang('zh-CN'), 'zh');
+assert.equal(s.defaultLang('ms'), 'ms');
+assert.equal(s.defaultLang(undefined), 'en');
+assert.equal(s.cleanSettings({}, 'ja').lang, 'ja');
+assert.equal(s.cleanSettings({ lang: 'id' }, 'en').lang, 'id');
+assert.equal(s.cleanSettings({ lang: 'bad lang' }, 'fr').lang, 'fr');
+assert.equal(s.cleanSettings({}).lang, 'en');
+// Saving another setting must not freeze the browser-derived language into storage.
+assert.equal('lang' in s.settingsToStore({}, { subtitles: false }, 'en'), false);
+assert.equal(s.settingsToStore({}, { lang: 'ja' }, 'en').lang, 'ja');
+assert.equal(s.settingsToStore({ lang: 'id' }, { subtitles: false }, 'en').lang, 'id');
+assert.equal(s.settingsToStore({ lang: 'bad lang' }, { articles: false }, 'en').lang, undefined);
+assert.equal(s.settingsToStore({}, { subtitles: false }, 'en').subtitles, false);
+
 const tr = (lc, kind) => ({ languageCode: lc, kind, baseUrl: 'x' });
 assert.equal(s.pickTrack([tr('en', 'asr'), tr('en')], 'id').kind, undefined); // manual wins
 assert.equal(s.pickTrack([tr('ar'), tr('en', 'asr')], 'id').languageCode, 'en'); // original language from asr
@@ -57,7 +75,7 @@ assert.equal(s.parseMarked('<3>a</3>', 1), null);
 const { index, evict } = s.touchIndex({ a: 1, b: 2 }, 'c', 3, 2);
 assert.deepEqual(evict, ['a']);
 assert.deepEqual(Object.keys(index).sort(), ['b', 'c']);
-assert.equal(s.cleanSettings({ lang: '<x>', dailyUsd: 999 }).lang, 'id');
+assert.equal(s.cleanSettings({ lang: '<x>', dailyUsd: 999 }).lang, 'en'); // no stored language: the fallback (default 'en')
 assert.equal(s.cleanSettings({ dailyUsd: 999 }).dailyUsd, 50);
 assert.equal(s.cleanSettings(null).subtitles, true);
 assert.deepEqual(s.cleanSettings({ excludedSites: ['A.com', 'a.com', 5] }).excludedSites, ['a.com']);
@@ -80,4 +98,12 @@ for (const name of ['pickTrack', 'parseJson3']) {
 }
 assert.ok(body(src('./store.js'), 'parseMarked'));
 assert.equal(body(src('./article.js'), 'parseMarked'), body(src('./store.js'), 'parseMarked'), 'article.js parseMarked drifted from store.js');
+// Content scripts carry copies of the target-language default too.
+const langList = (text) => /const TARGET_LANGS = .*;/.exec(text)?.[0];
+assert.ok(langList(src('./store.js')));
+for (const f of ['./article.js', './yt-content.js']) {
+  assert.equal(langList(src(f)), langList(src('./store.js')).replace(/^export /, ''), `${f} TARGET_LANGS drifted from store.js`);
+  assert.ok(body(src(f), 'defaultLang'), `${f} defaultLang missing`);
+  assert.equal(body(src(f), 'defaultLang'), body(src('./store.js'), 'defaultLang'), `${f} defaultLang drifted from store.js`);
+}
 console.log('copies ok');

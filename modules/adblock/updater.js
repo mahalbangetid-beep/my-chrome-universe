@@ -8,6 +8,8 @@
 // Everything downloaded is data, verified against the SHA-256 in index.json and
 // validated so that a feed can only ever block or allow requests and hide elements.
 
+import { t } from '../../core/i18n.js';
+
 const STATE_KEY = 'ab:feed';
 export const FEED_STATE_KEY = STATE_KEY;
 const cosmeticKey = (id) => `ab:feed:cosmetic:${id}`;
@@ -77,16 +79,16 @@ async function sha256(text) {
 const isStringArray = (v) => Array.isArray(v) && v.every((s) => typeof s === 'string');
 
 export function validateRules(rules) {
-  if (!Array.isArray(rules)) throw new Error('rules bukan array');
+  if (!Array.isArray(rules)) throw new Error(t('ab_up_not_array'));
   for (const r of rules) {
-    if (!Number.isInteger(r?.id) || r.id < 1) throw new Error('id aturan tidak valid');
-    if (!Number.isInteger(r.priority) || r.priority < 1 || r.priority > 10) throw new Error(`prioritas aturan ${r.id} tidak valid`);
-    if (!ALLOWED_ACTIONS.has(r.action?.type) || Object.keys(r.action).length !== 1) throw new Error(`aksi aturan ${r.id} tidak diizinkan`);
-    if (!r.condition || typeof r.condition !== 'object') throw new Error(`kondisi aturan ${r.id} tidak valid`);
+    if (!Number.isInteger(r?.id) || r.id < 1) throw new Error(t('ab_up_rule_id'));
+    if (!Number.isInteger(r.priority) || r.priority < 1 || r.priority > 10) throw new Error(t('ab_up_rule_priority', r.id));
+    if (!ALLOWED_ACTIONS.has(r.action?.type) || Object.keys(r.action).length !== 1) throw new Error(t('ab_up_rule_action', r.id));
+    if (!r.condition || typeof r.condition !== 'object') throw new Error(t('ab_up_rule_condition', r.id));
     for (const [k, v] of Object.entries(r.condition)) {
-      if (!ALLOWED_CONDITION_KEYS.has(k)) throw new Error(`kondisi ${k} tidak diizinkan`);
+      if (!ALLOWED_CONDITION_KEYS.has(k)) throw new Error(t('ab_up_cond_forbidden', k));
       if (k.endsWith('Domains') || k.endsWith('Types') || k.endsWith('Methods')) {
-        if (!isStringArray(v)) throw new Error(`kondisi ${k} tidak valid`);
+        if (!isStringArray(v)) throw new Error(t('ab_up_cond_invalid', k));
       }
     }
   }
@@ -94,12 +96,12 @@ export function validateRules(rules) {
 
 export function validateCosmetic(c) {
   const selectorsOk = (list) => isStringArray(list) && list.every((s) => !/[{}]/.test(s));
-  if (!c || !selectorsOk(c.generic) || !selectorsOk(c.globalExceptions || [])) throw new Error('data elemen tidak valid');
+  if (!c || !selectorsOk(c.generic) || !selectorsOk(c.globalExceptions || [])) throw new Error(t('ab_up_cosmetic'));
   for (const map of [c.specific, c.exceptions]) {
-    if (!map || typeof map !== 'object') throw new Error('data elemen tidak valid');
-    for (const list of Object.values(map)) if (!selectorsOk(list)) throw new Error('selector tidak valid');
+    if (!map || typeof map !== 'object') throw new Error(t('ab_up_cosmetic'));
+    for (const list of Object.values(map)) if (!selectorsOk(list)) throw new Error(t('ab_up_selector'));
   }
-  for (const k of ['noCosmetic', 'noGeneric', 'noSpecific']) if (c[k] && !isStringArray(c[k])) throw new Error('data elemen tidak valid');
+  for (const k of ['noCosmetic', 'noGeneric', 'noSpecific']) if (c[k] && !isStringArray(c[k])) throw new Error(t('ab_up_cosmetic'));
 }
 
 // ---------- Fetching ----------
@@ -112,7 +114,7 @@ async function fetchText(url) {
 
 async function fetchVerified(base, file) {
   const text = await fetchText(new URL(file.path, base).href);
-  if ((await sha256(text)) !== file.sha256) throw new Error(`checksum ${file.path} tidak cocok`);
+  if ((await sha256(text)) !== file.sha256) throw new Error(t('ab_up_checksum', file.path));
   return JSON.parse(text);
 }
 
@@ -135,7 +137,7 @@ export async function checkForUpdates({ feedUrl, bundle, enabled, userRules = 0,
   try {
     const index = JSON.parse(await fetchText(new URL('index.json', feedUrl).href));
     if (index.schema !== 1 || !/^\d{12}$/.test(index.version) || !Array.isArray(index.categories)) {
-      throw new Error('format feed tidak dikenal');
+      throw new Error(t('ab_up_feed_format'));
     }
 
     // The bundled rulesets are already at least this new: nothing to add.
@@ -178,7 +180,7 @@ export async function checkForUpdates({ feedUrl, bundle, enabled, userRules = 0,
       // rules (still update element hiding) until the extension itself is updated.
       let networkSkipped = false;
       if (added.length > addedBudget || disabled.length > disabledBudget) {
-        warnings.push(`${remote.title}: perubahan terlalu besar (${added.length} aturan baru, ${disabled.length} dihapus); perbarui extension`);
+        warnings.push(t('ab_up_too_big', remote.title, added.length, disabled.length));
         added = [];
         disabled = [];
         networkSkipped = true;

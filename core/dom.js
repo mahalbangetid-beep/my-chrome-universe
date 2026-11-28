@@ -1,4 +1,5 @@
 // Tiny DOM helpers shared by the extension pages (popup, panels, settings, dashboard).
+import { t } from './i18n.js';
 
 // Minimal DOM builder: h('div', { class: 'x', onclick }, child, 'text').
 export function h(tag, props = {}, ...children) {
@@ -19,6 +20,6 @@ export function h(tag, props = {}, ...children) {
 }
 
 // User-facing text for a failed message reply.
-export const errorText = (result, fallback = 'Gagal menyimpan') => (result?.error === 'locked'
-  ? 'Browser sedang terkunci.'
+export const errorText = (result, fallback = t('core_err_save_failed')) => (result?.error === 'locked'
+  ? t('core_err_locked')
   : result?.error || fallback);

@@ -1,0 +1,3700 @@
+{
+  "ab_about_desc": {
+    "message": "A local ad blocker that works like Adblock Plus: filter lists are compiled into Chrome declarativeNetRequest rules, and element hiding uses CSS. There are no \"Acceptable Ads\", no account, and no data is sent anywhere."
+  },
+  "ab_about_title": {
+    "message": "How it works and filter sources"
+  },
+  "ab_add": {
+    "message": "Add"
+  },
+  "ab_allow_aria": {
+    "message": "Allowed domain"
+  },
+  "ab_allow_desc": {
+    "message": "Ads aren't blocked on these sites (subdomains included). Useful for bank or shop sites that break when ads are blocked."
+  },
+  "ab_allow_empty": {
+    "message": "No allowed sites yet."
+  },
+  "ab_allow_placeholder": {
+    "message": "e.g. example.com"
+  },
+  "ab_allow_title": {
+    "message": "Allowed sites"
+  },
+  "ab_auto_update": {
+    "message": "Update filters automatically every day"
+  },
+  "ab_badge_desc": {
+    "message": "A small number on the toolbar icon for the active tab."
+  },
+  "ab_badge_title": {
+    "message": "Blocked-ads count on the icon"
+  },
+  "ab_behaviour": {
+    "message": "Behavior"
+  },
+  "ab_built": {
+    "message": "Bundled filter lists compiled $p1$ (feed $p2$). Update by running filter-bot/bot.mjs --update-extension, then reload the extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_custom_desc": {
+    "message": "One filter per line, Adblock Plus syntax. Filters from \"Block element\" are saved here too. Filters that can't be translated exactly are skipped and counted."
+  },
+  "ab_custom_placeholder": {
+    "message": "||ads.example.com^\nexample.com##.ad-banner\n@@||good-site.com^$$document"
+  },
+  "ab_custom_title": {
+    "message": "My filters"
+  },
+  "ab_err_domain": {
+    "message": "Invalid domain"
+  },
+  "ab_err_filter": {
+    "message": "Invalid filter"
+  },
+  "ab_err_filter_unsupported": {
+    "message": "Unsupported filter"
+  },
+  "ab_err_off": {
+    "message": "Blocking is currently off."
+  },
+  "ab_err_quota": {
+    "message": "Rules from the filter update were skipped: rule quota is full"
+  },
+  "ab_err_read": {
+    "message": "Ad Blocker settings could not be read"
+  },
+  "ab_err_url": {
+    "message": "Invalid URL"
+  },
+  "ab_err_url_scheme": {
+    "message": "URL must be http(s)"
+  },
+  "ab_exceptions": {
+    "message": "Exceptions"
+  },
+  "ab_help_allow": {
+    "message": "allow the whole site"
+  },
+  "ab_help_domain": {
+    "message": "block every request to that domain"
+  },
+  "ab_help_ex_ads": {
+    "message": "/ads/*.gif"
+  },
+  "ab_help_ex_all": {
+    "message": "##.class"
+  },
+  "ab_help_ex_allow": {
+    "message": "@@||site.com^$$document"
+  },
+  "ab_help_ex_site": {
+    "message": "site.com##.class"
+  },
+  "ab_help_hide_all": {
+    "message": "hide it on all sites"
+  },
+  "ab_help_hide_site": {
+    "message": "hide the element on that site"
+  },
+  "ab_help_third": {
+    "message": "third-party scripts only"
+  },
+  "ab_help_url": {
+    "message": "block matching URLs"
+  },
+  "ab_hero_allowed": {
+    "message": "Ads allowed on this site"
+  },
+  "ab_hero_blocked_page": {
+    "message": "Ads blocked on this page"
+  },
+  "ab_hero_paused": {
+    "message": "Blocking paused on all sites"
+  },
+  "ab_license": {
+    "message": "license $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_limit": {
+    "message": "Chrome's safe limit: $p1$ rules",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_limit_over": {
+    "message": "over Chrome's safe limit of $p1$ rules",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_ads_desc": {
+    "message": "Ads across the web (combined EasyList, uBlock Origin, AdGuard, and Adblock Plus/AdBlock lists)"
+  },
+  "ab_list_ads_title": {
+    "message": "Ads"
+  },
+  "ab_list_annoyances_desc": {
+    "message": "Cookie pop-ups, social media widgets, notification prompts, and other annoyances"
+  },
+  "ab_list_annoyances_title": {
+    "message": "Annoyances"
+  },
+  "ab_list_indonesia_desc": {
+    "message": "Ads on Indonesian-language sites (ABPindo + AdBlockID)"
+  },
+  "ab_list_indonesia_title": {
+    "message": "Indonesia"
+  },
+  "ab_list_meta_cosmetic": {
+    "message": "$p1$ element filters",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_network": {
+    "message": "$p1$ network filters",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_sources": {
+    "message": "Sources: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_version": {
+    "message": "version $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_privacy_desc": {
+    "message": "Trackers and analytics (EasyPrivacy, uBlock Privacy, AdGuard Tracking Protection)"
+  },
+  "ab_list_privacy_title": {
+    "message": "Privacy"
+  },
+  "ab_list_rules_title": {
+    "message": "rules"
+  },
+  "ab_list_security_desc": {
+    "message": "Malicious sites, scams, and crypto miners"
+  },
+  "ab_list_security_title": {
+    "message": "Security"
+  },
+  "ab_lists_title": {
+    "message": "Filter lists"
+  },
+  "ab_menu_block": {
+    "message": "Block element…"
+  },
+  "ab_menu_desc": {
+    "message": "Hide elements on a page from the right-click menu."
+  },
+  "ab_menu_title": {
+    "message": "\"Block element…\" right-click menu"
+  },
+  "ab_over_toast": {
+    "message": "Over the safe limit of $p1$ rules. Chrome may not load some of them.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_panel_lists": {
+    "message": "Manage filter lists"
+  },
+  "ab_panel_on_page": {
+    "message": "on this page"
+  },
+  "ab_panel_pick": {
+    "message": "Block an element on this page"
+  },
+  "ab_panel_rules": {
+    "message": "Active rules"
+  },
+  "ab_panel_site_toggle": {
+    "message": "Block ads on this site"
+  },
+  "ab_panel_total": {
+    "message": "Total blocked"
+  },
+  "ab_panel_unsupported": {
+    "message": "Blocking doesn't apply to this page."
+  },
+  "ab_pause_all": {
+    "message": "Pause on all sites"
+  },
+  "ab_pause_resume": {
+    "message": "Resume blocking"
+  },
+  "ab_picker_open_failed": {
+    "message": "Can't open the element picker on this page"
+  },
+  "ab_pk_block": {
+    "message": "Block"
+  },
+  "ab_pk_cancel": {
+    "message": "Cancel"
+  },
+  "ab_pk_hint": {
+    "message": "Point at an ad or element you want to hide, then click. Press Esc to cancel."
+  },
+  "ab_pk_hint2": {
+    "message": "Drag \"Scope\" to pick a larger wrapping element, or edit the selector."
+  },
+  "ab_pk_invalid": {
+    "message": "Invalid selector"
+  },
+  "ab_pk_matches_one": {
+    "message": "$p1$ element matches",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_pk_matches_other": {
+    "message": "$p1$ elements match",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_pk_preview": {
+    "message": "Preview"
+  },
+  "ab_pk_save_failed": {
+    "message": "Couldn't save the filter"
+  },
+  "ab_pk_scope": {
+    "message": "Scope"
+  },
+  "ab_pk_selector_aria": {
+    "message": "Element selector"
+  },
+  "ab_pk_title": {
+    "message": "Block element"
+  },
+  "ab_pk_unpreview": {
+    "message": "Cancel preview"
+  },
+  "ab_remove": {
+    "message": "Remove"
+  },
+  "ab_remove_aria": {
+    "message": "Remove $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_rules_active": {
+    "message": "active rules"
+  },
+  "ab_save_filters": {
+    "message": "Save filters"
+  },
+  "ab_saved": {
+    "message": "Saved. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_set_desc": {
+    "message": "Filter lists, exceptions, and your own filters."
+  },
+  "ab_set_sub": {
+    "message": "Filters, allowed sites"
+  },
+  "ab_state_blocked_site": {
+    "message": "Ads blocked on this site"
+  },
+  "ab_state_disabled": {
+    "message": "Ad Blocker is off"
+  },
+  "ab_state_paused": {
+    "message": "Paused on all sites"
+  },
+  "ab_stats": {
+    "message": "$p1$ network filters and $p2$ element filters active.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_stats_failed_one": {
+    "message": "$p1$ rule rejected by Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_stats_failed_other": {
+    "message": "$p1$ rules rejected by Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_stats_skipped": {
+    "message": "Skipped: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_status_active": {
+    "message": "active"
+  },
+  "ab_status_active_n": {
+    "message": "active · $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_status_off": {
+    "message": "off"
+  },
+  "ab_status_paused": {
+    "message": "paused"
+  },
+  "ab_toast_allowed": {
+    "message": "$p1$ added to allowed sites",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_toast_resumed": {
+    "message": "Blocking resumed"
+  },
+  "ab_toast_unblocked": {
+    "message": "Blocking is back on at $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_total_blocked": {
+    "message": "$p1$ requests blocked since install",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_checksum": {
+    "message": "checksum of $p1$ does not match",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cond_forbidden": {
+    "message": "condition $p1$ is not allowed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cond_invalid": {
+    "message": "invalid condition $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cosmetic": {
+    "message": "invalid element data"
+  },
+  "ab_up_feed_format": {
+    "message": "unknown feed format"
+  },
+  "ab_up_not_array": {
+    "message": "rules is not an array"
+  },
+  "ab_up_rule_action": {
+    "message": "action of rule $p1$ is not allowed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_rule_condition": {
+    "message": "invalid condition in rule $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_rule_id": {
+    "message": "invalid rule id"
+  },
+  "ab_up_rule_priority": {
+    "message": "invalid priority for rule $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_selector": {
+    "message": "invalid selector"
+  },
+  "ab_up_too_big": {
+    "message": "$p1$: change is too large ($p2$ new rules, $p3$ removed); update the extension",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ab_upd_current": {
+    "message": "bundled filters are already the latest"
+  },
+  "ab_upd_done": {
+    "message": "Filter lists are up to date"
+  },
+  "ab_upd_fail": {
+    "message": "Update failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_fail_feed": {
+    "message": "the feed could not be fetched"
+  },
+  "ab_upd_failed": {
+    "message": "failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_none": {
+    "message": "(none)"
+  },
+  "ab_upd_note": {
+    "message": "note: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_source": {
+    "message": "Source: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_status": {
+    "message": "Filter version $p1$ · checked $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_upd_updated": {
+    "message": "updated $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_update_now": {
+    "message": "Update now"
+  },
+  "ab_updating": {
+    "message": "Updating…"
+  },
+  "ab_yt_desc": {
+    "message": "Removes the ad schedule from the player data, and skips ads that still show up."
+  },
+  "ab_yt_title": {
+    "message": "Block YouTube video ads"
+  },
+  "cmd_lock_browser": {
+    "message": "Lock the browser now"
+  },
+  "cmd_new_note": {
+    "message": "New sticky note on this page"
+  },
+  "cmd_save_session": {
+    "message": "Save every tab in this window as a collection"
+  },
+  "cmd_save_tab": {
+    "message": "Save the active tab to the \"Saved\" collection"
+  },
+  "cmd_screenshot_area": {
+    "message": "Screenshot area"
+  },
+  "core_err_bad_request": {
+    "message": "Invalid request."
+  },
+  "core_err_lock_use": {
+    "message": "Use the Browser Lock settings"
+  },
+  "core_err_locked": {
+    "message": "The browser is locked."
+  },
+  "core_err_save_failed": {
+    "message": "Couldn't save"
+  },
+  "core_err_style_na": {
+    "message": "This setting does not apply to the active style."
+  },
+  "core_err_unknown_module": {
+    "message": "Unknown module"
+  },
+  "core_guard_locked_popup": {
+    "message": "Open the lock screen and enter your password to continue."
+  },
+  "core_guard_locked_tab": {
+    "message": "Enter your password on the lock screen to continue."
+  },
+  "core_guard_locked_title": {
+    "message": "Browser locked."
+  },
+  "core_guard_open_lock": {
+    "message": "Open lock screen"
+  },
+  "core_guard_setup_btn": {
+    "message": "Create password"
+  },
+  "core_guard_setup_text": {
+    "message": "Browser Lock needs a password before the other modules can be used."
+  },
+  "core_guard_setup_title": {
+    "message": "Create a password first."
+  },
+  "core_mod_notes": {
+    "message": "Sticky Notes"
+  },
+  "core_mod_off": {
+    "message": "$p1$ turned off",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "core_mod_on": {
+    "message": "$p1$ turned on",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "core_mod_translate": {
+    "message": "Translate & Summarize"
+  },
+  "core_mod_unlock": {
+    "message": "Right-Click Unlock"
+  },
+  "core_off_hint": {
+    "message": "Turn it on with the switch on its card on the popup's home page."
+  },
+  "core_off_title": {
+    "message": "This feature is turned off."
+  },
+  "ext_description": {
+    "message": "One extension for Ad Blocker, Tab Manager, Sticky Notes, Translate & Summarize, Screenshot, Right-Click Unlock and Browser Lock. All data stays local: no account, no telemetry, no \"acceptable ads\"."
+  },
+  "gen_about_desc": {
+    "message": "One extension to lock, organize, and clean up your browser."
+  },
+  "gen_about_line": {
+    "message": "Version $p1$ · filter feed $p2$ · Manifest V$p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "gen_about_version": {
+    "message": "Version $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_accent_desc": {
+    "message": "Used for primary buttons, highlights, and the current page marker."
+  },
+  "gen_accent_title": {
+    "message": "Accent color"
+  },
+  "gen_group_modules": {
+    "message": "Modules"
+  },
+  "gen_kw_about": {
+    "message": "about version tentang versi"
+  },
+  "gen_kw_accent": {
+    "message": "accent color colour warna aksen"
+  },
+  "gen_kw_general": {
+    "message": "general umum"
+  },
+  "gen_kw_module": {
+    "message": "module modul on off enable disable aktif nonaktif"
+  },
+  "gen_kw_motion": {
+    "message": "motion animation full balanced minimal animasi gerak penuh seimbang minim"
+  },
+  "gen_kw_shortcut": {
+    "message": "shortcut keyboard keys pintasan tombol"
+  },
+  "gen_kw_style": {
+    "message": "style look appearance semesta jalur gaya tampilan"
+  },
+  "gen_kw_theme": {
+    "message": "theme dark light auto system tema gelap terang otomatis"
+  },
+  "gen_kw_welcome": {
+    "message": "welcome animation intro sambutan"
+  },
+  "gen_lock_btn": {
+    "message": "Manage"
+  },
+  "gen_lock_off": {
+    "message": "Off. The browser is not locked; the password stays saved."
+  },
+  "gen_lock_on": {
+    "message": "On. Turning it off needs the current password; while on, every other module is usable once the browser is opened with the password."
+  },
+  "gen_lock_title": {
+    "message": "Browser Lock module"
+  },
+  "gen_mod_adblock_desc": {
+    "message": "Blocks ads, trackers, and malicious sites."
+  },
+  "gen_mod_adblock_title": {
+    "message": "Ad Blocker module"
+  },
+  "gen_mod_tabs_desc": {
+    "message": "A dashboard of spaces and collections that replaces the New Tab page."
+  },
+  "gen_mod_tabs_title": {
+    "message": "Tab Manager module"
+  },
+  "gen_motion_balanced": {
+    "message": "Balanced"
+  },
+  "gen_motion_desc": {
+    "message": "Full: everything moves. Balanced: core animations only. Minimal: almost no motion, for slow computers or tired eyes."
+  },
+  "gen_motion_full": {
+    "message": "Full"
+  },
+  "gen_motion_minimal": {
+    "message": "Minimal"
+  },
+  "gen_motion_title": {
+    "message": "Motion"
+  },
+  "gen_motion_toast": {
+    "message": "Motion: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_p_ads": {
+    "message": "No \"Acceptable Ads\""
+  },
+  "gen_p_lists": {
+    "message": "Filter sources with clear licenses"
+  },
+  "gen_p_local": {
+    "message": "Local, no account"
+  },
+  "gen_p_telemetry": {
+    "message": "No telemetry"
+  },
+  "gen_shortcuts_btn": {
+    "message": "Set shortcuts"
+  },
+  "gen_shortcuts_desc": {
+    "message": "Lock the browser, save a session, and save the active tab. Change the keys on Chrome's shortcuts page."
+  },
+  "gen_shortcuts_title": {
+    "message": "Keyboard shortcuts"
+  },
+  "gen_style_desc": {
+    "message": "Semesta: deep space, as it looks today. Jalur: wayfinding signs, flat and bold."
+  },
+  "gen_style_title": {
+    "message": "Style"
+  },
+  "gen_style_toast": {
+    "message": "Style: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_summary_desc": {
+    "message": "How the whole extension and its active modules look."
+  },
+  "gen_summary_sub": {
+    "message": "Theme, motion, modules"
+  },
+  "gen_theme_auto": {
+    "message": "Auto"
+  },
+  "gen_theme_dark": {
+    "message": "Dark"
+  },
+  "gen_theme_desc": {
+    "message": "Dark: a night in deep space. Light: a dawn sky with soft aurora. Auto follows the system theme."
+  },
+  "gen_theme_light": {
+    "message": "Light"
+  },
+  "gen_theme_title": {
+    "message": "Theme"
+  },
+  "gen_theme_toast": {
+    "message": "Theme: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_welcome_desc": {
+    "message": "Show \"Welcome to My Chrome Universe\" every time the browser opens."
+  },
+  "gen_welcome_title": {
+    "message": "Welcome animation"
+  },
+  "lk_aria_screen": {
+    "message": "Lock screen"
+  },
+  "lk_aria_welcome": {
+    "message": "Welcome"
+  },
+  "lk_attempts_left_one": {
+    "message": "$p1$ attempt left before a pause.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_attempts_left_other": {
+    "message": "$p1$ attempts left before a pause.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_back": {
+    "message": "Back to lock screen"
+  },
+  "lk_btn_lock": {
+    "message": "Lock"
+  },
+  "lk_cancel": {
+    "message": "Cancel"
+  },
+  "lk_change": {
+    "message": "Change"
+  },
+  "lk_change_desc": {
+    "message": "Needs your current password. The new password must be at least $p1$ characters. Your recovery code stays valid.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_change_title": {
+    "message": "Change password"
+  },
+  "lk_code_renewed": {
+    "message": "New recovery code saved. The old code no longer works."
+  },
+  "lk_confirm_new": {
+    "message": "Repeat new password"
+  },
+  "lk_create_code": {
+    "message": "Create recovery code"
+  },
+  "lk_enabled_title": {
+    "message": "Browser Lock is on"
+  },
+  "lk_enter_pw": {
+    "message": "Enter your password first."
+  },
+  "lk_err_create_first": {
+    "message": "Create a password first."
+  },
+  "lk_err_current_wrong": {
+    "message": "Current password is wrong."
+  },
+  "lk_err_exists": {
+    "message": "A password is already set. Change it in Settings."
+  },
+  "lk_err_invalid": {
+    "message": "Invalid request."
+  },
+  "lk_err_lock_failed": {
+    "message": "Couldn't lock the browser"
+  },
+  "lk_err_locked": {
+    "message": "The browser is locked."
+  },
+  "lk_err_min_len": {
+    "message": "Password must be at least $p1$ characters.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_err_mismatch": {
+    "message": "The two passwords do not match."
+  },
+  "lk_err_none": {
+    "message": "No password yet."
+  },
+  "lk_err_too_many": {
+    "message": "Too many attempts. Try again later."
+  },
+  "lk_fact_idle": {
+    "message": "Auto-lock"
+  },
+  "lk_fact_key": {
+    "message": "Shortcut"
+  },
+  "lk_fact_screen": {
+    "message": "Lock when screen locks"
+  },
+  "lk_foot_idle_one": {
+    "message": "Auto-lock after $p1$ minute of inactivity",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_foot_idle_other": {
+    "message": "Auto-lock after $p1$ minutes of inactivity",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_forgot": {
+    "message": "Forgot your password? Use your recovery code"
+  },
+  "lk_gate_open": {
+    "message": "Unlocked."
+  },
+  "lk_gate_restoring": {
+    "message": "Restoring tabs…"
+  },
+  "lk_h_forgot": {
+    "message": "Forgot password"
+  },
+  "lk_h_locked": {
+    "message": "Browser locked"
+  },
+  "lk_h_saved": {
+    "message": "New password saved"
+  },
+  "lk_hide_pw": {
+    "message": "Hide password"
+  },
+  "lk_idle_desc": {
+    "message": "Slide to 0 to turn off auto-lock."
+  },
+  "lk_idle_extra": {
+    "message": "idle minutes time menit waktu"
+  },
+  "lk_idle_title": {
+    "message": "Auto-lock when idle"
+  },
+  "lk_incog_desc": {
+    "message": "This lock stops other people from using the browser directly, but it is not encryption. To lock Incognito mode too, turn on \"Allow in Incognito\" at chrome://extensions."
+  },
+  "lk_incog_not_allowed": {
+    "message": "It is not allowed right now, so Incognito windows are not locked."
+  },
+  "lk_incog_title": {
+    "message": "Incognito mode"
+  },
+  "lk_incognito_off": {
+    "message": "Incognito mode is not allowed for this extension, so Incognito windows are not locked."
+  },
+  "lk_lock_now": {
+    "message": "Lock now"
+  },
+  "lk_locknow_desc": {
+    "message": "Keyboard shortcut that works anywhere in Chrome."
+  },
+  "lk_locknow_extra": {
+    "message": "$p1$ shortcut pintasan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_lockout_one": {
+    "message": "Too many wrong attempts. Try again in $p1$ second.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_lockout_other": {
+    "message": "Too many wrong attempts. Try again in $p1$ seconds.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_minutes_one": {
+    "message": "$p1$ minute",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_minutes_other": {
+    "message": "$p1$ minutes",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_new_code_btn": {
+    "message": "New code"
+  },
+  "lk_new_pw": {
+    "message": "New password"
+  },
+  "lk_new_saved_msg": {
+    "message": "Your new password is saved. Enter it to open the browser."
+  },
+  "lk_no_shortcut": {
+    "message": "No shortcut yet"
+  },
+  "lk_none_desc": {
+    "message": "Set a password first so the browser can be locked."
+  },
+  "lk_none_title": {
+    "message": "No password yet"
+  },
+  "lk_not_set": {
+    "message": "Not set"
+  },
+  "lk_note_code": {
+    "message": "Keep this recovery code somewhere safe. It is shown only once and can open the browser if you forget your password."
+  },
+  "lk_noted": {
+    "message": "I have written it down"
+  },
+  "lk_noted_open": {
+    "message": "I've written it down, open browser"
+  },
+  "lk_off": {
+    "message": "Off"
+  },
+  "lk_on": {
+    "message": "On"
+  },
+  "lk_open_settings": {
+    "message": "Manage Browser Lock"
+  },
+  "lk_panel_open_h": {
+    "message": "Browser unlocked"
+  },
+  "lk_panel_open_sub": {
+    "message": "All modules are ready to use"
+  },
+  "lk_pw_changed": {
+    "message": "Password changed."
+  },
+  "lk_pw_current": {
+    "message": "Current password"
+  },
+  "lk_pw_current_req": {
+    "message": "Current password (required to turn off)"
+  },
+  "lk_pw_saved": {
+    "message": "Password saved."
+  },
+  "lk_recovery_code": {
+    "message": "Recovery code"
+  },
+  "lk_recovery_desc": {
+    "message": "The recovery code can open the browser if you forget your password. Creating a new code makes the old one invalid."
+  },
+  "lk_repeat_pw": {
+    "message": "Repeat password"
+  },
+  "lk_save_pw": {
+    "message": "Save password"
+  },
+  "lk_screen_desc": {
+    "message": "The browser locks too when you lock your computer screen."
+  },
+  "lk_screen_title": {
+    "message": "Lock when the computer screen locks"
+  },
+  "lk_set_desc": {
+    "message": "When the browser locks and how to open it again."
+  },
+  "lk_set_new": {
+    "message": "Set new password"
+  },
+  "lk_set_pw": {
+    "message": "Set password"
+  },
+  "lk_set_sub": {
+    "message": "Password, auto-lock"
+  },
+  "lk_setup_foot": {
+    "message": "Browser Lock first-time setup"
+  },
+  "lk_setup_h": {
+    "message": "Set a browser password"
+  },
+  "lk_setup_note": {
+    "message": "After you save the password, you get a recovery code in case you forget it."
+  },
+  "lk_setup_sub": {
+    "message": "This password is asked every time the browser opens."
+  },
+  "lk_setup_title": {
+    "message": "Set Password - Browser Lock"
+  },
+  "lk_show_pw": {
+    "message": "Show password"
+  },
+  "lk_status_off": {
+    "message": "off"
+  },
+  "lk_status_off_desc": {
+    "message": "Off: the browser is not locked when it opens, when idle, when the screen locks, or by shortcut. The password stays saved, so turning it back on needs no new password."
+  },
+  "lk_status_on": {
+    "message": "on"
+  },
+  "lk_status_on_desc": {
+    "message": "On: a password is asked every time the browser opens. Turning it off needs the current password."
+  },
+  "lk_step1": {
+    "message": "Step 1 of 2"
+  },
+  "lk_step2": {
+    "message": "Step 2 of 2"
+  },
+  "lk_sub_enter": {
+    "message": "Enter your password to get into your universe."
+  },
+  "lk_sub_newcode": {
+    "message": "This is your new recovery code. The old code no longer works."
+  },
+  "lk_sub_recover": {
+    "message": "Enter your recovery code, then set a new password."
+  },
+  "lk_title": {
+    "message": "Browser Locked"
+  },
+  "lk_toast_locked": {
+    "message": "Browser locked."
+  },
+  "lk_toast_locked_tabs_one": {
+    "message": "Browser locked. $p1$ tab saved and will be restored after you unlock.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_toast_locked_tabs_other": {
+    "message": "Browser locked. $p1$ tabs saved and will be restored after you unlock.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_toast_off": {
+    "message": "Browser Lock turned off. Turn it on again any time without a new password."
+  },
+  "lk_toast_on": {
+    "message": "Browser Lock turned on"
+  },
+  "lk_turn_off": {
+    "message": "Turn off"
+  },
+  "lk_turn_off_btn": {
+    "message": "Turn off Browser Lock"
+  },
+  "lk_unlock": {
+    "message": "Unlock"
+  },
+  "lk_unlocked_msg": {
+    "message": "Unlocked. Restoring tabs…"
+  },
+  "lk_wrong_code": {
+    "message": "Wrong recovery code."
+  },
+  "lk_wrong_pw": {
+    "message": "Wrong password."
+  },
+  "nt_all_deleted": {
+    "message": "All notes deleted"
+  },
+  "nt_backup_desc": {
+    "message": "JSON can be imported again (also on another computer); CSV is for opening in a spreadsheet."
+  },
+  "nt_backup_kw": {
+    "message": "backup export import csv ekspor impor"
+  },
+  "nt_backup_title": {
+    "message": "Notes backup"
+  },
+  "nt_bad_backup": {
+    "message": "This file is not a Sticky Notes backup."
+  },
+  "nt_bad_json": {
+    "message": "This file is not valid JSON."
+  },
+  "nt_board_desc": {
+    "message": "All notes from all pages on one board in the Tab Manager dashboard (New Tab), with search."
+  },
+  "nt_board_empty_hint": {
+    "message": "Open any web page, right-click, and choose \"Add a note here\". All your notes will be collected here."
+  },
+  "nt_board_kw": {
+    "message": "board all notes dashboard view papan semua catatan lihat"
+  },
+  "nt_board_meta_1page": {
+    "message": "$p1$ notes on $p2$ page",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_meta_one": {
+    "message": "$p1$ note on $p2$ page",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_meta_other": {
+    "message": "$p1$ notes on $p2$ pages",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_none": {
+    "message": "No notes yet"
+  },
+  "nt_board_off_hint": {
+    "message": "Tab Manager is off; you can still view note contents in the page list below"
+  },
+  "nt_board_open": {
+    "message": "Open board"
+  },
+  "nt_board_show_fail": {
+    "message": "Couldn't show the note"
+  },
+  "nt_board_title": {
+    "message": "Board of all notes"
+  },
+  "nt_c_color": {
+    "message": "Color"
+  },
+  "nt_c_color_aria": {
+    "message": "Note color"
+  },
+  "nt_c_label": {
+    "message": "Note"
+  },
+  "nt_c_locked": {
+    "message": "Locked, note not saved"
+  },
+  "nt_c_menu": {
+    "message": "Note menu"
+  },
+  "nt_c_open": {
+    "message": "Open note"
+  },
+  "nt_c_pin": {
+    "message": "Pin to screen"
+  },
+  "nt_c_placeholder": {
+    "message": "Write a note…"
+  },
+  "nt_c_resize": {
+    "message": "Resize"
+  },
+  "nt_c_save_fail": {
+    "message": "Couldn't save the note."
+  },
+  "nt_c_text_aria": {
+    "message": "Note content"
+  },
+  "nt_c_unpin": {
+    "message": "Unpin"
+  },
+  "nt_clear_aria": {
+    "message": "Delete notes on $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clear_body_one": {
+    "message": "$p1$ note on $p2$ will be deleted and can't be restored.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_clear_body_other": {
+    "message": "$p1$ notes on $p2$ will be deleted and can't be restored.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_clear_confirm": {
+    "message": "Sure? Delete $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clear_page": {
+    "message": "Delete this page's notes"
+  },
+  "nt_clear_title": {
+    "message": "Delete this page's notes?"
+  },
+  "nt_clearall_body": {
+    "message": "$p1$ will be deleted and can't be restored.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clearall_confirm": {
+    "message": "Delete all notes?"
+  },
+  "nt_clearall_desc": {
+    "message": "Deletes notes on all pages. Export first if you want to keep them."
+  },
+  "nt_clearall_kw": {
+    "message": "delete reset hapus"
+  },
+  "nt_clearall_title": {
+    "message": "Delete all notes"
+  },
+  "nt_close": {
+    "message": "Close"
+  },
+  "nt_color_desc": {
+    "message": "You can still change each note's color from the ⋯ menu on the note."
+  },
+  "nt_color_kw": {
+    "message": "color colour warna"
+  },
+  "nt_color_title": {
+    "message": "New note color"
+  },
+  "nt_copied": {
+    "message": "Note text copied"
+  },
+  "nt_copy_fail": {
+    "message": "Couldn't copy text"
+  },
+  "nt_copy_text": {
+    "message": "Copy text"
+  },
+  "nt_copy_text_aria": {
+    "message": "Copy note text"
+  },
+  "nt_count_here_one": {
+    "message": "$p1$ note on this page",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_count_here_other": {
+    "message": "$p1$ notes on this page",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_count_none": {
+    "message": "No notes on this page yet"
+  },
+  "nt_count_unsupported": {
+    "message": "This page doesn't support notes"
+  },
+  "nt_csv_changed": {
+    "message": "Changed"
+  },
+  "nt_csv_color": {
+    "message": "Color"
+  },
+  "nt_csv_created": {
+    "message": "Created"
+  },
+  "nt_csv_note": {
+    "message": "Note"
+  },
+  "nt_csv_pinned": {
+    "message": "Pinned"
+  },
+  "nt_csv_title": {
+    "message": "Page title"
+  },
+  "nt_date_desc": {
+    "message": "Shows when the note was last changed in its top bar."
+  },
+  "nt_date_title": {
+    "message": "Date in the note bar"
+  },
+  "nt_del_here": {
+    "message": "Delete notes on this page"
+  },
+  "nt_delete_fail": {
+    "message": "Couldn't delete"
+  },
+  "nt_delete_note": {
+    "message": "Delete note"
+  },
+  "nt_deleted": {
+    "message": "Note deleted"
+  },
+  "nt_empty_note": {
+    "message": "(empty note)"
+  },
+  "nt_empty_short": {
+    "message": "(empty)"
+  },
+  "nt_err_bad_request": {
+    "message": "Invalid request."
+  },
+  "nt_err_bad_url": {
+    "message": "Invalid page address."
+  },
+  "nt_err_limit": {
+    "message": "Limit of $p1$ notes per page reached.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_err_no_answer": {
+    "message": "The page didn't respond. Reload the page and try again."
+  },
+  "nt_err_not_found": {
+    "message": "Note not found."
+  },
+  "nt_err_not_here": {
+    "message": "Notes can't be added on this page."
+  },
+  "nt_err_not_loaded": {
+    "message": "The page hasn't finished loading."
+  },
+  "nt_err_off": {
+    "message": "Sticky Notes is off."
+  },
+  "nt_err_unknown_cmd": {
+    "message": "Unknown command."
+  },
+  "nt_export_csv": {
+    "message": "Export CSV"
+  },
+  "nt_export_fail": {
+    "message": "Couldn't export"
+  },
+  "nt_export_json": {
+    "message": "Export JSON"
+  },
+  "nt_exported": {
+    "message": "Notes exported to a $p1$ file",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_font_desc": {
+    "message": "Uses the system font, so nothing is loaded into websites."
+  },
+  "nt_font_kw": {
+    "message": "font huruf"
+  },
+  "nt_font_label": {
+    "message": "Note font"
+  },
+  "nt_font_title": {
+    "message": "Font"
+  },
+  "nt_hide": {
+    "message": "Hide"
+  },
+  "nt_icons_make": {
+    "message": "Collapse to icon"
+  },
+  "nt_icons_restore": {
+    "message": "Restore"
+  },
+  "nt_import_fail": {
+    "message": "Couldn't import"
+  },
+  "nt_import_json": {
+    "message": "Import JSON"
+  },
+  "nt_imported_one": {
+    "message": "$p1$ note imported",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_imported_other": {
+    "message": "$p1$ notes imported",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_item_title": {
+    "message": "Show this note on the page"
+  },
+  "nt_menu_new": {
+    "message": "Add a note here"
+  },
+  "nt_more": {
+    "message": "Show more"
+  },
+  "nt_no": {
+    "message": "no"
+  },
+  "nt_no_answer": {
+    "message": "The page didn't respond."
+  },
+  "nt_note_count": {
+    "message": "Number of notes"
+  },
+  "nt_open_aria": {
+    "message": "Open $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_open_page": {
+    "message": "Open page"
+  },
+  "nt_page_cleared": {
+    "message": "Page notes deleted"
+  },
+  "nt_page_show_notes": {
+    "message": "Show note contents"
+  },
+  "nt_pages_empty_hint": {
+    "message": "No notes yet. Right-click on a web page → \"Add a note here\"."
+  },
+  "nt_pages_kw": {
+    "message": "pages list summary url site halaman daftar ringkasan situs"
+  },
+  "nt_pages_none": {
+    "message": "No matching pages."
+  },
+  "nt_pages_title": {
+    "message": "Pages with notes"
+  },
+  "nt_panel_all": {
+    "message": "All notes"
+  },
+  "nt_panel_clear": {
+    "message": "Delete all"
+  },
+  "nt_panel_clear_title": {
+    "message": "Delete all notes on this page"
+  },
+  "nt_panel_here": {
+    "message": "Notes on this page"
+  },
+  "nt_panel_new": {
+    "message": "Add new note"
+  },
+  "nt_pinned": {
+    "message": "Pinned"
+  },
+  "nt_read_fail": {
+    "message": "Couldn't read this page."
+  },
+  "nt_search_aria": {
+    "message": "Search pages with notes"
+  },
+  "nt_search_none": {
+    "message": "No matching notes"
+  },
+  "nt_search_none_hint": {
+    "message": "Try another word, or clear the search."
+  },
+  "nt_search_ph": {
+    "message": "Search title or address…"
+  },
+  "nt_set_desc": {
+    "message": "Sticky notes on web pages: how new notes look, the page list, and backups."
+  },
+  "nt_set_sub": {
+    "message": "Look, pages, backup"
+  },
+  "nt_show": {
+    "message": "Show"
+  },
+  "nt_show_on_page": {
+    "message": "Show on its page"
+  },
+  "nt_size_kw": {
+    "message": "size big small ukuran besar kecil"
+  },
+  "nt_size_l": {
+    "message": "Large"
+  },
+  "nt_size_label": {
+    "message": "Note text size"
+  },
+  "nt_size_m": {
+    "message": "Medium"
+  },
+  "nt_size_s": {
+    "message": "Small"
+  },
+  "nt_size_title": {
+    "message": "Text size"
+  },
+  "nt_status_count_one": {
+    "message": "$p1$ note",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_status_count_other": {
+    "message": "$p1$ notes",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_status_none": {
+    "message": "no notes yet"
+  },
+  "nt_status_off": {
+    "message": "off"
+  },
+  "nt_status_on": {
+    "message": "on"
+  },
+  "nt_this_tab": {
+    "message": "This tab"
+  },
+  "nt_title_a": {
+    "message": "Sticky"
+  },
+  "nt_title_b": {
+    "message": "Notes"
+  },
+  "nt_undo": {
+    "message": "Undo"
+  },
+  "nt_view": {
+    "message": "View"
+  },
+  "nt_web_only": {
+    "message": "Notes can only be added on web pages (http/https)."
+  },
+  "nt_yes": {
+    "message": "yes"
+  },
+  "opt_about": {
+    "message": "About"
+  },
+  "opt_back_tabs": {
+    "message": "Back to Tab Manager"
+  },
+  "opt_general": {
+    "message": "General"
+  },
+  "opt_intro": {
+    "message": "All modules are managed in one place. Changes are saved right away."
+  },
+  "opt_nav_aria": {
+    "message": "Settings sections"
+  },
+  "opt_no_match": {
+    "message": "No settings match. Try another word."
+  },
+  "opt_saved": {
+    "message": "Saved"
+  },
+  "opt_saved_at": {
+    "message": "Saved $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "opt_search_aria": {
+    "message": "Search settings"
+  },
+  "opt_search_ph": {
+    "message": "Search settings, e.g. password, YouTube, motion"
+  },
+  "opt_section_failed": {
+    "message": "This section failed to load: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "opt_settings": {
+    "message": "Settings"
+  },
+  "opt_title": {
+    "message": "Settings - My Chrome Universe"
+  },
+  "popup_back": {
+    "message": "Back"
+  },
+  "popup_lock_enabled": {
+    "message": "Browser Lock is on"
+  },
+  "popup_lock_failed": {
+    "message": "Couldn't lock the browser"
+  },
+  "popup_lock_now": {
+    "message": "Lock now"
+  },
+  "popup_modules": {
+    "message": "Modules"
+  },
+  "popup_panel_failed": {
+    "message": "The panel failed to load."
+  },
+  "popup_settings": {
+    "message": "Settings"
+  },
+  "popup_status_idle_never": {
+    "message": "Unlocked · auto-lock off"
+  },
+  "popup_status_idle_one": {
+    "message": "Unlocked · auto-lock after $p1$ minute",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_status_idle_other": {
+    "message": "Unlocked · auto-lock after $p1$ minutes",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_status_lock_off": {
+    "message": "Browser Lock off"
+  },
+  "popup_switch": {
+    "message": "$p1$ on",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_aria_result": {
+    "message": "Screenshot result, you can draw on it"
+  },
+  "sh_chooser_foot": {
+    "message": "$p1$ cancel · straight to Select area: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "sh_chooser_title": {
+    "message": "Take a screenshot"
+  },
+  "sh_close": {
+    "message": "Close"
+  },
+  "sh_close_tip": {
+    "message": "Close (Esc)"
+  },
+  "sh_color_blue": {
+    "message": "Blue"
+  },
+  "sh_color_green": {
+    "message": "Green"
+  },
+  "sh_color_red": {
+    "message": "Red"
+  },
+  "sh_color_yellow": {
+    "message": "Yellow"
+  },
+  "sh_copied": {
+    "message": "Copied"
+  },
+  "sh_copy": {
+    "message": "Copy"
+  },
+  "sh_copy_blocked": {
+    "message": "This site does not allow copying. Open in editor to copy."
+  },
+  "sh_copy_done": {
+    "message": "Image copied. Just paste (Ctrl V)"
+  },
+  "sh_dock_label": {
+    "message": "Edit screenshot"
+  },
+  "sh_download": {
+    "message": "Download"
+  },
+  "sh_ed_aria_canvas": {
+    "message": "Screenshot being edited"
+  },
+  "sh_ed_close_tab": {
+    "message": "Close tab"
+  },
+  "sh_ed_color": {
+    "message": "Color $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_ed_color_h": {
+    "message": "Color"
+  },
+  "sh_ed_copy": {
+    "message": "Copy to clipboard"
+  },
+  "sh_ed_copy_failed": {
+    "message": "Copy failed. Try Download."
+  },
+  "sh_ed_cropped": {
+    "message": "Cropped. Undo to restore."
+  },
+  "sh_ed_gone": {
+    "message": "This image is no longer saved."
+  },
+  "sh_ed_gone_sub": {
+    "message": "Only the last 5 screenshots are kept for the editor."
+  },
+  "sh_ed_heading": {
+    "message": "Screenshot · $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_ed_hint_crop": {
+    "message": "Drag a box over the part to keep. Undo (Ctrl Z) to go back."
+  },
+  "sh_ed_hint_select": {
+    "message": "Click a drawing to select it, drag to move it, Delete to remove it."
+  },
+  "sh_ed_page": {
+    "message": "page"
+  },
+  "sh_ed_tools": {
+    "message": "Tools"
+  },
+  "sh_ed_width_aria": {
+    "message": "Line thickness"
+  },
+  "sh_ed_width_h": {
+    "message": "Thickness"
+  },
+  "sh_err_bad_image": {
+    "message": "Invalid image."
+  },
+  "sh_err_editor": {
+    "message": "The editor could not be opened."
+  },
+  "sh_err_failed": {
+    "message": "Screenshot failed."
+  },
+  "sh_err_no_reply": {
+    "message": "The page did not respond."
+  },
+  "sh_err_not_here": {
+    "message": "This page can't be screenshotted."
+  },
+  "sh_err_off": {
+    "message": "Screenshot is turned off."
+  },
+  "sh_err_tab_switched": {
+    "message": "Canceled because you switched tabs."
+  },
+  "sh_file_jpg": {
+    "message": "JPG image"
+  },
+  "sh_file_png": {
+    "message": "PNG image"
+  },
+  "sh_full_canceled": {
+    "message": "Full-page screenshot canceled."
+  },
+  "sh_full_wait": {
+    "message": "Capturing the full page… press Esc to cancel"
+  },
+  "sh_hint_select": {
+    "message": "Drag to select an area · $p1$ cancel",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_locked": {
+    "message": "Browser is locked."
+  },
+  "sh_mode_area": {
+    "message": "Select area"
+  },
+  "sh_mode_area_sub": {
+    "message": "Drag a box, edit right away"
+  },
+  "sh_mode_full": {
+    "message": "Full page"
+  },
+  "sh_mode_full_sub": {
+    "message": "Auto-scroll, one image"
+  },
+  "sh_mode_visible": {
+    "message": "Visible screen"
+  },
+  "sh_mode_visible_sub": {
+    "message": "The part showing now"
+  },
+  "sh_open_editor": {
+    "message": "Open in editor"
+  },
+  "sh_panel_area_sub": {
+    "message": "Drag a box, edit right away"
+  },
+  "sh_panel_foot": {
+    "message": "Faster: right-click on the page → $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_panel_full": {
+    "message": "Full page"
+  },
+  "sh_panel_full_sub": {
+    "message": "Auto-scroll into one image"
+  },
+  "sh_panel_not_web": {
+    "message": "This page can't be screenshotted. Open a website page (http/https)."
+  },
+  "sh_panel_start_failed": {
+    "message": "Screenshot could not start."
+  },
+  "sh_redo": {
+    "message": "Redo"
+  },
+  "sh_saved": {
+    "message": "Saved: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_set_desc": {
+    "message": "Screenshot an area, the screen, or a full page from the right-click menu, then edit, copy, or download."
+  },
+  "sh_set_format": {
+    "message": "Download format"
+  },
+  "sh_set_format_desc": {
+    "message": "PNG is sharp for text and UI; JPG is smaller for photos. Copy always uses PNG."
+  },
+  "sh_set_format_extra": {
+    "message": "format png jpg download unduh"
+  },
+  "sh_set_key": {
+    "message": "Select area shortcut"
+  },
+  "sh_set_key_btn": {
+    "message": "Change shortcut"
+  },
+  "sh_set_key_desc": {
+    "message": "Default Alt+Shift+P. Right-click on the page → Screenshot… for all modes."
+  },
+  "sh_set_key_extra": {
+    "message": "shortcut keyboard alt shift p pintasan"
+  },
+  "sh_set_sub": {
+    "message": "Format, shortcut"
+  },
+  "sh_status_off": {
+    "message": "off"
+  },
+  "sh_status_on": {
+    "message": "on"
+  },
+  "sh_toast_too_long": {
+    "message": "Page is too long; captured the first $p1$ px.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_tool_arrow": {
+    "message": "Arrow"
+  },
+  "sh_tool_blur": {
+    "message": "Blur"
+  },
+  "sh_tool_box": {
+    "message": "Box"
+  },
+  "sh_tool_crop": {
+    "message": "Crop"
+  },
+  "sh_tool_mark": {
+    "message": "Highlighter"
+  },
+  "sh_tool_pen": {
+    "message": "Pen"
+  },
+  "sh_tool_select": {
+    "message": "Select / move"
+  },
+  "sh_tool_text": {
+    "message": "Text"
+  },
+  "sh_undo": {
+    "message": "Undo"
+  },
+  "sh_undo_tip": {
+    "message": "Undo (Ctrl Z)"
+  },
+  "tm_all_notes": {
+    "message": "All notes"
+  },
+  "tm_all_saved": {
+    "message": "All tabs are saved neatly."
+  },
+  "tm_bm_failed_detail": {
+    "message": "Couldn't import bookmarks: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bm_import_failed": {
+    "message": "Couldn't import bookmarks"
+  },
+  "tm_bm_imported_one": {
+    "message": "$p1$ bookmark folder imported to the \"Chrome Bookmarks\" space",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bm_imported_other": {
+    "message": "$p1$ bookmark folders imported to the \"Chrome Bookmarks\" space",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bookmark_generic": {
+    "message": "Bookmarks"
+  },
+  "tm_bookmarks_space": {
+    "message": "Chrome Bookmarks"
+  },
+  "tm_cancel": {
+    "message": "Cancel"
+  },
+  "tm_cant_save_page": {
+    "message": "This page can't be saved."
+  },
+  "tm_card_deleted": {
+    "message": "\"$p1$\" deleted",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_chip_ab": {
+    "message": "ads blocked"
+  },
+  "tm_chip_ab_title": {
+    "message": "Ad Blocker: total ads blocked"
+  },
+  "tm_chips_aria": {
+    "message": "Tabs in this window"
+  },
+  "tm_close_after": {
+    "message": "Close tabs after saving"
+  },
+  "tm_close_search": {
+    "message": "Close search"
+  },
+  "tm_close_tab": {
+    "message": "Close tab"
+  },
+  "tm_cmd_dedupe": {
+    "message": "Remove duplicate tabs"
+  },
+  "tm_cmd_export": {
+    "message": "Export data (JSON)"
+  },
+  "tm_cmd_fold": {
+    "message": "Collapse all collections"
+  },
+  "tm_cmd_goto_space": {
+    "message": "Go to space $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_cmd_guide": {
+    "message": "Show the Tab Manager layout"
+  },
+  "tm_cmd_import": {
+    "message": "Import data (JSON)…"
+  },
+  "tm_cmd_lock": {
+    "message": "Lock browser now"
+  },
+  "tm_cmd_new_col": {
+    "message": "Create new collection"
+  },
+  "tm_cmd_new_space": {
+    "message": "Create new space"
+  },
+  "tm_cmd_notes": {
+    "message": "View all sticky notes"
+  },
+  "tm_cmd_save_session": {
+    "message": "Save session (all tabs in this window)"
+  },
+  "tm_cmd_settings": {
+    "message": "Open settings"
+  },
+  "tm_cmd_shortcuts": {
+    "message": "Keyboard shortcuts…"
+  },
+  "tm_cmd_show_open": {
+    "message": "Show open tabs"
+  },
+  "tm_cmd_unfold": {
+    "message": "Expand all collections"
+  },
+  "tm_col_created": {
+    "message": "New collection created"
+  },
+  "tm_col_deleted": {
+    "message": "Collection \"$p1$\" deleted",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_col_empty": {
+    "message": "Collection is empty. Drag tabs here."
+  },
+  "tm_col_moved": {
+    "message": "Collection moved"
+  },
+  "tm_col_options": {
+    "message": "Collection options"
+  },
+  "tm_collapse": {
+    "message": "Collapse"
+  },
+  "tm_collection_generic": {
+    "message": "Collection"
+  },
+  "tm_collections": {
+    "message": "Collections"
+  },
+  "tm_data_imported": {
+    "message": "Data imported"
+  },
+  "tm_dblclick_rename": {
+    "message": "Double-click to rename"
+  },
+  "tm_dedupe": {
+    "message": "Remove duplicates"
+  },
+  "tm_dedupe_removed_one": {
+    "message": "$p1$ duplicate tab removed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_dedupe_removed_other": {
+    "message": "$p1$ duplicate tabs removed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_dedupe_title": {
+    "message": "Close tabs with the same URL"
+  },
+  "tm_default_space": {
+    "message": "My Space"
+  },
+  "tm_del_space_empty": {
+    "message": "Delete space \"$p1$\"?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_del_space_msg_one": {
+    "message": "Space \"$p2$\" and the $p1$ collection in it will be deleted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_del_space_msg_other": {
+    "message": "Space \"$p2$\" and the $p1$ collections in it will be deleted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_del_space_title": {
+    "message": "Delete space?"
+  },
+  "tm_delete": {
+    "message": "Delete"
+  },
+  "tm_delete_space": {
+    "message": "Delete space"
+  },
+  "tm_drag_hint": {
+    "message": "Drag a tab to a collection or space to save it."
+  },
+  "tm_edit": {
+    "message": "Edit"
+  },
+  "tm_edit_tab": {
+    "message": "Edit tab"
+  },
+  "tm_enable": {
+    "message": "Turn on Tab Manager"
+  },
+  "tm_err_bad_url": {
+    "message": "Invalid URL"
+  },
+  "tm_err_bm_denied": {
+    "message": "Bookmark permission denied"
+  },
+  "tm_err_col_empty": {
+    "message": "Collection is empty"
+  },
+  "tm_err_col_missing": {
+    "message": "Collection not found"
+  },
+  "tm_err_no_bookmarks": {
+    "message": "No bookmarks"
+  },
+  "tm_err_no_tabs": {
+    "message": "No tabs can be saved."
+  },
+  "tm_err_one_space": {
+    "message": "At least one space is required"
+  },
+  "tm_err_read_file": {
+    "message": "Couldn't read file: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_err_space_missing": {
+    "message": "Space not found"
+  },
+  "tm_err_tab_missing": {
+    "message": "Tab not found"
+  },
+  "tm_err_target_missing": {
+    "message": "Destination not found"
+  },
+  "tm_err_unknown_format": {
+    "message": "Unrecognized file format"
+  },
+  "tm_err_unknown_op": {
+    "message": "Unknown operation: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_error_generic": {
+    "message": "Something went wrong"
+  },
+  "tm_expand": {
+    "message": "Expand"
+  },
+  "tm_field_title": {
+    "message": "Title"
+  },
+  "tm_file_name": {
+    "message": "File: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_fold_all": {
+    "message": "Collapse all"
+  },
+  "tm_fold_aria": {
+    "message": "Collapse or expand collection"
+  },
+  "tm_got_it": {
+    "message": "Got it"
+  },
+  "tm_greet_eve_one": {
+    "message": "Good evening. $p1$ saved tab is safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_eve_other": {
+    "message": "Good evening. $p1$ saved tabs are safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_morning_one": {
+    "message": "Good morning. $p1$ saved tab is safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_morning_other": {
+    "message": "Good morning. $p1$ saved tabs are safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_night_one": {
+    "message": "Good evening. $p1$ saved tab is safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_night_other": {
+    "message": "Good evening. $p1$ saved tabs are safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_noon_one": {
+    "message": "Good afternoon. $p1$ saved tab is safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_noon_other": {
+    "message": "Good afternoon. $p1$ saved tabs are safe.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_grp_cols": {
+    "message": "Collections"
+  },
+  "tm_grp_commands": {
+    "message": "Commands"
+  },
+  "tm_grp_notes": {
+    "message": "Notes"
+  },
+  "tm_grp_tabs": {
+    "message": "Saved tabs"
+  },
+  "tm_guide_aria": {
+    "message": "Show the Tab Manager layout"
+  },
+  "tm_guide_cols": {
+    "message": "Saved tabs grouped inside a space. They can be starred, collapsed, and opened all at once."
+  },
+  "tm_guide_flow": {
+    "message": "The flow: open a tab → save it to a collection → reopen it anytime."
+  },
+  "tm_guide_heading": {
+    "message": "Tab Manager layout"
+  },
+  "tm_guide_open": {
+    "message": "Tabs currently open in the browser. Drag them into a collection, or save them all as a session."
+  },
+  "tm_guide_search": {
+    "message": "Press $p1$ or / to search saved tabs or run commands.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_guide_spaces": {
+    "message": "Big groups like Work, School, Fun. One space is active at a time."
+  },
+  "tm_guide_title": {
+    "message": "Layout"
+  },
+  "tm_head_meta_1_1": {
+    "message": "$p1$ collection · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_1_n": {
+    "message": "$p1$ collection · $p2$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_n_1": {
+    "message": "$p1$ collections · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_n_n": {
+    "message": "$p1$ collections · $p2$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_import": {
+    "message": "Import"
+  },
+  "tm_import_bookmarks": {
+    "message": "Import Chrome bookmarks"
+  },
+  "tm_import_data": {
+    "message": "Import data"
+  },
+  "tm_import_failed": {
+    "message": "Couldn't import"
+  },
+  "tm_import_how": {
+    "message": "Import method"
+  },
+  "tm_import_merge": {
+    "message": "Add to existing data"
+  },
+  "tm_import_replace": {
+    "message": "Replace all existing data"
+  },
+  "tm_inbox": {
+    "message": "Saved"
+  },
+  "tm_kw_bookmarks": {
+    "message": "bookmarks penanda"
+  },
+  "tm_kw_dedupe": {
+    "message": "close duplicates tutup ganda"
+  },
+  "tm_kw_export": {
+    "message": "backup export cadangan ekspor"
+  },
+  "tm_kw_guide": {
+    "message": "guide help panduan bantuan"
+  },
+  "tm_kw_import": {
+    "message": "backup import toby cadangan impor"
+  },
+  "tm_kw_notes": {
+    "message": "notes note sticky board catatan papan"
+  },
+  "tm_kw_save": {
+    "message": "save tab simpan"
+  },
+  "tm_kw_shortcuts": {
+    "message": "shortcut keys tombol pintasan"
+  },
+  "tm_kw_theme": {
+    "message": "dark light night dawn appearance gelap terang malam fajar tampilan"
+  },
+  "tm_lock": {
+    "message": "Lock"
+  },
+  "tm_lock_failed": {
+    "message": "Couldn't lock the browser"
+  },
+  "tm_lock_off": {
+    "message": "Browser Lock is off"
+  },
+  "tm_lock_title": {
+    "message": "Lock browser (Alt+Shift+L)"
+  },
+  "tm_m_copy_urls": {
+    "message": "Copy all URLs"
+  },
+  "tm_m_dedupe": {
+    "message": "Remove duplicate tabs in this collection"
+  },
+  "tm_m_delete_col": {
+    "message": "Delete collection"
+  },
+  "tm_m_move": {
+    "message": "Move to another space…"
+  },
+  "tm_m_open_grp": {
+    "message": "Open as tab group"
+  },
+  "tm_m_open_here": {
+    "message": "Open in this window"
+  },
+  "tm_m_open_win": {
+    "message": "Open in new window"
+  },
+  "tm_m_rename": {
+    "message": "Rename"
+  },
+  "tm_make_space_first": {
+    "message": "Create another space first"
+  },
+  "tm_menu_save_session": {
+    "message": "Save all tabs (session)"
+  },
+  "tm_move": {
+    "message": "Move"
+  },
+  "tm_move_title": {
+    "message": "Move \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_moved_to": {
+    "message": "Moved to $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_collections_one": {
+    "message": "$p1$ collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_collections_other": {
+    "message": "$p1$ collections",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_dups_closed_one": {
+    "message": "$p1$ duplicate tab closed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_dups_closed_other": {
+    "message": "$p1$ duplicate tabs closed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_as_col_one": {
+    "message": "$p1$ tab saved as a new collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_as_col_other": {
+    "message": "$p1$ tabs saved as a new collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_done_one": {
+    "message": "$p1$ tab saved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_done_other": {
+    "message": "$p1$ tabs saved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_one": {
+    "message": "$p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_other": {
+    "message": "$p1$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_saved_one": {
+    "message": "$p1$ tab saved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_saved_other": {
+    "message": "$p1$ tabs saved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_nb_search_aria": {
+    "message": "Search notes"
+  },
+  "tm_nb_search_ph": {
+    "message": "Search text, title, or address…"
+  },
+  "tm_new_collection": {
+    "message": "New collection"
+  },
+  "tm_new_drop": {
+    "message": "Drag tabs here to create a new collection"
+  },
+  "tm_new_space": {
+    "message": "New space"
+  },
+  "tm_new_tab": {
+    "message": "New Tab"
+  },
+  "tm_no_cols": {
+    "message": "No collections yet"
+  },
+  "tm_no_cols_hint": {
+    "message": "Drag tabs from the \"Open tabs\" panel here, or click \"Save session\" to save every open tab."
+  },
+  "tm_no_dup_tabs": {
+    "message": "No duplicate tabs"
+  },
+  "tm_no_dupes": {
+    "message": "No duplicate tabs"
+  },
+  "tm_no_results": {
+    "message": "No results"
+  },
+  "tm_note_empty": {
+    "message": "(empty note)"
+  },
+  "tm_notes_entry_title": {
+    "message": "All notes stuck on web pages"
+  },
+  "tm_notes_settings": {
+    "message": "Notes settings"
+  },
+  "tm_off": {
+    "message": "off"
+  },
+  "tm_off_notice": {
+    "message": "Tab Manager is off."
+  },
+  "tm_off_title": {
+    "message": "Tab Manager is off"
+  },
+  "tm_omnibox_default": {
+    "message": "Search saved tabs in Tab Manager"
+  },
+  "tm_open_all_aria": {
+    "message": "Open all tabs"
+  },
+  "tm_open_all_title": {
+    "message": "Open all in this window"
+  },
+  "tm_open_cur_one": {
+    "message": "Opening $p1$ tab from \"$p2$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_cur_other": {
+    "message": "Opening $p1$ tabs from \"$p2$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_grp_one": {
+    "message": "Opening $p1$ tab from \"$p2$\" as a tab group",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_grp_other": {
+    "message": "Opening $p1$ tabs from \"$p2$\" as a tab group",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_manager": {
+    "message": "Open Tab Manager"
+  },
+  "tm_open_palette": {
+    "message": "Search tabs, collections, or type a command…"
+  },
+  "tm_open_palette_aria": {
+    "message": "Search tabs, collections, or commands"
+  },
+  "tm_open_tabs": {
+    "message": "Open tabs"
+  },
+  "tm_open_win_one": {
+    "message": "Opening $p1$ tab from \"$p2$\" in a new window",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_win_other": {
+    "message": "Opening $p1$ tabs from \"$p2$\" in a new window",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_opening": {
+    "message": "Opening $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_options": {
+    "message": "Options"
+  },
+  "tm_page_title": {
+    "message": "Tab Manager"
+  },
+  "tm_pal_all_sub_1_1": {
+    "message": "$p1$ tab in $p2$ collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_1_n": {
+    "message": "$p1$ tab in $p2$ collections",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_n_1": {
+    "message": "$p1$ tabs in $p2$ collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_n_n": {
+    "message": "$p1$ tabs in $p2$ collections",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_aria": {
+    "message": "Search and commands"
+  },
+  "tm_pal_close": {
+    "message": "close"
+  },
+  "tm_pal_col_sub_one": {
+    "message": "Collection in $p2$ · $p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_col_sub_other": {
+    "message": "Collection in $p2$ · $p1$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_input_aria": {
+    "message": "Search saved tabs or commands"
+  },
+  "tm_pal_none": {
+    "message": "No matches. Try another word."
+  },
+  "tm_pal_note_sub": {
+    "message": "Note on $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_pal_open_tab": {
+    "message": "open tab"
+  },
+  "tm_pal_ph": {
+    "message": "Search saved tabs or type a command…"
+  },
+  "tm_pal_run": {
+    "message": "run"
+  },
+  "tm_pal_select": {
+    "message": "select"
+  },
+  "tm_pal_show_all": {
+    "message": "Show all results for \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_inbox_active": {
+    "message": "$p1$ (active space)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_new_col_opt": {
+    "message": "+ New collection…"
+  },
+  "tm_panel_new_name_ph": {
+    "message": "New collection name"
+  },
+  "tm_panel_save_all": {
+    "message": "Save all tabs in this window ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_save_to": {
+    "message": "Save to collection"
+  },
+  "tm_rename_space": {
+    "message": "Rename space"
+  },
+  "tm_results": {
+    "message": "Results"
+  },
+  "tm_row_remove_aria": {
+    "message": "Remove tab from collection"
+  },
+  "tm_save": {
+    "message": "Save"
+  },
+  "tm_save_failed": {
+    "message": "Couldn't save"
+  },
+  "tm_save_group": {
+    "message": "Save group"
+  },
+  "tm_save_session": {
+    "message": "Save session"
+  },
+  "tm_save_this_tab": {
+    "message": "Save this tab"
+  },
+  "tm_save_to_inbox": {
+    "message": "Save to \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_saved_in": {
+    "message": "Saved in \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_saved_inbox": {
+    "message": "Saved to \"$p1$\" in $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_saved_to": {
+    "message": "Saved to \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_n_one": {
+    "message": "$p1$ matching collection",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_n_other": {
+    "message": "$p1$ matching collections",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_title": {
+    "message": "Search results for \"$p1$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_session_name": {
+    "message": "Session $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_set_backup_desc": {
+    "message": "Export all spaces, collections, and tabs to a JSON file, or restore from a file (Toby exports work too)."
+  },
+  "tm_set_backup_kw": {
+    "message": "backup export import toby ekspor impor cadangan"
+  },
+  "tm_set_backup_title": {
+    "message": "Data backup"
+  },
+  "tm_set_bm_btn": {
+    "message": "Import bookmarks"
+  },
+  "tm_set_bm_desc": {
+    "message": "Each bookmark folder becomes one collection in the \"Chrome Bookmarks\" space. Chrome asks for permission to read bookmarks first."
+  },
+  "tm_set_bm_kw": {
+    "message": "bookmark bookmarks import penanda impor"
+  },
+  "tm_set_close_desc": {
+    "message": "Applies to \"Save session\" and the save button in the popup."
+  },
+  "tm_set_dash_desc": {
+    "message": "Spaces, collections, and saved tabs on the New Tab page."
+  },
+  "tm_set_dash_title": {
+    "message": "Dashboard"
+  },
+  "tm_set_desc": {
+    "message": "How tabs are saved and how your data is backed up."
+  },
+  "tm_set_export_json": {
+    "message": "Export JSON"
+  },
+  "tm_set_exported": {
+    "message": "Data exported to a JSON file"
+  },
+  "tm_set_import_json": {
+    "message": "Import JSON"
+  },
+  "tm_set_open_dash": {
+    "message": "Open dashboard"
+  },
+  "tm_set_sub": {
+    "message": "Save, backup"
+  },
+  "tm_settings": {
+    "message": "Settings"
+  },
+  "tm_space_created": {
+    "message": "Space \"$p1$\" created",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_space_deleted": {
+    "message": "Space deleted"
+  },
+  "tm_space_generic": {
+    "message": "Space"
+  },
+  "tm_space_name_label": {
+    "message": "Space name"
+  },
+  "tm_space_options": {
+    "message": "Space options"
+  },
+  "tm_spaces": {
+    "message": "Spaces"
+  },
+  "tm_star": {
+    "message": "Star"
+  },
+  "tm_star_aria": {
+    "message": "Star collection"
+  },
+  "tm_starred": {
+    "message": "Starred"
+  },
+  "tm_starred_empty": {
+    "message": "Star a collection to see it here."
+  },
+  "tm_starred_toast": {
+    "message": "\"$p1$\" starred",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_sticky_notes": {
+    "message": "Sticky Notes"
+  },
+  "tm_tab_group": {
+    "message": "Tab group"
+  },
+  "tm_tab_saved": {
+    "message": "Tab saved"
+  },
+  "tm_theme_aria_now": {
+    "message": "Switch theme (now: $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_theme_aria_to": {
+    "message": "Switch theme (to: $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_theme_dark": {
+    "message": "Dark theme (Malam)"
+  },
+  "tm_theme_failed": {
+    "message": "Couldn't switch theme"
+  },
+  "tm_theme_light": {
+    "message": "Light theme (Fajar)"
+  },
+  "tm_theme_switch": {
+    "message": "Switch theme"
+  },
+  "tm_theme_title": {
+    "message": "Switch theme: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_this_window": {
+    "message": "This window"
+  },
+  "tm_to_space": {
+    "message": "To space"
+  },
+  "tm_toby_space": {
+    "message": "Toby import"
+  },
+  "tm_try_other": {
+    "message": "Try a different keyword."
+  },
+  "tm_undo": {
+    "message": "Undo"
+  },
+  "tm_unfold_all": {
+    "message": "Expand all"
+  },
+  "tm_unnamed_group": {
+    "message": "Unnamed group"
+  },
+  "tm_unstar": {
+    "message": "Remove star"
+  },
+  "tm_urls_copied": {
+    "message": "URLs copied"
+  },
+  "tm_window_n": {
+    "message": "Window $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_zone_search": {
+    "message": "Search & commands"
+  },
+  "tr_art_desc": {
+    "message": "Foreign-language pages get a \"Translate this page\" button; on X, each foreign post gets its own button. You only pay when you click. Links and formatting are kept."
+  },
+  "tr_art_title": {
+    "message": "Translate buttons on articles & X"
+  },
+  "tr_auto_site": {
+    "message": "Translate automatically on this site"
+  },
+  "tr_cache_clear": {
+    "message": "Clear cache"
+  },
+  "tr_cache_desc": {
+    "message": "Translated videos and articles are kept so they cost nothing again. Summaries are saved in Sticky Notes."
+  },
+  "tr_cache_extra": {
+    "message": "cache clear delete hapus"
+  },
+  "tr_cache_title": {
+    "message": "Translation cache"
+  },
+  "tr_cap_aria": {
+    "message": "Daily spending limit in dollars"
+  },
+  "tr_cap_desc": {
+    "message": "After this limit, no calls are made to Claude until tomorrow. Spent today: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_cap_extra": {
+    "message": "cost limit budget price dollar biaya batas harga dolar"
+  },
+  "tr_cap_title": {
+    "message": "Daily spending limit (USD)"
+  },
+  "tr_continue": {
+    "message": "Continue translating"
+  },
+  "tr_err_bad_key": {
+    "message": "Invalid API key."
+  },
+  "tr_err_bad_request": {
+    "message": "Invalid request."
+  },
+  "tr_err_bad_site": {
+    "message": "Invalid site."
+  },
+  "tr_err_claude_status": {
+    "message": "Claude returned error $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_err_failed": {
+    "message": "Translation failed."
+  },
+  "tr_err_interrupted": {
+    "message": "The reply was interrupted."
+  },
+  "tr_err_key_no_access": {
+    "message": "API key has no access."
+  },
+  "tr_err_key_rejected": {
+    "message": "API key rejected."
+  },
+  "tr_err_limit": {
+    "message": "Daily spending limit reached."
+  },
+  "tr_err_mismatch": {
+    "message": "The translation does not match the original text."
+  },
+  "tr_err_need_key": {
+    "message": "Enter your Claude API key in the Translate & Summarize settings."
+  },
+  "tr_err_no_transcript": {
+    "message": "This video has no transcript."
+  },
+  "tr_err_not_translated": {
+    "message": "The model did not translate this text."
+  },
+  "tr_err_notes_off": {
+    "message": "Turn on Sticky Notes to save summaries."
+  },
+  "tr_err_off": {
+    "message": "Translate & Summarize is off."
+  },
+  "tr_err_page_silent": {
+    "message": "The page did not respond. Reload it and try again."
+  },
+  "tr_err_page_untranslatable": {
+    "message": "This page can't be translated."
+  },
+  "tr_err_rate": {
+    "message": "Too many requests, try again in a moment."
+  },
+  "tr_err_read_settings": {
+    "message": "Couldn't read settings."
+  },
+  "tr_err_refused": {
+    "message": "The model refused this text."
+  },
+  "tr_err_translate_failed": {
+    "message": "Translation failed."
+  },
+  "tr_err_truncated": {
+    "message": "The reply was cut off."
+  },
+  "tr_err_unreachable": {
+    "message": "Can't reach Claude."
+  },
+  "tr_failed_retry": {
+    "message": "Failed, try again"
+  },
+  "tr_failed_with": {
+    "message": "Failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_hide_translation": {
+    "message": "Hide translation"
+  },
+  "tr_info_need_key": {
+    "message": "Enter your Claude API key in settings to use this feature."
+  },
+  "tr_info_translating_page": {
+    "message": "Translating on the page."
+  },
+  "tr_info_web_only": {
+    "message": "Only web pages (http/https) can be translated."
+  },
+  "tr_info_youtube": {
+    "message": "On YouTube, the \"Translate subtitles\" and \"Summarize\" buttons are at the top right of the video."
+  },
+  "tr_key_clear": {
+    "message": "Delete"
+  },
+  "tr_key_desc": {
+    "message": "Stored only in this browser and used only by the extension to call Claude. Don't share this Chrome profile."
+  },
+  "tr_key_extra": {
+    "message": "api key anthropic claude kunci"
+  },
+  "tr_key_save": {
+    "message": "Save"
+  },
+  "tr_key_saved": {
+    "message": "Saved: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_key_title": {
+    "message": "Claude API key"
+  },
+  "tr_lang_desc": {
+    "message": "Subtitles, summaries, and articles are translated into this language."
+  },
+  "tr_lang_extra": {
+    "message": "language bahasa"
+  },
+  "tr_lang_title": {
+    "message": "Target language"
+  },
+  "tr_locked": {
+    "message": "Browser locked"
+  },
+  "tr_locked_dot": {
+    "message": "Browser locked."
+  },
+  "tr_no_answer": {
+    "message": "no answer"
+  },
+  "tr_open_settings": {
+    "message": "Set up Translate & Summarize"
+  },
+  "tr_set_desc": {
+    "message": "YouTube subtitle translation, summaries saved to Sticky Notes, and article translation use Claude Haiku."
+  },
+  "tr_set_sub": {
+    "message": "API key, language, spending limit"
+  },
+  "tr_show_original": {
+    "message": "Show original"
+  },
+  "tr_show_translation": {
+    "message": "Show translation"
+  },
+  "tr_site_remove": {
+    "message": "Remove"
+  },
+  "tr_sites_desc": {
+    "message": "Add a site with the button in the popup while it is open."
+  },
+  "tr_sites_empty": {
+    "message": "None yet."
+  },
+  "tr_sites_extra": {
+    "message": "sites except exclude situs kecuali"
+  },
+  "tr_sites_title": {
+    "message": "Sites not translated"
+  },
+  "tr_skip_site": {
+    "message": "Don't translate this site"
+  },
+  "tr_spend_today": {
+    "message": "Spent today: $p1$ of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tr_status_limit": {
+    "message": "daily limit reached"
+  },
+  "tr_status_need_key": {
+    "message": "API key needed"
+  },
+  "tr_status_off": {
+    "message": "off"
+  },
+  "tr_status_on": {
+    "message": "on"
+  },
+  "tr_subs_desc": {
+    "message": "Foreign-language videos with a transcript get \"Translate subtitles\" and \"Summarize\" buttons. You only pay when you click; videos already translated show right away. Music videos are skipped."
+  },
+  "tr_subs_title": {
+    "message": "Translated YouTube subtitles"
+  },
+  "tr_summary_prefix": {
+    "message": "Summary:"
+  },
+  "tr_text_changed": {
+    "message": "Text changed, click again"
+  },
+  "tr_this_tab": {
+    "message": "This tab"
+  },
+  "tr_to_english": {
+    "message": "Change to English"
+  },
+  "tr_translate": {
+    "message": "Translate"
+  },
+  "tr_translate_page": {
+    "message": "Translate this page"
+  },
+  "tr_translating": {
+    "message": "Translating…"
+  },
+  "tr_view_translation": {
+    "message": "Show translation"
+  },
+  "tr_wa_rejected": {
+    "message": "WhatsApp rejected the replacement text"
+  },
+  "tr_yt_exists": {
+    "message": "Already in Notes"
+  },
+  "tr_yt_hide_aria": {
+    "message": "Hide translated subtitles for this video"
+  },
+  "tr_yt_region": {
+    "message": "Translated subtitles"
+  },
+  "tr_yt_saved": {
+    "message": "Saved to Notes"
+  },
+  "tr_yt_summarize": {
+    "message": "Summarize"
+  },
+  "tr_yt_summarize_aria": {
+    "message": "Summarize this video into a sticky note"
+  },
+  "tr_yt_summarizing": {
+    "message": "Summarizing…"
+  },
+  "tr_yt_summary_failed": {
+    "message": "Summary failed."
+  },
+  "tr_yt_translate": {
+    "message": "Translate subtitles"
+  },
+  "tr_yt_translate_aria": {
+    "message": "Translate this video's subtitles"
+  },
+  "ui_welcome_skip": {
+    "message": "Skip"
+  },
+  "ui_welcome_tag": {
+    "message": "Your private browsing space. Locked down, tabs in order, ad-free."
+  },
+  "un_disable": {
+    "message": "Turn off for this site"
+  },
+  "un_enable": {
+    "message": "Turn on for this site"
+  },
+  "un_err_bad_site": {
+    "message": "Invalid site."
+  },
+  "un_foot": {
+    "message": "Right-click, text selection, and Ctrl+C are restored on all sites except the excluded ones. Changes apply after the page is reloaded."
+  },
+  "un_list_desc": {
+    "message": "On these sites right-click is not unlocked, usually because the site has its own right-click menu (editor, chat, map). Add them from the popup on the site."
+  },
+  "un_list_kw": {
+    "message": "site excluded except right click copy situs kecuali klik kanan"
+  },
+  "un_list_title": {
+    "message": "Excluded sites"
+  },
+  "un_none": {
+    "message": "None. Right-click is unlocked on all sites."
+  },
+  "un_remove": {
+    "message": "Remove"
+  },
+  "un_reset": {
+    "message": "Restore default list"
+  },
+  "un_set_desc": {
+    "message": "Restores right-click, text selection, and copy on sites that block them."
+  },
+  "un_set_sub": {
+    "message": "Excluded sites"
+  },
+  "un_state_off": {
+    "message": "Excluded on this site"
+  },
+  "un_state_on": {
+    "message": "Active on this site"
+  },
+  "un_status_off": {
+    "message": "off"
+  },
+  "un_status_on": {
+    "message": "on"
+  },
+  "un_this_tab": {
+    "message": "This tab"
+  },
+  "un_web_only": {
+    "message": "Websites only"
+  }
+}

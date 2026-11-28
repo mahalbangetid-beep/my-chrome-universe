@@ -1,6 +1,7 @@
 // Zone 2: the active space's head and its grid of collections (rows, menus, drag and drop).
 // Every data write goes through runOp / tm:* messages; the page re-renders from storage changes.
-import { send, runOp, faviconUrl, h } from '../common.js';
+import { send, runOp, faviconUrl, h, tn2 } from '../common.js';
+import { t, tn } from '../../../core/i18n.js';
 import { icon } from '../../../ui/icons.js';
 import { animate, motionLevel, toast, wait } from '../../../ui/motion.js';
 import { act, askText, confirmDanger, openDialog, showMenu } from './dialogs.js';
@@ -112,7 +113,7 @@ async function dropIntoCollection(drag, event, collectionId, index) {
   const tabs = droppedTabs(drag, event);
   if (!tabs.length) return;
   const name = findCollection(collectionId)?.collection.name;
-  const result = await act(runOp({ type: 'card/add', collectionId, tabs, index }), name ? `Disimpan ke “${clip(name, 40)}”` : 'Tab disimpan');
+  const result = await act(runOp({ type: 'card/add', collectionId, tabs, index }), name ? t('tm_saved_to', clip(name, 40)) : t('tm_tab_saved'));
   if (result.ok) {
     ctx.sky?.burstAt(colEl(collectionId) || $('cols'), 16);
     await afterTabsSaved(drag);
@@ -123,14 +124,14 @@ async function dropIntoCollection(drag, event, collectionId, index) {
 
 function renderHead(space, enter) {
   const data = ctx.getData();
-  $('space-meta').textContent = `${space.collections.length} koleksi · ${tabCount(space)} tab`;
+  $('space-meta').textContent = tn2('tm_head_meta', space.collections.length, tabCount(space));
   $('space-title').replaceChildren(
     h('span', { class: 'planet', style: `--pc:${planetColor(data.spaces.indexOf(space))}` }),
     h('span', { class: 'title-text' }, space.name));
   $('main-actions').hidden = false;
   const allCollapsed = space.collections.length > 0 && space.collections.every((c) => c.collapsed);
   $('fold-all').hidden = space.collections.length === 0;
-  $('fold-all').querySelector('span').textContent = allCollapsed ? 'Bentangkan semua' : 'Lipat semua';
+  $('fold-all').querySelector('span').textContent = allCollapsed ? t('tm_unfold_all') : t('tm_fold_all');
   if (enter) pulse($('main-head'), 'enter');
 }
 
@@ -173,11 +174,11 @@ function syncFlags(el, col, searching = false) {
   if (!foldPending.has(el)) el.classList.toggle('collapsed', collapsed);
   const fold = el.querySelector('.col-fold');
   fold.setAttribute('aria-expanded', String(!el.classList.contains('collapsed')));
-  fold.title = el.classList.contains('collapsed') ? 'Bentangkan' : 'Lipat';
+  fold.title = el.classList.contains('collapsed') ? t('tm_expand') : t('tm_collapse');
   const star = el.querySelector('.star-btn');
   star.classList.toggle('on', col.starred);
   star.setAttribute('aria-pressed', String(col.starred));
-  star.title = col.starred ? 'Hapus bintang' : 'Beri bintang';
+  star.title = col.starred ? t('tm_unstar') : t('tm_star');
 }
 
 function rowView(card, flash, searching) {
@@ -186,8 +187,8 @@ function rowView(card, flash, searching) {
       class: 'row-link', href: card.url, target: '_blank', rel: 'noopener', draggable: 'false', title: `${card.title}\n${card.url}`,
       onclick: () => pulse(li, 'opening'),
     }, favicon(card.url), h('span', { class: 'row-text' }, h('span', { class: 'row-title' }, card.title), h('span', { class: 'row-url' }, shortUrl(card.url)))),
-    h('button', { type: 'button', class: 'icon-btn xs row-edit', 'aria-label': 'Edit tab', title: 'Edit', onclick: () => editCard(card.id) }, icon('edit')),
-    h('button', { type: 'button', class: 'icon-btn xs row-x', 'aria-label': 'Hapus tab dari koleksi', title: 'Hapus', onclick: () => deleteCard(card.id, li) }, icon('x')));
+    h('button', { type: 'button', class: 'icon-btn xs row-edit', 'aria-label': t('tm_edit_tab'), title: t('tm_edit'), onclick: () => editCard(card.id) }, icon('edit')),
+    h('button', { type: 'button', class: 'icon-btn xs row-x', 'aria-label': t('tm_row_remove_aria'), title: t('tm_delete'), onclick: () => deleteCard(card.id, li) }, icon('x')));
   li.addEventListener('keydown', (e) => {
     if (e.key === 'Delete' && !e.target.closest('button')) deleteCard(card.id, li);
   });
@@ -200,17 +201,17 @@ function colView(col, { cards = col.cards, flash = new Set(), searchSpace = null
   const searching = Boolean(searchSpace);
   const id = col.id;
   const head = h('header', { class: 'col-head', draggable: searching ? null : 'true' },
-    h('button', { type: 'button', class: 'icon-btn sm col-fold', 'aria-label': 'Lipat atau buka koleksi', hidden: searching, onclick: () => toggleFold(id) }, icon('chevronDown')),
-    h('h3', { class: 'col-name', title: 'Klik dua kali untuk ganti nama', ondblclick: () => startRename(id) }, col.name),
-    h('span', { class: 'pill' }, col.cards.length),
+    h('button', { type: 'button', class: 'icon-btn sm col-fold', 'aria-label': t('tm_fold_aria'), hidden: searching, onclick: () => toggleFold(id) }, icon('chevronDown')),
+    h('h3', { class: 'col-name', title: t('tm_dblclick_rename'), ondblclick: () => startRename(id) }, col.name),
+    h('span', { class: 'pill', 'data-one': col.cards.length === 1 ? '' : null }, col.cards.length),
     searching && h('span', { class: 'col-space', title: searchSpace.name }, searchSpace.name),
     h('div', { class: 'col-actions' },
-      h('button', { type: 'button', class: 'icon-btn sm star-btn', 'aria-label': 'Bintangi koleksi', onclick: (e) => toggleStar(id, e.currentTarget) }, icon('star')),
-      h('button', { type: 'button', class: 'icon-btn sm open-all', 'aria-label': 'Buka semua tab', title: 'Buka semua di jendela ini', onclick: () => openAll(id) }, icon('external')),
-      h('button', { type: 'button', class: 'icon-btn sm col-more', 'aria-label': 'Opsi koleksi', title: 'Opsi', 'aria-haspopup': 'menu', onclick: (e) => collectionMenu(e.currentTarget, id) }, icon('more'))));
+      h('button', { type: 'button', class: 'icon-btn sm star-btn', 'aria-label': t('tm_star_aria'), onclick: (e) => toggleStar(id, e.currentTarget) }, icon('star')),
+      h('button', { type: 'button', class: 'icon-btn sm open-all', 'aria-label': t('tm_open_all_aria'), title: t('tm_open_all_title'), onclick: () => openAll(id) }, icon('external')),
+      h('button', { type: 'button', class: 'icon-btn sm col-more', 'aria-label': t('tm_col_options'), title: t('tm_options'), 'aria-haspopup': 'menu', onclick: (e) => collectionMenu(e.currentTarget, id) }, icon('more'))));
   const body = h('div', {}, cards.length
     ? h('ul', { class: 'rows' }, cards.map((card) => rowView(card, flash, searching)))
-    : h('p', { class: 'col-empty' }, 'Koleksi kosong. Tarik tab ke sini.'));
+    : h('p', { class: 'col-empty' }, t('tm_col_empty')));
   const el = h('article', { class: 'col glow', dataset: { id } }, head, h('div', { class: 'col-body' }, body));
   syncFlags(el, col, searching);
   orderHead(head, styleHas('strip'));
@@ -266,7 +267,7 @@ function colView(col, { cards = col.cards, flash = new Set(), searchSpace = null
 }
 
 function newDropZone() {
-  const el = h('div', { class: 'new-drop' }, h('div', {}, icon('plus'), 'Tarik tab ke sini untuk membuat koleksi baru'));
+  const el = h('div', { class: 'new-drop' }, h('div', {}, icon('plus'), t('tm_new_drop')));
   el.addEventListener('dragover', (e) => {
     const drag = currentDrag(e);
     if (!drag || drag.kind === 'collection') return;
@@ -282,13 +283,13 @@ function newDropZone() {
     const space = activeSpace();
     const index = space.collections.length;
     if (drag.kind === 'card') {
-      const created = await runOp({ type: 'collection/create', spaceId: space.id, name: 'Koleksi baru', index });
-      if (created?.ok) await act(runOp({ type: 'card/move', cardId: drag.cardId, toCollectionId: created.id, index: 0 }), 'Koleksi baru dibuat');
+      const created = await runOp({ type: 'collection/create', spaceId: space.id, name: t('tm_new_collection'), index });
+      if (created?.ok) await act(runOp({ type: 'card/move', cardId: drag.cardId, toCollectionId: created.id, index: 0 }), t('tm_col_created'));
       return;
     }
     const tabs = droppedTabs(drag, e);
     if (!tabs.length) return;
-    const result = await act(runOp({ type: 'collection/create', spaceId: space.id, name: 'Koleksi baru', tabs, index }), 'Koleksi baru dibuat');
+    const result = await act(runOp({ type: 'collection/create', spaceId: space.id, name: t('tm_new_collection'), tabs, index }), t('tm_col_created'));
     if (result.ok) await afterTabsSaved(drag);
   });
   return el;
@@ -344,8 +345,8 @@ export function renderCollections(space, { enter = false, flashId = null } = {})
   for (const id of rendered.keys()) if (!seen.has(id)) rendered.delete(id);
 
   if (!space.collections.length) {
-    emptyNote ||= h('div', { class: 'empty-space' }, h('strong', {}, 'Belum ada koleksi'),
-      'Tarik tab dari panel “Tab terbuka” ke sini, atau klik “Simpan sesi” untuk menyimpan semua tab yang terbuka.');
+    emptyNote ||= h('div', { class: 'empty-space' }, h('strong', {}, t('tm_no_cols')),
+      t('tm_no_cols_hint'));
     nodes.push(emptyNote);
   }
   dropZone ||= newDropZone();
@@ -366,12 +367,12 @@ export function renderSearch(results, query) {
   shownSpaceId = null;
   rendered.clear();
   knownCols = new Set();
-  $('space-meta').textContent = `${results.length} koleksi cocok`;
-  $('space-title').replaceChildren(icon('search'), h('span', { class: 'title-text' }, `Hasil pencarian “${query}”`));
+  $('space-meta').textContent = tn('tm_search_n', results.length);
+  $('space-title').replaceChildren(icon('search'), h('span', { class: 'title-text' }, t('tm_search_title', query)));
   $('main-actions').hidden = true;
   $('cols').replaceChildren(...(results.length
     ? results.map((r) => colView(r.collection, { cards: r.cards, searchSpace: r.space }))
-    : [h('div', { class: 'empty-space' }, h('strong', {}, 'Tidak ada hasil'), 'Coba kata kunci lain.')]));
+    : [h('div', { class: 'empty-space' }, h('strong', {}, t('tm_no_results')), t('tm_try_other'))]));
 }
 
 // Space switch: the old content slides away, the new one enters from depth.
@@ -421,7 +422,7 @@ export function foldAll() {
       el.classList.toggle('collapsed', fold);
     }, i * 60);
   });
-  $('fold-all').querySelector('span').textContent = fold ? 'Bentangkan semua' : 'Lipat semua';
+  $('fold-all').querySelector('span').textContent = fold ? t('tm_unfold_all') : t('tm_fold_all');
   runOp({ type: 'collection/setCollapsedAll', spaceId: space.id, collapsed: fold });
 }
 
@@ -434,7 +435,7 @@ function toggleStar(collectionId, button) {
   button.setAttribute('aria-pressed', String(starred));
   if (starred) {
     ctx.sky?.burstAt(button, 26, STAR_SPARKS);
-    toast(`“${clip(found.collection.name, 40)}” dibintangi`, { icon: 'star' });
+    toast(t('tm_starred_toast', clip(found.collection.name, 40)), { icon: 'star' });
   }
   runOp({ type: 'collection/update', collectionId, starred });
 }
@@ -446,9 +447,9 @@ async function openCollection(collectionId, mode) {
   if (el && !el.classList.contains('collapsed')) {
     [...el.querySelectorAll('.row')].slice(0, STAGGER_MAX).forEach((row, i) => setTimeout(() => pulse(row, 'opening'), fast() ? 0 : i * 90));
   }
-  const where = { current: '', window: ' di jendela baru', group: ' sebagai grup tab' }[mode];
+  const key = { current: 'tm_open_cur', window: 'tm_open_win', group: 'tm_open_grp' }[mode];
   await act(send('tm:openCollection', { collectionId, mode }),
-    `Membuka ${found.collection.cards.length} tab dari “${clip(found.collection.name, 40)}”${where}`, 'external');
+    tn(key, found.collection.cards.length, clip(found.collection.name, 40)), 'external');
 }
 
 const openAll = (collectionId) => openCollection(collectionId, 'current');
@@ -487,7 +488,7 @@ export function startRename(collectionId) {
 }
 
 export async function addCollection() {
-  const result = await act(runOp({ type: 'collection/create', spaceId: activeSpace().id, name: 'Koleksi baru', index: 0 }));
+  const result = await act(runOp({ type: 'collection/create', spaceId: activeSpace().id, name: t('tm_new_collection'), index: 0 }));
   if (!result?.ok) return;
   const el = await whenCol(result.id);
   if (!el) return;
@@ -500,20 +501,20 @@ async function moveCollection(collectionId) {
   const found = findCollection(collectionId);
   if (!found) return;
   const others = ctx.getData().spaces.filter((s) => s.id !== found.space.id);
-  if (!others.length) return toast('Buat ruang lain dulu', { icon: 'info' });
+  if (!others.length) return toast(t('tm_make_space_first'), { icon: 'info' });
   const result = await openDialog({
-    title: `Pindahkan “${clip(found.collection.name, 40)}”`,
-    fields: [{ name: 'spaceId', label: 'Ke ruang', value: others[0].id, options: others.map((s) => ({ value: s.id, label: s.name })) }],
-    submitLabel: 'Pindahkan',
+    title: t('tm_move_title', clip(found.collection.name, 40)),
+    fields: [{ name: 'spaceId', label: t('tm_to_space'), value: others[0].id, options: others.map((s) => ({ value: s.id, label: s.name })) }],
+    submitLabel: t('tm_move'),
   });
-  if (result) await act(runOp({ type: 'collection/move', collectionId, toSpaceId: result.spaceId, index: 0 }), 'Koleksi dipindahkan');
+  if (result) await act(runOp({ type: 'collection/move', collectionId, toSpaceId: result.spaceId, index: 0 }), t('tm_col_moved'));
 }
 
 async function copyUrls(collectionId) {
   const found = findCollection(collectionId);
   if (!found) return;
   await navigator.clipboard.writeText(found.collection.cards.map((c) => c.url).join('\n'));
-  toast('URL disalin', { icon: 'copy' });
+  toast(t('tm_urls_copied'), { icon: 'copy' });
 }
 
 // Deleting is undoable from the toast: the collection is recreated in place with its tabs.
@@ -527,10 +528,10 @@ async function deleteCollection(collectionId) {
   await out?.finished.catch(() => {});
   const result = await act(runOp({ type: 'collection/delete', collectionId }));
   if (!result?.ok) return void out?.cancel();
-  toast(`Koleksi “${clip(collection.name, 40)}” dihapus`, {
+  toast(t('tm_col_deleted', clip(collection.name, 40)), {
     icon: 'trash',
     action: {
-      label: 'Urungkan',
+      label: t('tm_undo'),
       run: async () => {
         const restored = await act(runOp({
           type: 'collection/create', spaceId: space.id, name: collection.name, index,
@@ -546,20 +547,20 @@ async function deleteCollection(collectionId) {
 
 function collectionMenu(anchor, collectionId) {
   showMenu(anchor, [
-    { ic: 'external', label: 'Buka di jendela ini', run: () => openCollection(collectionId, 'current') },
-    { ic: 'window', label: 'Buka di jendela baru', run: () => openCollection(collectionId, 'window') },
-    { ic: 'group', label: 'Buka sebagai grup tab', run: () => openCollection(collectionId, 'group') },
+    { ic: 'external', label: t('tm_m_open_here'), run: () => openCollection(collectionId, 'current') },
+    { ic: 'window', label: t('tm_m_open_win'), run: () => openCollection(collectionId, 'window') },
+    { ic: 'group', label: t('tm_m_open_grp'), run: () => openCollection(collectionId, 'group') },
     '-',
-    { ic: 'edit', label: 'Ganti nama', run: () => startRename(collectionId) },
-    { ic: 'folder', label: 'Pindah ke ruang lain…', run: () => moveCollection(collectionId) },
+    { ic: 'edit', label: t('tm_m_rename'), run: () => startRename(collectionId) },
+    { ic: 'folder', label: t('tm_m_move'), run: () => moveCollection(collectionId) },
     {
       ic: 'copy',
-      label: 'Hapus tab ganda di koleksi ini',
-      run: () => act(runOp({ type: 'collection/dedupe', collectionId }), (r) => (r.removed ? `${r.removed} tab ganda dihapus` : 'Tidak ada tab ganda')),
+      label: t('tm_m_dedupe'),
+      run: () => act(runOp({ type: 'collection/dedupe', collectionId }), (r) => (r.removed ? tn('tm_dedupe_removed', r.removed) : t('tm_no_dupes'))),
     },
-    { ic: 'link', label: 'Salin semua URL', run: () => copyUrls(collectionId) },
+    { ic: 'link', label: t('tm_m_copy_urls'), run: () => copyUrls(collectionId) },
     '-',
-    { ic: 'trash', label: 'Hapus koleksi', danger: true, run: () => deleteCollection(collectionId) },
+    { ic: 'trash', label: t('tm_m_delete_col'), danger: true, run: () => deleteCollection(collectionId) },
   ]);
 }
 
@@ -569,9 +570,9 @@ async function editCard(cardId) {
   const found = findCard(cardId);
   if (!found) return;
   const result = await openDialog({
-    title: 'Edit tab',
+    title: t('tm_edit_tab'),
     fields: [
-      { name: 'title', label: 'Judul', value: found.card.title, required: true },
+      { name: 'title', label: t('tm_field_title'), value: found.card.title, required: true },
       { name: 'url', label: 'URL', value: found.card.url, type: 'url', required: true },
     ],
   });
@@ -589,9 +590,9 @@ async function deleteCard(cardId, li) {
   await out?.finished.catch(() => {});
   const result = await act(runOp({ type: 'card/delete', cardId }));
   if (!result?.ok) return void out?.cancel();
-  toast(`“${clip(card.title)}” dihapus`, {
+  toast(t('tm_card_deleted', clip(card.title)), {
     icon: 'trash',
-    action: { label: 'Urungkan', run: () => act(runOp({ type: 'card/add', collectionId: collection.id, tabs: [{ url: card.url, title: card.title }], index })) },
+    action: { label: t('tm_undo'), run: () => act(runOp({ type: 'card/add', collectionId: collection.id, tabs: [{ url: card.url, title: card.title }], index })) },
   });
 }
 
@@ -604,20 +605,20 @@ export function spaceMenu(anchor, spaceId) {
   showMenu(anchor, [
     {
       ic: 'edit',
-      label: 'Ganti nama ruang',
+      label: t('tm_rename_space'),
       run: async () => {
-        const name = await askText('Ganti nama ruang', 'Nama ruang', space.name);
+        const name = await askText(t('tm_rename_space'), t('tm_space_name_label'), space.name);
         if (name) await act(runOp({ type: 'space/rename', spaceId, name }));
       },
     },
     data.spaces.length > 1 && {
       ic: 'trash',
-      label: 'Hapus ruang',
+      label: t('tm_delete_space'),
       danger: true,
       run: async () => {
         const count = space.collections.length;
-        const message = count ? `Ruang “${space.name}” dan ${count} koleksi di dalamnya akan dihapus.` : `Hapus ruang “${space.name}”?`;
-        if (await confirmDanger('Hapus ruang?', message)) await act(runOp({ type: 'space/delete', spaceId }), 'Ruang dihapus', 'trash');
+        const message = count ? tn('tm_del_space_msg', count, space.name) : t('tm_del_space_empty', space.name);
+        if (await confirmDanger(t('tm_del_space_title'), message)) await act(runOp({ type: 'space/delete', spaceId }), t('tm_space_deleted'), 'trash');
       },
     },
   ]);

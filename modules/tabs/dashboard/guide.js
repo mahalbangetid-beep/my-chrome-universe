@@ -1,11 +1,19 @@
 // Framework guide: numbered tags on the four zones plus a card explaining them. Shown
 // automatically once (storage.local['tm:guideSeen']) and any time from the (?) button.
 import { wait } from '../../../ui/motion.js';
+import { t } from '../../../core/i18n.js';
+import { h } from '../common.js';
 
 const $ = (id) => document.getElementById(id);
 export const GUIDE_KEY = 'tm:guideSeen';
 
 let beforeShow = () => {};
+
+// The search step holds a key name inside its sentence: the {1} slot becomes the .kbd-name span (newtab.js sets it to ⌘ K on a Mac).
+{
+  const [before, after] = t('tm_guide_search', '\u0001').split('\u0001');
+  $('guide-search').replaceChildren(before, h('span', { class: 'kbd-name' }, 'Ctrl K'), after ?? '');
+}
 
 export function setupGuide(options = {}) {
   beforeShow = options.beforeShow || beforeShow;

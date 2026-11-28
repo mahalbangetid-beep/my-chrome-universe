@@ -1,0 +1,399 @@
+{
+  "core_mod_notes": {
+    "en": "Sticky Notes",
+    "id": "Catatan Tempel"
+  },
+  "core_mod_translate": {
+    "en": "Translate & Summarize",
+    "id": "Terjemah & Ringkas"
+  },
+  "core_mod_unlock": {
+    "en": "Right-Click Unlock",
+    "id": "Buka Klik Kanan"
+  },
+  "core_mod_on": {
+    "en": "{1} turned on",
+    "id": "{1} diaktifkan",
+    "note": "{1} = module name"
+  },
+  "core_mod_off": {
+    "en": "{1} turned off",
+    "id": "{1} dimatikan",
+    "note": "{1} = module name"
+  },
+  "core_err_lock_use": {
+    "en": "Use the Browser Lock settings",
+    "id": "Gunakan pengaturan Browser Lock"
+  },
+  "core_err_unknown_module": {
+    "en": "Unknown module",
+    "id": "Modul tidak dikenal"
+  },
+  "core_err_bad_request": {
+    "en": "Invalid request.",
+    "id": "Permintaan tidak valid."
+  },
+  "core_err_style_na": {
+    "en": "This setting does not apply to the active style.",
+    "id": "Pengaturan tidak berlaku untuk gaya yang aktif."
+  },
+  "core_err_save_failed": {
+    "en": "Couldn't save",
+    "id": "Gagal menyimpan"
+  },
+  "core_err_locked": {
+    "en": "The browser is locked.",
+    "id": "Browser sedang terkunci."
+  },
+  "core_guard_setup_title": {
+    "en": "Create a password first.",
+    "id": "Buat password terlebih dahulu."
+  },
+  "core_guard_setup_text": {
+    "en": "Browser Lock needs a password before the other modules can be used.",
+    "id": "Browser Lock butuh password sebelum modul lain bisa dipakai."
+  },
+  "core_guard_setup_btn": {
+    "en": "Create password",
+    "id": "Buat password"
+  },
+  "core_guard_locked_title": {
+    "en": "Browser locked.",
+    "id": "Browser terkunci."
+  },
+  "core_guard_locked_popup": {
+    "en": "Open the lock screen and enter your password to continue.",
+    "id": "Buka layar kunci dan masukkan password untuk melanjutkan."
+  },
+  "core_guard_locked_tab": {
+    "en": "Enter your password on the lock screen to continue.",
+    "id": "Masukkan password di layar kunci untuk melanjutkan."
+  },
+  "core_guard_open_lock": {
+    "en": "Open lock screen",
+    "id": "Buka layar kunci"
+  },
+  "core_off_title": {
+    "en": "This feature is turned off.",
+    "id": "Fitur ini sedang nonaktif."
+  },
+  "core_off_hint": {
+    "en": "Turn it on with the switch on its card on the popup's home page.",
+    "id": "Nyalakan lewat sakelar di kartunya pada halaman utama popup."
+  },
+  "popup_back": {
+    "en": "Back",
+    "id": "Kembali"
+  },
+  "popup_settings": {
+    "en": "Settings",
+    "id": "Pengaturan"
+  },
+  "popup_modules": {
+    "en": "Modules",
+    "id": "Modul"
+  },
+  "popup_lock_now": {
+    "en": "Lock now",
+    "id": "Kunci sekarang"
+  },
+  "popup_switch": {
+    "en": "{1} on",
+    "id": "{1} aktif",
+    "note": "{1} = module name; label of its on/off switch"
+  },
+  "popup_lock_enabled": {
+    "en": "Browser Lock is on",
+    "id": "Browser Lock diaktifkan"
+  },
+  "popup_status_lock_off": {
+    "en": "Browser Lock off",
+    "id": "Browser Lock nonaktif"
+  },
+  "popup_status_idle_one": {
+    "en": "Unlocked · auto-lock after {1} minute",
+    "id": "Terbuka · kunci otomatis {1} menit"
+  },
+  "popup_status_idle_other": {
+    "en": "Unlocked · auto-lock after {1} minutes",
+    "id": "Terbuka · kunci otomatis {1} menit"
+  },
+  "popup_status_idle_never": {
+    "en": "Unlocked · auto-lock off",
+    "id": "Terbuka · kunci otomatis mati"
+  },
+  "popup_panel_failed": {
+    "en": "The panel failed to load.",
+    "id": "Panel gagal dimuat."
+  },
+  "popup_lock_failed": {
+    "en": "Couldn't lock the browser",
+    "id": "Gagal mengunci browser"
+  },
+  "opt_title": {
+    "en": "Settings - My Chrome Universe",
+    "id": "Pengaturan - My Chrome Universe"
+  },
+  "opt_settings": {
+    "en": "Settings",
+    "id": "Pengaturan"
+  },
+  "opt_nav_aria": {
+    "en": "Settings sections",
+    "id": "Bagian pengaturan"
+  },
+  "opt_back_tabs": {
+    "en": "Back to Tab Manager",
+    "id": "Kembali ke Tab Manager"
+  },
+  "opt_intro": {
+    "en": "All modules are managed in one place. Changes are saved right away.",
+    "id": "Semua modul diatur di satu tempat. Perubahan langsung tersimpan."
+  },
+  "opt_search_ph": {
+    "en": "Search settings, e.g. password, YouTube, motion",
+    "id": "Cari pengaturan, mis. password, YouTube, animasi"
+  },
+  "opt_search_aria": {
+    "en": "Search settings",
+    "id": "Cari pengaturan"
+  },
+  "opt_saved": {
+    "en": "Saved",
+    "id": "Tersimpan"
+  },
+  "opt_saved_at": {
+    "en": "Saved {1}",
+    "id": "Tersimpan {1}",
+    "note": "{1} = time HH.MM"
+  },
+  "opt_general": {
+    "en": "General",
+    "id": "Umum"
+  },
+  "opt_about": {
+    "en": "About",
+    "id": "Tentang"
+  },
+  "opt_no_match": {
+    "en": "No settings match. Try another word.",
+    "id": "Tidak ada pengaturan yang cocok. Coba kata lain."
+  },
+  "opt_section_failed": {
+    "en": "This section failed to load: {1}",
+    "id": "Bagian ini gagal dimuat: {1}"
+  },
+  "gen_style_title": {
+    "en": "Style",
+    "id": "Gaya"
+  },
+  "gen_style_desc": {
+    "en": "Semesta: deep space, as it looks today. Jalur: wayfinding signs, flat and bold.",
+    "id": "Semesta: luar angkasa seperti sekarang. Jalur: rambu penunjuk jalan, datar dan tegas."
+  },
+  "gen_style_toast": {
+    "en": "Style: {1}",
+    "id": "Gaya: {1}"
+  },
+  "gen_theme_title": {
+    "en": "Theme",
+    "id": "Tema"
+  },
+  "gen_theme_desc": {
+    "en": "Dark: a night in deep space. Light: a dawn sky with soft aurora. Auto follows the system theme.",
+    "id": "Gelap: luar angkasa malam. Terang: langit fajar dengan aurora lembut. Otomatis mengikuti tema sistem."
+  },
+  "gen_theme_toast": {
+    "en": "Theme: {1}",
+    "id": "Tema: {1}"
+  },
+  "gen_theme_auto": {
+    "en": "Auto",
+    "id": "Otomatis"
+  },
+  "gen_theme_light": {
+    "en": "Light",
+    "id": "Terang"
+  },
+  "gen_theme_dark": {
+    "en": "Dark",
+    "id": "Gelap"
+  },
+  "gen_motion_title": {
+    "en": "Motion",
+    "id": "Tingkat animasi"
+  },
+  "gen_motion_desc": {
+    "en": "Full: everything moves. Balanced: core animations only. Minimal: almost no motion, for slow computers or tired eyes.",
+    "id": "Penuh: semua elemen bergerak. Seimbang: animasi inti saja. Minim: hampir tanpa gerak, untuk komputer lambat atau mata yang mudah lelah."
+  },
+  "gen_motion_toast": {
+    "en": "Motion: {1}",
+    "id": "Tingkat animasi: {1}"
+  },
+  "gen_motion_full": {
+    "en": "Full",
+    "id": "Penuh"
+  },
+  "gen_motion_balanced": {
+    "en": "Balanced",
+    "id": "Seimbang"
+  },
+  "gen_motion_minimal": {
+    "en": "Minimal",
+    "id": "Minim"
+  },
+  "gen_accent_title": {
+    "en": "Accent color",
+    "id": "Warna aksen"
+  },
+  "gen_accent_desc": {
+    "en": "Used for primary buttons, highlights, and the current page marker.",
+    "id": "Dipakai tombol utama, sorotan, dan penanda halaman aktif."
+  },
+  "gen_welcome_title": {
+    "en": "Welcome animation",
+    "id": "Animasi sambutan"
+  },
+  "gen_welcome_desc": {
+    "en": "Show \"Welcome to My Chrome Universe\" every time the browser opens.",
+    "id": "Tampilkan \"Welcome to My Chrome Universe\" setiap kali browser dibuka."
+  },
+  "gen_mod_adblock_title": {
+    "en": "Ad Blocker module",
+    "id": "Modul Ad Blocker"
+  },
+  "gen_mod_adblock_desc": {
+    "en": "Blocks ads, trackers, and malicious sites.",
+    "id": "Memblokir iklan, pelacak, dan situs berbahaya."
+  },
+  "gen_mod_tabs_title": {
+    "en": "Tab Manager module",
+    "id": "Modul Tab Manager"
+  },
+  "gen_mod_tabs_desc": {
+    "en": "A dashboard of spaces and collections that replaces the New Tab page.",
+    "id": "Dashboard ruang dan koleksi yang menggantikan halaman New Tab."
+  },
+  "gen_lock_on": {
+    "en": "On. Turning it off needs the current password; while on, every other module is usable once the browser is opened with the password.",
+    "id": "Aktif. Mematikannya butuh password saat ini; selama aktif, semua modul baru bisa dipakai setelah browser dibuka dengan password."
+  },
+  "gen_lock_off": {
+    "en": "Off. The browser is not locked; the password stays saved.",
+    "id": "Nonaktif. Browser tidak dikunci; password tetap tersimpan."
+  },
+  "gen_lock_title": {
+    "en": "Browser Lock module",
+    "id": "Modul Browser Lock"
+  },
+  "gen_lock_btn": {
+    "en": "Manage",
+    "id": "Atur"
+  },
+  "gen_group_modules": {
+    "en": "Modules",
+    "id": "Modul"
+  },
+  "gen_summary_sub": {
+    "en": "Theme, motion, modules",
+    "id": "Tema, animasi, modul"
+  },
+  "gen_summary_desc": {
+    "en": "How the whole extension and its active modules look.",
+    "id": "Tampilan seluruh extension dan modul yang aktif."
+  },
+  "gen_kw_style": {
+    "en": "style look appearance semesta jalur gaya tampilan",
+    "id": "style look appearance semesta jalur gaya tampilan",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_theme": {
+    "en": "theme dark light auto system tema gelap terang otomatis",
+    "id": "theme dark light auto system tema gelap terang otomatis",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_motion": {
+    "en": "motion animation full balanced minimal animasi gerak penuh seimbang minim",
+    "id": "motion animation full balanced minimal animasi gerak penuh seimbang minim",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_accent": {
+    "en": "accent color colour warna aksen",
+    "id": "accent color colour warna aksen",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_welcome": {
+    "en": "welcome animation intro sambutan",
+    "id": "welcome animation intro sambutan",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_module": {
+    "en": "module modul on off enable disable aktif nonaktif",
+    "id": "module modul on off enable disable aktif nonaktif",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_general": {
+    "en": "general umum",
+    "id": "general umum",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_about": {
+    "en": "about version tentang versi",
+    "id": "about version tentang versi",
+    "note": "search-only words, both languages"
+  },
+  "gen_kw_shortcut": {
+    "en": "shortcut keyboard keys pintasan tombol",
+    "id": "shortcut keyboard keys pintasan tombol",
+    "note": "search-only words, both languages"
+  },
+  "gen_about_version": {
+    "en": "Version {1}",
+    "id": "Versi {1}"
+  },
+  "gen_about_desc": {
+    "en": "One extension to lock, organize, and clean up your browser.",
+    "id": "Satu extension untuk mengunci, merapikan, dan membersihkan browser."
+  },
+  "gen_about_line": {
+    "en": "Version {1} · filter feed {2} · Manifest V{3}",
+    "id": "Versi {1} · feed filter {2} · Manifest V{3}"
+  },
+  "gen_p_local": {
+    "en": "Local, no account",
+    "id": "Lokal, tanpa akun"
+  },
+  "gen_p_telemetry": {
+    "en": "No telemetry",
+    "id": "Tanpa telemetri"
+  },
+  "gen_p_ads": {
+    "en": "No \"Acceptable Ads\"",
+    "id": "Tanpa \"Acceptable Ads\""
+  },
+  "gen_p_lists": {
+    "en": "Filter sources with clear licenses",
+    "id": "Sumber filter berlisensi jelas"
+  },
+  "gen_shortcuts_title": {
+    "en": "Keyboard shortcuts",
+    "id": "Pintasan keyboard"
+  },
+  "gen_shortcuts_desc": {
+    "en": "Lock the browser, save a session, and save the active tab. Change the keys on Chrome's shortcuts page.",
+    "id": "Kunci browser, simpan sesi, dan simpan tab aktif. Ubah tombolnya di halaman pintasan Chrome."
+  },
+  "gen_shortcuts_btn": {
+    "en": "Set shortcuts",
+    "id": "Atur pintasan"
+  },
+  "ui_welcome_tag": {
+    "en": "Your private browsing space. Locked down, tabs in order, ad-free.",
+    "id": "Ruang browsing pribadimu. Terkunci rapat, tab tertata, bebas iklan."
+  },
+  "ui_welcome_skip": {
+    "en": "Skip",
+    "id": "Lewati"
+  }
+}

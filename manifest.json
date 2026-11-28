@@ -2,8 +2,9 @@
   "manifest_version": 3,
   "name": "My Chrome Universe",
   "short_name": "Universe",
-  "version": "1.0.0",
-  "description": "Satu extension untuk Ad Blocker, Tab Manager, Catatan Tempel, dan Browser Lock. Semua data lokal, tanpa akun, tanpa telemetri, tanpa iklan yang diizinkan.",
+  "version": "1.0.1",
+  "description": "__MSG_ext_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "121",
   "permissions": [
     "declarativeNetRequest",
@@ -53,28 +54,28 @@
       "suggested_key": {
         "default": "Alt+Shift+L"
       },
-      "description": "Kunci browser sekarang"
+      "description": "__MSG_cmd_lock_browser__"
     },
     "save-session": {
       "suggested_key": {
         "default": "Alt+Shift+S"
       },
-      "description": "Simpan semua tab di jendela ini sebagai koleksi"
+      "description": "__MSG_cmd_save_session__"
     },
     "save-tab": {
       "suggested_key": {
         "default": "Alt+Shift+D"
       },
-      "description": "Simpan tab aktif ke koleksi \"Disimpan\""
+      "description": "__MSG_cmd_save_tab__"
     },
     "new-note": {
-      "description": "Tempel catatan baru di halaman ini"
+      "description": "__MSG_cmd_new_note__"
     },
     "screenshot-area": {
       "suggested_key": {
         "default": "Alt+Shift+P"
       },
-      "description": "Screenshot area"
+      "description": "__MSG_cmd_screenshot_area__"
     }
   },
   "icons": {

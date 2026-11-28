@@ -1,7 +1,8 @@
 // Zone 3: the browser's open tabs per window (groups, duplicates), "Simpan sesi", closing
-// duplicates, saving one tab to "Disimpan", dragging tabs out, and the drawer below 1180 px.
-import { isSavableUrl, INBOX_NAME } from '../store.js';
+// duplicates, saving one tab to the inbox, dragging tabs out, and the drawer below 1180 px.
+import { isSavableUrl, INBOX_NAME, findInbox } from '../store.js';
 import { send, runOp, h } from '../common.js';
+import { t, tn } from '../../../core/i18n.js';
 import { icon } from '../../../ui/icons.js';
 import { animate, motionLevel } from '../../../ui/motion.js';
 import { act } from './dialogs.js';
@@ -119,11 +120,11 @@ function tabRow(tab, { dup, enterIndex }) {
   favicon(url),
   h('span', { class: 'row-text', tabindex: '0', role: 'button', onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); } } }, h('span', { class: 'row-title' }, tab.title || url), h('span', { class: 'row-url' }, shortUrl(url))),
   savable && h('button', {
-    type: 'button', class: 'icon-btn xs save-one', 'aria-label': `Simpan ke “${INBOX_NAME}”`, title: `Simpan ke “${INBOX_NAME}”`,
+    type: 'button', class: 'icon-btn xs save-one', 'aria-label': t('tm_save_to_inbox', INBOX_NAME), title: t('tm_save_to_inbox', INBOX_NAME),
     onclick: (e) => { e.stopPropagation(); saveOne(tab, e.currentTarget); },
   }, icon('download')),
   h('button', {
-    type: 'button', class: 'icon-btn xs close-tab', 'aria-label': 'Tutup tab', title: 'Tutup tab',
+    type: 'button', class: 'icon-btn xs close-tab', 'aria-label': t('tm_close_tab'), title: t('tm_close_tab'),
     onclick: (e) => { e.stopPropagation(); chrome.tabs.remove(tab.id); },
   }, icon('x')));
   row.addEventListener('dragstart', (e) => startDrag(e, { kind: 'tab', tabs: [{ id: tab.id, url, title: tab.title }], url }, row));
@@ -162,8 +163,8 @@ export async function renderTabs() {
           groupEl = h('ul', { class: 'group-block' },
             h('li', { class: 'group-head' },
               h('span', { class: 'dot', style: `background:${GROUP_COLORS[group?.color] || GROUP_COLORS.grey}` }),
-              h('span', { class: 'group-name' }, group?.title || 'Grup tanpa nama'),
-              h('button', { type: 'button', class: 'btn ghost sm rp', onclick: (e) => saveTabs(groupTabs, e.currentTarget, group?.title || 'Grup tab') }, 'Simpan grup')));
+              h('span', { class: 'group-name' }, group?.title || t('tm_unnamed_group')),
+              h('button', { type: 'button', class: 'btn ghost sm rp', onclick: (e) => saveTabs(groupTabs, e.currentTarget, group?.title || t('tm_tab_group')) }, t('tm_save_group'))));
           children.push(h('li', {}, groupEl));
         }
         groupEl.append(row);
@@ -173,9 +174,9 @@ export async function renderTabs() {
       }
     }
     return tabs.length > 0 && h('section', { class: 'win' },
-      h('h4', {}, icon('window'), h('span', {}, win.id === ctx.thisTab?.windowId ? 'Jendela ini' : `Jendela ${i + 1}`),
-        h('span', { class: 'faint' }, `${tabs.length} tab`),
-        h('button', { type: 'button', class: 'btn ghost sm rp', onclick: (e) => saveTabs(tabs, e.currentTarget) }, 'Simpan')),
+      h('h4', {}, icon('window'), h('span', {}, win.id === ctx.thisTab?.windowId ? t('tm_this_window') : t('tm_window_n', i + 1)),
+        h('span', { class: 'faint' }, tn('tm_n_tabs', tabs.length)),
+        h('button', { type: 'button', class: 'btn ghost sm rp', onclick: (e) => saveTabs(tabs, e.currentTarget) }, t('tm_save'))),
       h('ul', {}, children));
   }).filter(Boolean);
 
@@ -193,7 +194,7 @@ export async function renderTabs() {
     dupCount.textContent = String(dups.size);
     dupCount.hidden = dups.size === 0;
   }
-  $('windows').replaceChildren(...(total ? blocks : [h('div', { class: 'empty-mini' }, icon('sparkle'), h('p', {}, 'Semua tab sudah tersimpan rapi.'))]));
+  $('windows').replaceChildren(...(total ? blocks : [h('div', { class: 'empty-mini' }, icon('sparkle'), h('p', {}, t('tm_all_saved')))]));
 }
 
 // ---------- Actions ----------
@@ -212,24 +213,24 @@ async function saveTabs(tabs, source, name) {
     name,
     close: closeAfter(),
     keepTabId: ctx.thisTab?.id,
-  }), (r) => `${r.saved} tab disimpan`, 'download');
+  }), (r) => tn('tm_n_tabs_saved', r.saved), 'download');
   if (result?.ok) {
-    flyGhost(source, $('cols'), `${result.saved} tab`);
+    flyGhost(source, $('cols'), tn('tm_n_tabs', result.saved));
     ctx.onSaved(result.id);
   }
 }
 
-// Saves every tab of this window as a new collection ("Tutup tab setelah disimpan" closes them).
+// Saves every tab of this window as a new collection (the "close after saving" setting closes them).
 export async function saveSession(source = $('save-session')) {
   const windowId = ctx.thisTab?.windowId;
   const close = closeAfter();
   const rows = close ? [...$('windows').querySelectorAll(`.orow[data-window="${CSS.escape(String(windowId))}"][draggable="true"]`)] : [];
   if (rows.length) await rowsOut(rows, { opacity: 0, transform: 'translateX(40px)' });
   const result = await act(send('tm:saveSession', { windowId, close, keepTabId: ctx.thisTab?.id }),
-    (r) => `${r.saved} tab disimpan sebagai koleksi baru`, 'download');
+    (r) => tn('tm_n_tabs_as_col', r.saved), 'download');
   renderTabs(); // rows faded out above must never stay invisible (pinned tabs stay open)
   if (!result?.ok) return;
-  flyGhost(source, $('cols'), `${result.saved} tab`);
+  flyGhost(source, $('cols'), tn('tm_n_tabs', result.saved));
   ctx.onSaved(result.id);
 }
 
@@ -237,35 +238,35 @@ export async function dedupe() {
   const rows = [...$('windows').querySelectorAll('.orow.dup')];
   if (rows.length) await rowsOut(rows, { opacity: 0, transform: 'scale(.8)', filter: 'blur(4px)' });
   const result = await act(send('tm:closeDuplicates'),
-    (r) => (r.closed ? `${r.closed} tab duplikat ditutup` : 'Tidak ada tab duplikat'), 'copy');
+    (r) => (r.closed ? tn('tm_n_dups_closed', r.closed) : t('tm_no_dup_tabs')), 'copy');
   renderTabs(); // the service worker's duplicate set may differ from the rows faded out above
 }
 
-// One tab into "Disimpan" of the active space (created on demand by the service worker).
+// One tab into the inbox collection of the active space (created on demand by the service worker).
 async function saveOne(tab, button) {
   const data = ctx.getData();
   const space = data.spaces.find((s) => s.id === data.activeSpaceId) || data.spaces[0];
-  const inbox = space.collections.find((c) => c.name === INBOX_NAME);
+  const inbox = findInbox(space);
   const target = (inbox && $('cols').querySelector(`.col[data-id="${CSS.escape(inbox.id)}"]`)) || $('cols');
   flyGhost(button, target, shortUrl(tabUrl(tab)).split('/')[0]);
   const result = await act(send('tm:saveTab', { tab: { url: tabUrl(tab), title: tab.title } }),
-    `Disimpan ke “${INBOX_NAME}” di ${space.name}`, 'download');
+    t('tm_saved_inbox', inbox?.name || INBOX_NAME, space.name), 'download');
   if (!result?.ok) return;
-  // Unfold "Disimpan" so the new row is seen arriving.
+  // Unfold the inbox so the new row is seen arriving.
   if (inbox?.collapsed) runOp({ type: 'collection/update', collectionId: inbox.id, collapsed: false });
   if (closeAfter() && tab.id !== ctx.thisTab?.id) await chrome.tabs.remove(tab.id).catch(() => {});
 }
 
-// Open tabs or links dropped on a space in the rail go to that space's "Disimpan".
+// Open tabs or links dropped on a space in the rail go to that space's inbox collection.
 export async function saveDropToSpace(spaceId, drag, event, button) {
   const tabs = droppedTabs(drag, event);
   const space = ctx.getData().spaces.find((s) => s.id === spaceId);
   if (!tabs.length || !space) return;
-  const inbox = space.collections.find((c) => c.name === INBOX_NAME);
+  const inbox = findInbox(space);
   const op = inbox
     ? { type: 'card/add', collectionId: inbox.id, tabs, index: 0 }
     : { type: 'collection/create', spaceId, name: INBOX_NAME, tabs, index: 0 };
-  const result = await act(runOp(op), `Disimpan ke “${INBOX_NAME}” di ${space.name}`, 'download');
+  const result = await act(runOp(op), t('tm_saved_inbox', inbox?.name || INBOX_NAME, space.name), 'download');
   if (!result?.ok) return;
   ctx.sky?.burstAt(button, 16);
   await closeDroppedTabs(drag, { close: closeAfter(), keepTabId: ctx.thisTab?.id });

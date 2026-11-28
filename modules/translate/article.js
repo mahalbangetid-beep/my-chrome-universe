@@ -4,12 +4,21 @@
 (() => {
   window.__trArticle?.teardown();
 
+  const t = (k, ...s) => chrome.i18n.getMessage(k, s.map(String)) || k;
+
   const BLOCKS = 'p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, td, th, dt, dd';
   const SKIP = 'nav, header, footer, aside, form, pre, code, [contenteditable], .tr-art';
   const INLINE = new Set(['A', 'B', 'STRONG', 'I', 'EM', 'CODE', 'SPAN', 'MARK', 'SUP', 'SUB', 'SMALL', 'U', 'S', 'ABBR']);
   const MAX_WORDS = 8000; // store.js LIMITS.articleWords
   const LEGACY = { in: 'id', iw: 'he', ji: 'yi' }; // codes X still uses for Indonesian, Hebrew, Yiddish
   const base = (lang) => { const b = String(lang || '').slice(0, 2).toLowerCase(); return LEGACY[b] || b; };
+  // copy of store.js TARGET_LANGS / defaultLang — keep in step
+  const TARGET_LANGS = ['id', 'en', 'ms', 'ja', 'ko', 'zh', 'ar', 'es', 'fr', 'de'];
+  function defaultLang(uiLang) {
+    const b = base(uiLang);
+    return TARGET_LANGS.includes(b) ? b : 'en';
+  }
+  const fallbackLang = () => defaultLang(chrome.i18n.getUILanguage());
   // Content scripts outlive a reloaded extension; sendMessage then throws at once instead of rejecting.
   const send = (message) => { try { return chrome.runtime.sendMessage(message).catch(() => null); } catch { return Promise.resolve(null); } };
 
@@ -113,12 +122,12 @@
     }
     if (!done.size) {
       b.hidden = !offered;
-      b.textContent = 'Terjemahkan halaman ini';
+      b.textContent = t('tr_translate_page');
       b.removeAttribute('aria-pressed');
       return;
     }
     b.hidden = false;
-    b.textContent = partial ? 'Lanjutkan terjemahan' : showing === 'translated' ? 'Lihat asli' : 'Lihat terjemahan';
+    b.textContent = partial ? t('tr_continue') : showing === 'translated' ? t('tr_show_original') : t('tr_view_translation');
     if (partial) b.removeAttribute('aria-pressed');
     else b.setAttribute('aria-pressed', String(showing === 'original'));
   }
@@ -203,9 +212,9 @@
   }
 
   function xButtonText(entry) {
-    if (entry.busy) return 'Menerjemahkan…';
-    if (!entry.box) return 'Terjemahkan';
-    return entry.box.hidden ? 'Tampilkan terjemahan' : 'Sembunyikan terjemahan';
+    if (entry.busy) return t('tr_translating');
+    if (!entry.box) return t('tr_translate');
+    return entry.box.hidden ? t('tr_show_translation') : t('tr_hide_translation');
   }
 
   async function translatePost(key) {
@@ -234,8 +243,8 @@
       entry.btn.removeAttribute('title');
     } else {
       entry.failedFor = text; // the feed scan must not retry this text by itself
-      entry.btn.textContent = res?.error === 'locked' ? 'Browser terkunci' : 'Gagal, coba lagi';
-      entry.btn.setAttribute('title', res?.error || 'Terjemahan gagal.');
+      entry.btn.textContent = res?.error === 'locked' ? t('tr_locked') : t('tr_failed_retry');
+      entry.btn.setAttribute('title', res?.error || t('tr_err_failed'));
     }
   }
 
@@ -254,7 +263,7 @@
 
   async function scanX(force) {
     const settings = (await chrome.storage.local.get('tr:settings'))['tr:settings'] || {};
-    const target = settings.lang || 'id';
+    const target = settings.lang || fallbackLang();
     if (!force && (settings.excludedSites || []).includes(location.hostname.toLowerCase())) return;
     for (const [key, e] of xPosts) if (!key.isConnected) { e.wrap.remove(); xPosts.delete(key); }
     for (const item of feedItems()) {
@@ -309,7 +318,7 @@
       svg.append(p);
     }
     btn.append(svg);
-    composeState(btn, '', 'Ubah ke Inggris');
+    composeState(btn, '', t('tr_to_english'));
     btn.addEventListener('click', () => toEnglish(btn));
     // Between the emoji / sticker button and the text field (the compose row is a flex row).
     box.parentElement.before(btn);
@@ -344,15 +353,15 @@
     const text = box ? textOf(box) : '';
     if (!text || btn.disabled) return;
     btn.disabled = true;
-    composeState(btn, 'busy', 'Menerjemahkan…');
+    composeState(btn, 'busy', t('tr_translating'));
     const res = await send({ type: 'tr:article', force: true, lang: 'en', blocks: [text], inline: [] });
     btn.disabled = false;
     const item = res?.items?.[0];
-    if (typeof item !== 'string') return composeState(btn, 'fail', res?.error === 'locked' ? 'Browser terkunci' : `Gagal: ${res?.error || 'tidak ada jawaban'}`);
+    if (typeof item !== 'string') return composeState(btn, 'fail', res?.error === 'locked' ? t('tr_locked') : t('tr_failed_with', res?.error || t('tr_no_answer')));
     // Typed on while waiting: leave the newer text alone.
-    if (!box.isConnected || textOf(box) !== text) return composeState(btn, 'fail', 'Teks berubah, klik lagi');
-    if (await replaceTyped(box, text, item)) composeState(btn, '', 'Ubah ke Inggris');
-    else composeState(btn, 'fail', 'WhatsApp menolak teks pengganti');
+    if (!box.isConnected || textOf(box) !== text) return composeState(btn, 'fail', t('tr_text_changed'));
+    if (await replaceTyped(box, text, item)) composeState(btn, '', t('tr_to_english'));
+    else composeState(btn, 'fail', t('tr_wa_rejected'));
   }
 
   // Reddit feed cards lay a full-card link over the post, so a click on our button lands on that link instead.
@@ -384,7 +393,7 @@
     if ((settings.excludedSites || []).includes(location.hostname.toLowerCase())) return;
     const r = await detect(found.map((f) => f.text).join(' ').slice(0, 2000));
     const top = r?.languages?.[0]?.language;
-    if (!r?.isReliable || !top || base(top) === base(settings.lang || 'id')) return;
+    if (!r?.isReliable || !top || base(top) === base(settings.lang || fallbackLang())) return;
     offered = true;
     label();
   }
@@ -402,7 +411,7 @@
       return label();
     }
     busy = true;
-    label('Menerjemahkan…');
+    label(t('tr_translating'));
     const res = await send({
       type: 'tr:article', force: !!force, blocks: found.map((f) => f.text), inline: found.map((f) => f.tags.length > 0),
     });
@@ -425,7 +434,7 @@
     });
     showing = 'translated';
     partial = !res?.ok;
-    if (!res?.ok) label(res?.error || 'Terjemahan gagal.');
+    if (!res?.ok) label(res?.error || t('tr_err_failed'));
     else label();
   }
 

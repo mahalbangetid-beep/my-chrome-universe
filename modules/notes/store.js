@@ -1,5 +1,6 @@
 // Sticky notes: pure data rules shared by the service worker, the extension pages and the tests.
-// No chrome.* here. Notes are plain text; nothing in this module (or anywhere) parses them as HTML.
+// No chrome.* here (i18n.js falls back to the key without it). Notes are plain text; nothing in this module (or anywhere) parses them as HTML.
+import { t } from '../../core/i18n.js';
 
 export const PAGE_PREFIX = 'nt:p:';
 export const INDEX_KEY = 'nt:index';
@@ -18,7 +19,7 @@ export const COLORS = [
 ];
 export const colorOf = (id) => COLORS.find((c) => c.id === id) || COLORS[0];
 export const FONTS = [['sans', 'Sans'], ['serif', 'Serif'], ['mono', 'Mono']];
-export const SIZES = [['s', 'Kecil'], ['m', 'Sedang'], ['l', 'Besar']];
+export const SIZES = [['s', t('nt_size_s')], ['m', t('nt_size_m')], ['l', t('nt_size_l')]];
 
 export const SETTINGS_DEFAULTS = { color: 'surya', font: 'sans', size: 'm', showDate: true };
 
@@ -122,10 +123,10 @@ const csvCell = (value) => {
 };
 
 export function toCsv(pages) {
-  const rows = [['Catatan', 'URL', 'Judul halaman', 'Warna', 'Disematkan', 'Dibuat', 'Diubah']];
+  const rows = [[t('nt_csv_note'), 'URL', t('nt_csv_title'), t('nt_csv_color'), t('nt_csv_pinned'), t('nt_csv_created'), t('nt_csv_changed')]];
   for (const page of pages) {
     for (const n of page.notes) {
-      rows.push([n.text, page.url, page.title, n.color || '', n.pinned ? 'ya' : 'tidak', iso(n.created), iso(n.updated)]);
+      rows.push([n.text, page.url, page.title, n.color || '', n.pinned ? t('nt_yes') : t('nt_no'), iso(n.created), iso(n.updated)]);
     }
   }
   return `﻿${rows.map((r) => r.map(csvCell).join(',')).join('\r\n')}`;
@@ -140,7 +141,7 @@ export function makeBackup(pages, settings, now = Date.now()) {
 // Validates a backup file's content; throws with a user-facing message when it is not ours.
 export function parseBackup(raw, { now = Date.now() } = {}) {
   if (!raw || typeof raw !== 'object' || raw.format !== BACKUP_FORMAT || !Array.isArray(raw.pages)) {
-    throw new Error('File ini bukan cadangan Catatan Tempel.');
+    throw new Error(t('nt_bad_backup'));
   }
   const byUrl = new Map();
   for (const p of raw.pages) {

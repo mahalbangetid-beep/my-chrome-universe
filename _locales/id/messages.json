@@ -1,0 +1,3700 @@
+{
+  "ab_about_desc": {
+    "message": "Pemblokir iklan lokal yang meniru cara kerja Adblock Plus: filter list dikompilasi menjadi aturan declarativeNetRequest Chrome, dan penyembunyian elemen memakai CSS. Tidak ada \"iklan yang diizinkan\", tidak ada akun, dan tidak ada data yang dikirim ke mana pun."
+  },
+  "ab_about_title": {
+    "message": "Cara kerja dan sumber filter"
+  },
+  "ab_add": {
+    "message": "Tambah"
+  },
+  "ab_allow_aria": {
+    "message": "Domain yang diizinkan"
+  },
+  "ab_allow_desc": {
+    "message": "Iklan tidak diblokir di situs ini (termasuk subdomainnya). Berguna untuk situs bank atau toko yang rusak bila iklan diblokir."
+  },
+  "ab_allow_empty": {
+    "message": "Belum ada situs yang diizinkan."
+  },
+  "ab_allow_placeholder": {
+    "message": "contoh: detik.com"
+  },
+  "ab_allow_title": {
+    "message": "Situs diizinkan"
+  },
+  "ab_auto_update": {
+    "message": "Perbarui filter otomatis setiap hari"
+  },
+  "ab_badge_desc": {
+    "message": "Angka kecil di ikon toolbar untuk tab yang aktif."
+  },
+  "ab_badge_title": {
+    "message": "Jumlah iklan diblokir di ikon"
+  },
+  "ab_behaviour": {
+    "message": "Perilaku"
+  },
+  "ab_built": {
+    "message": "Filter list bawaan dikompilasi $p1$ (feed $p2$). Perbarui dengan menjalankan filter-bot/bot.mjs --update-extension lalu muat ulang extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_custom_desc": {
+    "message": "Satu filter per baris, sintaks Adblock Plus. Filter dari \"Blokir elemen\" juga tersimpan di sini. Filter yang tidak bisa diterjemahkan dengan tepat dilewati dan dihitung."
+  },
+  "ab_custom_placeholder": {
+    "message": "||iklan.contoh.com^\ncontoh.com##.banner-iklan\n@@||situs-baik.com^$$document"
+  },
+  "ab_custom_title": {
+    "message": "Filter saya"
+  },
+  "ab_err_domain": {
+    "message": "Domain tidak valid"
+  },
+  "ab_err_filter": {
+    "message": "Filter tidak valid"
+  },
+  "ab_err_filter_unsupported": {
+    "message": "Filter tidak didukung"
+  },
+  "ab_err_off": {
+    "message": "Pemblokiran sedang tidak aktif."
+  },
+  "ab_err_quota": {
+    "message": "Aturan dari pembaruan filter dilewati: kuota aturan penuh"
+  },
+  "ab_err_read": {
+    "message": "Pengaturan Ad Blocker tidak bisa dibaca"
+  },
+  "ab_err_url": {
+    "message": "URL tidak valid"
+  },
+  "ab_err_url_scheme": {
+    "message": "URL harus http(s)"
+  },
+  "ab_exceptions": {
+    "message": "Pengecualian"
+  },
+  "ab_help_allow": {
+    "message": "izinkan seluruh situs."
+  },
+  "ab_help_domain": {
+    "message": "blokir semua permintaan ke domain itu"
+  },
+  "ab_help_ex_ads": {
+    "message": "/iklan/*.gif"
+  },
+  "ab_help_ex_all": {
+    "message": "##.kelas"
+  },
+  "ab_help_ex_allow": {
+    "message": "@@||situs.com^$$document"
+  },
+  "ab_help_ex_site": {
+    "message": "situs.com##.kelas"
+  },
+  "ab_help_hide_all": {
+    "message": "sembunyikan di semua situs"
+  },
+  "ab_help_hide_site": {
+    "message": "sembunyikan elemen di situs itu"
+  },
+  "ab_help_third": {
+    "message": "hanya skrip pihak ketiga"
+  },
+  "ab_help_url": {
+    "message": "blokir URL yang cocok"
+  },
+  "ab_hero_allowed": {
+    "message": "Iklan diizinkan di situs ini"
+  },
+  "ab_hero_blocked_page": {
+    "message": "Iklan diblokir di halaman ini"
+  },
+  "ab_hero_paused": {
+    "message": "Pemblokiran dijeda di semua situs"
+  },
+  "ab_license": {
+    "message": "lisensi $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_limit": {
+    "message": "batas aman Chrome $p1$ aturan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_limit_over": {
+    "message": "melebihi batas aman Chrome $p1$ aturan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_ads_desc": {
+    "message": "Iklan di seluruh web (gabungan EasyList, uBlock Origin, AdGuard, dan daftar Adblock Plus/AdBlock)"
+  },
+  "ab_list_ads_title": {
+    "message": "Iklan"
+  },
+  "ab_list_annoyances_desc": {
+    "message": "Pop-up cookie, widget media sosial, notifikasi, dan gangguan lain"
+  },
+  "ab_list_annoyances_title": {
+    "message": "Gangguan"
+  },
+  "ab_list_indonesia_desc": {
+    "message": "Iklan di situs berbahasa Indonesia (ABPindo + AdBlockID)"
+  },
+  "ab_list_indonesia_title": {
+    "message": "Indonesia"
+  },
+  "ab_list_meta_cosmetic": {
+    "message": "$p1$ filter elemen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_network": {
+    "message": "$p1$ filter jaringan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_sources": {
+    "message": "Sumber: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_meta_version": {
+    "message": "versi $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_list_privacy_desc": {
+    "message": "Pelacak dan analitik (EasyPrivacy, uBlock Privacy, AdGuard Tracking Protection)"
+  },
+  "ab_list_privacy_title": {
+    "message": "Privasi"
+  },
+  "ab_list_rules_title": {
+    "message": "aturan"
+  },
+  "ab_list_security_desc": {
+    "message": "Situs berbahaya, penipuan, dan penambang kripto"
+  },
+  "ab_list_security_title": {
+    "message": "Keamanan"
+  },
+  "ab_lists_title": {
+    "message": "Daftar filter"
+  },
+  "ab_menu_block": {
+    "message": "Blokir elemen…"
+  },
+  "ab_menu_desc": {
+    "message": "Sembunyikan elemen di halaman lewat klik kanan."
+  },
+  "ab_menu_title": {
+    "message": "Menu klik kanan \"Blokir elemen…\""
+  },
+  "ab_over_toast": {
+    "message": "Melebihi batas aman $p1$ aturan. Sebagian aturan mungkin tidak dimuat Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_panel_lists": {
+    "message": "Atur daftar filter"
+  },
+  "ab_panel_on_page": {
+    "message": "di halaman ini"
+  },
+  "ab_panel_pick": {
+    "message": "Blokir elemen di halaman ini"
+  },
+  "ab_panel_rules": {
+    "message": "Aturan aktif"
+  },
+  "ab_panel_site_toggle": {
+    "message": "Blokir iklan di situs ini"
+  },
+  "ab_panel_total": {
+    "message": "Total diblokir"
+  },
+  "ab_panel_unsupported": {
+    "message": "Pemblokiran tidak berlaku di halaman ini."
+  },
+  "ab_pause_all": {
+    "message": "Jeda di semua situs"
+  },
+  "ab_pause_resume": {
+    "message": "Lanjutkan pemblokiran"
+  },
+  "ab_picker_open_failed": {
+    "message": "Tidak bisa membuka pemilih elemen di halaman ini"
+  },
+  "ab_pk_block": {
+    "message": "Blokir"
+  },
+  "ab_pk_cancel": {
+    "message": "Batal"
+  },
+  "ab_pk_hint": {
+    "message": "Arahkan kursor ke iklan atau elemen yang ingin disembunyikan, lalu klik. Tekan Esc untuk batal."
+  },
+  "ab_pk_hint2": {
+    "message": "Geser \"Cakupan\" untuk memilih elemen pembungkus yang lebih besar, atau ubah selector-nya."
+  },
+  "ab_pk_invalid": {
+    "message": "Selector tidak valid"
+  },
+  "ab_pk_matches_one": {
+    "message": "$p1$ elemen cocok",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_pk_matches_other": {
+    "message": "$p1$ elemen cocok",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_pk_preview": {
+    "message": "Pratinjau"
+  },
+  "ab_pk_save_failed": {
+    "message": "Gagal menyimpan filter"
+  },
+  "ab_pk_scope": {
+    "message": "Cakupan"
+  },
+  "ab_pk_selector_aria": {
+    "message": "Selector elemen"
+  },
+  "ab_pk_title": {
+    "message": "Blokir elemen"
+  },
+  "ab_pk_unpreview": {
+    "message": "Batal pratinjau"
+  },
+  "ab_remove": {
+    "message": "Hapus"
+  },
+  "ab_remove_aria": {
+    "message": "Hapus $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_rules_active": {
+    "message": "aturan aktif"
+  },
+  "ab_save_filters": {
+    "message": "Simpan filter"
+  },
+  "ab_saved": {
+    "message": "Tersimpan. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_set_desc": {
+    "message": "Daftar filter, pengecualian, dan filter buatanmu sendiri."
+  },
+  "ab_set_sub": {
+    "message": "Filter, situs diizinkan"
+  },
+  "ab_state_blocked_site": {
+    "message": "Iklan diblokir di situs ini"
+  },
+  "ab_state_disabled": {
+    "message": "Ad Blocker nonaktif"
+  },
+  "ab_state_paused": {
+    "message": "Dijeda di semua situs"
+  },
+  "ab_stats": {
+    "message": "$p1$ filter jaringan dan $p2$ filter elemen aktif.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_stats_failed_one": {
+    "message": "$p1$ aturan ditolak Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_stats_failed_other": {
+    "message": "$p1$ aturan ditolak Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_stats_skipped": {
+    "message": "Dilewati: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_status_active": {
+    "message": "aktif"
+  },
+  "ab_status_active_n": {
+    "message": "aktif · $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_status_off": {
+    "message": "nonaktif"
+  },
+  "ab_status_paused": {
+    "message": "dijeda"
+  },
+  "ab_toast_allowed": {
+    "message": "$p1$ ditambahkan ke situs yang diizinkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_toast_resumed": {
+    "message": "Pemblokiran dilanjutkan"
+  },
+  "ab_toast_unblocked": {
+    "message": "Pemblokiran aktif lagi di $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_total_blocked": {
+    "message": "$p1$ permintaan diblokir sejak dipasang",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_checksum": {
+    "message": "checksum $p1$ tidak cocok",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cond_forbidden": {
+    "message": "kondisi $p1$ tidak diizinkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cond_invalid": {
+    "message": "kondisi $p1$ tidak valid",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_cosmetic": {
+    "message": "data elemen tidak valid"
+  },
+  "ab_up_feed_format": {
+    "message": "format feed tidak dikenal"
+  },
+  "ab_up_not_array": {
+    "message": "rules bukan array"
+  },
+  "ab_up_rule_action": {
+    "message": "aksi aturan $p1$ tidak diizinkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_rule_condition": {
+    "message": "kondisi aturan $p1$ tidak valid",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_rule_id": {
+    "message": "id aturan tidak valid"
+  },
+  "ab_up_rule_priority": {
+    "message": "prioritas aturan $p1$ tidak valid",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_up_selector": {
+    "message": "selector tidak valid"
+  },
+  "ab_up_too_big": {
+    "message": "$p1$: perubahan terlalu besar ($p2$ aturan baru, $p3$ dihapus); perbarui extension",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ab_upd_current": {
+    "message": "filter bawaan sudah yang terbaru"
+  },
+  "ab_upd_done": {
+    "message": "Daftar filter sudah versi terbaru"
+  },
+  "ab_upd_fail": {
+    "message": "Gagal memperbarui: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_fail_feed": {
+    "message": "feed tidak bisa diambil"
+  },
+  "ab_upd_failed": {
+    "message": "gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_none": {
+    "message": "(tidak ada)"
+  },
+  "ab_upd_note": {
+    "message": "catatan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_source": {
+    "message": "Sumber: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_upd_status": {
+    "message": "Versi filter $p1$ · dicek $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ab_upd_updated": {
+    "message": "diperbarui $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ab_update_now": {
+    "message": "Perbarui sekarang"
+  },
+  "ab_updating": {
+    "message": "Memperbarui…"
+  },
+  "ab_yt_desc": {
+    "message": "Membuang jadwal iklan dari data pemutar, dan melewati iklan yang tetap muncul."
+  },
+  "ab_yt_title": {
+    "message": "Blokir iklan video YouTube"
+  },
+  "cmd_lock_browser": {
+    "message": "Kunci browser sekarang"
+  },
+  "cmd_new_note": {
+    "message": "Tempel catatan baru di halaman ini"
+  },
+  "cmd_save_session": {
+    "message": "Simpan semua tab di jendela ini sebagai koleksi"
+  },
+  "cmd_save_tab": {
+    "message": "Simpan tab aktif ke koleksi \"Disimpan\""
+  },
+  "cmd_screenshot_area": {
+    "message": "Screenshot area"
+  },
+  "core_err_bad_request": {
+    "message": "Permintaan tidak valid."
+  },
+  "core_err_lock_use": {
+    "message": "Gunakan pengaturan Browser Lock"
+  },
+  "core_err_locked": {
+    "message": "Browser sedang terkunci."
+  },
+  "core_err_save_failed": {
+    "message": "Gagal menyimpan"
+  },
+  "core_err_style_na": {
+    "message": "Pengaturan tidak berlaku untuk gaya yang aktif."
+  },
+  "core_err_unknown_module": {
+    "message": "Modul tidak dikenal"
+  },
+  "core_guard_locked_popup": {
+    "message": "Buka layar kunci dan masukkan password untuk melanjutkan."
+  },
+  "core_guard_locked_tab": {
+    "message": "Masukkan password di layar kunci untuk melanjutkan."
+  },
+  "core_guard_locked_title": {
+    "message": "Browser terkunci."
+  },
+  "core_guard_open_lock": {
+    "message": "Buka layar kunci"
+  },
+  "core_guard_setup_btn": {
+    "message": "Buat password"
+  },
+  "core_guard_setup_text": {
+    "message": "Browser Lock butuh password sebelum modul lain bisa dipakai."
+  },
+  "core_guard_setup_title": {
+    "message": "Buat password terlebih dahulu."
+  },
+  "core_mod_notes": {
+    "message": "Catatan Tempel"
+  },
+  "core_mod_off": {
+    "message": "$p1$ dimatikan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "core_mod_on": {
+    "message": "$p1$ diaktifkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "core_mod_translate": {
+    "message": "Terjemah & Ringkas"
+  },
+  "core_mod_unlock": {
+    "message": "Buka Klik Kanan"
+  },
+  "core_off_hint": {
+    "message": "Nyalakan lewat sakelar di kartunya pada halaman utama popup."
+  },
+  "core_off_title": {
+    "message": "Fitur ini sedang nonaktif."
+  },
+  "ext_description": {
+    "message": "Satu extension untuk Ad Blocker, Tab Manager, Catatan Tempel, dan Browser Lock. Semua data lokal, tanpa akun, tanpa telemetri, tanpa iklan yang diizinkan."
+  },
+  "gen_about_desc": {
+    "message": "Satu extension untuk mengunci, merapikan, dan membersihkan browser."
+  },
+  "gen_about_line": {
+    "message": "Versi $p1$ · feed filter $p2$ · Manifest V$p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "gen_about_version": {
+    "message": "Versi $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_accent_desc": {
+    "message": "Dipakai tombol utama, sorotan, dan penanda halaman aktif."
+  },
+  "gen_accent_title": {
+    "message": "Warna aksen"
+  },
+  "gen_group_modules": {
+    "message": "Modul"
+  },
+  "gen_kw_about": {
+    "message": "about version tentang versi"
+  },
+  "gen_kw_accent": {
+    "message": "accent color colour warna aksen"
+  },
+  "gen_kw_general": {
+    "message": "general umum"
+  },
+  "gen_kw_module": {
+    "message": "module modul on off enable disable aktif nonaktif"
+  },
+  "gen_kw_motion": {
+    "message": "motion animation full balanced minimal animasi gerak penuh seimbang minim"
+  },
+  "gen_kw_shortcut": {
+    "message": "shortcut keyboard keys pintasan tombol"
+  },
+  "gen_kw_style": {
+    "message": "style look appearance semesta jalur gaya tampilan"
+  },
+  "gen_kw_theme": {
+    "message": "theme dark light auto system tema gelap terang otomatis"
+  },
+  "gen_kw_welcome": {
+    "message": "welcome animation intro sambutan"
+  },
+  "gen_lock_btn": {
+    "message": "Atur"
+  },
+  "gen_lock_off": {
+    "message": "Nonaktif. Browser tidak dikunci; password tetap tersimpan."
+  },
+  "gen_lock_on": {
+    "message": "Aktif. Mematikannya butuh password saat ini; selama aktif, semua modul baru bisa dipakai setelah browser dibuka dengan password."
+  },
+  "gen_lock_title": {
+    "message": "Modul Browser Lock"
+  },
+  "gen_mod_adblock_desc": {
+    "message": "Memblokir iklan, pelacak, dan situs berbahaya."
+  },
+  "gen_mod_adblock_title": {
+    "message": "Modul Ad Blocker"
+  },
+  "gen_mod_tabs_desc": {
+    "message": "Dashboard ruang dan koleksi yang menggantikan halaman New Tab."
+  },
+  "gen_mod_tabs_title": {
+    "message": "Modul Tab Manager"
+  },
+  "gen_motion_balanced": {
+    "message": "Seimbang"
+  },
+  "gen_motion_desc": {
+    "message": "Penuh: semua elemen bergerak. Seimbang: animasi inti saja. Minim: hampir tanpa gerak, untuk komputer lambat atau mata yang mudah lelah."
+  },
+  "gen_motion_full": {
+    "message": "Penuh"
+  },
+  "gen_motion_minimal": {
+    "message": "Minim"
+  },
+  "gen_motion_title": {
+    "message": "Tingkat animasi"
+  },
+  "gen_motion_toast": {
+    "message": "Tingkat animasi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_p_ads": {
+    "message": "Tanpa \"Acceptable Ads\""
+  },
+  "gen_p_lists": {
+    "message": "Sumber filter berlisensi jelas"
+  },
+  "gen_p_local": {
+    "message": "Lokal, tanpa akun"
+  },
+  "gen_p_telemetry": {
+    "message": "Tanpa telemetri"
+  },
+  "gen_shortcuts_btn": {
+    "message": "Atur pintasan"
+  },
+  "gen_shortcuts_desc": {
+    "message": "Kunci browser, simpan sesi, dan simpan tab aktif. Ubah tombolnya di halaman pintasan Chrome."
+  },
+  "gen_shortcuts_title": {
+    "message": "Pintasan keyboard"
+  },
+  "gen_style_desc": {
+    "message": "Semesta: luar angkasa seperti sekarang. Jalur: rambu penunjuk jalan, datar dan tegas."
+  },
+  "gen_style_title": {
+    "message": "Gaya"
+  },
+  "gen_style_toast": {
+    "message": "Gaya: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_summary_desc": {
+    "message": "Tampilan seluruh extension dan modul yang aktif."
+  },
+  "gen_summary_sub": {
+    "message": "Tema, animasi, modul"
+  },
+  "gen_theme_auto": {
+    "message": "Otomatis"
+  },
+  "gen_theme_dark": {
+    "message": "Gelap"
+  },
+  "gen_theme_desc": {
+    "message": "Gelap: luar angkasa malam. Terang: langit fajar dengan aurora lembut. Otomatis mengikuti tema sistem."
+  },
+  "gen_theme_light": {
+    "message": "Terang"
+  },
+  "gen_theme_title": {
+    "message": "Tema"
+  },
+  "gen_theme_toast": {
+    "message": "Tema: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gen_welcome_desc": {
+    "message": "Tampilkan \"Welcome to My Chrome Universe\" setiap kali browser dibuka."
+  },
+  "gen_welcome_title": {
+    "message": "Animasi sambutan"
+  },
+  "lk_aria_screen": {
+    "message": "Layar kunci"
+  },
+  "lk_aria_welcome": {
+    "message": "Sambutan"
+  },
+  "lk_attempts_left_one": {
+    "message": "Sisa $p1$ percobaan sebelum dijeda.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_attempts_left_other": {
+    "message": "Sisa $p1$ percobaan sebelum dijeda.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_back": {
+    "message": "Kembali ke layar kunci"
+  },
+  "lk_btn_lock": {
+    "message": "Kunci"
+  },
+  "lk_cancel": {
+    "message": "Batal"
+  },
+  "lk_change": {
+    "message": "Ubah"
+  },
+  "lk_change_desc": {
+    "message": "Butuh password saat ini. Password baru minimal $p1$ karakter. Kode pemulihan tetap berlaku.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_change_title": {
+    "message": "Ganti password"
+  },
+  "lk_code_renewed": {
+    "message": "Kode pemulihan baru tersimpan. Kode yang lama tidak berlaku lagi."
+  },
+  "lk_confirm_new": {
+    "message": "Ulangi password baru"
+  },
+  "lk_create_code": {
+    "message": "Buat kode pemulihan"
+  },
+  "lk_enabled_title": {
+    "message": "Browser Lock aktif"
+  },
+  "lk_enter_pw": {
+    "message": "Masukkan password dulu."
+  },
+  "lk_err_create_first": {
+    "message": "Buat password terlebih dahulu."
+  },
+  "lk_err_current_wrong": {
+    "message": "Password saat ini salah."
+  },
+  "lk_err_exists": {
+    "message": "Password sudah diatur. Ganti lewat halaman Pengaturan."
+  },
+  "lk_err_invalid": {
+    "message": "Permintaan tidak valid."
+  },
+  "lk_err_lock_failed": {
+    "message": "Gagal mengunci browser"
+  },
+  "lk_err_locked": {
+    "message": "Browser sedang terkunci."
+  },
+  "lk_err_min_len": {
+    "message": "Password minimal $p1$ karakter.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_err_mismatch": {
+    "message": "Kedua password tidak sama."
+  },
+  "lk_err_none": {
+    "message": "Belum ada password."
+  },
+  "lk_err_too_many": {
+    "message": "Terlalu banyak percobaan. Coba lagi nanti."
+  },
+  "lk_fact_idle": {
+    "message": "Kunci otomatis"
+  },
+  "lk_fact_key": {
+    "message": "Pintasan"
+  },
+  "lk_fact_screen": {
+    "message": "Kunci saat layar dikunci"
+  },
+  "lk_foot_idle_one": {
+    "message": "Kunci otomatis setelah $p1$ menit tidak aktif",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_foot_idle_other": {
+    "message": "Kunci otomatis setelah $p1$ menit tidak aktif",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_forgot": {
+    "message": "Lupa password? Pakai kode pemulihan"
+  },
+  "lk_gate_open": {
+    "message": "Terbuka."
+  },
+  "lk_gate_restoring": {
+    "message": "Memulihkan tab…"
+  },
+  "lk_h_forgot": {
+    "message": "Lupa password"
+  },
+  "lk_h_locked": {
+    "message": "Browser terkunci"
+  },
+  "lk_h_saved": {
+    "message": "Password baru tersimpan"
+  },
+  "lk_hide_pw": {
+    "message": "Sembunyikan password"
+  },
+  "lk_idle_desc": {
+    "message": "Geser ke 0 untuk mematikan kunci otomatis."
+  },
+  "lk_idle_extra": {
+    "message": "idle menit waktu"
+  },
+  "lk_idle_title": {
+    "message": "Kunci otomatis saat tidak aktif"
+  },
+  "lk_incog_desc": {
+    "message": "Kunci ini mencegah orang lain memakai browser secara langsung, tapi bukan enkripsi. Agar mode Incognito juga terkunci, aktifkan \"Izinkan dalam mode Incognito\" di chrome://extensions."
+  },
+  "lk_incog_not_allowed": {
+    "message": "Saat ini belum diizinkan, jadi jendela Incognito tidak ikut terkunci."
+  },
+  "lk_incog_title": {
+    "message": "Mode Incognito"
+  },
+  "lk_incognito_off": {
+    "message": "Mode Incognito belum diizinkan untuk ekstensi ini, jadi jendela Incognito tidak ikut terkunci."
+  },
+  "lk_lock_now": {
+    "message": "Kunci sekarang"
+  },
+  "lk_locknow_desc": {
+    "message": "Pintasan keyboard di mana saja di Chrome."
+  },
+  "lk_locknow_extra": {
+    "message": "$p1$ shortcut",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_lockout_one": {
+    "message": "Terlalu banyak percobaan salah. Coba lagi dalam $p1$ detik.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_lockout_other": {
+    "message": "Terlalu banyak percobaan salah. Coba lagi dalam $p1$ detik.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_minutes_one": {
+    "message": "$p1$ menit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_minutes_other": {
+    "message": "$p1$ menit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_new_code_btn": {
+    "message": "Buat kode baru"
+  },
+  "lk_new_pw": {
+    "message": "Password baru"
+  },
+  "lk_new_saved_msg": {
+    "message": "Password baru sudah tersimpan. Masukkan password baru untuk membuka browser."
+  },
+  "lk_no_shortcut": {
+    "message": "Belum ada pintasan"
+  },
+  "lk_none_desc": {
+    "message": "Atur password dulu agar browser bisa dikunci."
+  },
+  "lk_none_title": {
+    "message": "Belum ada password"
+  },
+  "lk_not_set": {
+    "message": "Belum diatur"
+  },
+  "lk_note_code": {
+    "message": "Simpan kode pemulihan ini di tempat aman. Kode ini hanya ditampilkan sekali dan bisa membuka browser bila kamu lupa password."
+  },
+  "lk_noted": {
+    "message": "Saya sudah mencatatnya"
+  },
+  "lk_noted_open": {
+    "message": "Saya sudah mencatatnya, buka browser"
+  },
+  "lk_off": {
+    "message": "Mati"
+  },
+  "lk_on": {
+    "message": "Aktif"
+  },
+  "lk_open_settings": {
+    "message": "Atur Browser Lock"
+  },
+  "lk_panel_open_h": {
+    "message": "Browser terbuka"
+  },
+  "lk_panel_open_sub": {
+    "message": "Semua modul bisa dipakai"
+  },
+  "lk_pw_changed": {
+    "message": "Password berhasil diganti."
+  },
+  "lk_pw_current": {
+    "message": "Password saat ini"
+  },
+  "lk_pw_current_req": {
+    "message": "Password saat ini (wajib untuk mematikan)"
+  },
+  "lk_pw_saved": {
+    "message": "Password tersimpan."
+  },
+  "lk_recovery_code": {
+    "message": "Kode pemulihan"
+  },
+  "lk_recovery_desc": {
+    "message": "Kode pemulihan bisa membuka browser bila kamu lupa password. Membuat kode baru membuat kode yang lama tidak berlaku."
+  },
+  "lk_repeat_pw": {
+    "message": "Ulangi password"
+  },
+  "lk_save_pw": {
+    "message": "Simpan password"
+  },
+  "lk_screen_desc": {
+    "message": "Browser ikut terkunci ketika kamu mengunci layar komputer."
+  },
+  "lk_screen_title": {
+    "message": "Kunci saat layar komputer dikunci"
+  },
+  "lk_set_desc": {
+    "message": "Kapan browser terkunci dan cara membukanya kembali."
+  },
+  "lk_set_new": {
+    "message": "Atur password baru"
+  },
+  "lk_set_pw": {
+    "message": "Atur password"
+  },
+  "lk_set_sub": {
+    "message": "Password, kunci otomatis"
+  },
+  "lk_setup_foot": {
+    "message": "Pengaturan awal Browser Lock"
+  },
+  "lk_setup_h": {
+    "message": "Atur password browser"
+  },
+  "lk_setup_note": {
+    "message": "Setelah password disimpan, kamu mendapat kode pemulihan untuk berjaga-jaga bila lupa password."
+  },
+  "lk_setup_sub": {
+    "message": "Password ini akan diminta setiap kali browser dibuka."
+  },
+  "lk_setup_title": {
+    "message": "Atur Password - Browser Lock"
+  },
+  "lk_show_pw": {
+    "message": "Tampilkan password"
+  },
+  "lk_status_off": {
+    "message": "nonaktif"
+  },
+  "lk_status_off_desc": {
+    "message": "Nonaktif: browser tidak dikunci saat dibuka, saat tidak ada aktivitas, saat layar dikunci, maupun lewat shortcut. Password tetap tersimpan, jadi mengaktifkan kembali tidak perlu password baru."
+  },
+  "lk_status_on": {
+    "message": "aktif"
+  },
+  "lk_status_on_desc": {
+    "message": "Aktif: password diminta setiap kali browser dibuka. Mematikannya butuh password saat ini."
+  },
+  "lk_step1": {
+    "message": "Langkah 1 dari 2"
+  },
+  "lk_step2": {
+    "message": "Langkah 2 dari 2"
+  },
+  "lk_sub_enter": {
+    "message": "Masukkan password untuk masuk ke universe-mu."
+  },
+  "lk_sub_newcode": {
+    "message": "Ini kode pemulihan barumu. Kode yang lama sudah tidak berlaku."
+  },
+  "lk_sub_recover": {
+    "message": "Masukkan kode pemulihan, lalu buat password baru."
+  },
+  "lk_title": {
+    "message": "Browser Terkunci"
+  },
+  "lk_toast_locked": {
+    "message": "Browser dikunci."
+  },
+  "lk_toast_locked_tabs_one": {
+    "message": "Browser dikunci. $p1$ tab disimpan dan akan dipulihkan setelah dibuka.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_toast_locked_tabs_other": {
+    "message": "Browser dikunci. $p1$ tab disimpan dan akan dipulihkan setelah dibuka.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "lk_toast_off": {
+    "message": "Browser Lock dimatikan. Aktifkan lagi kapan saja tanpa password baru."
+  },
+  "lk_toast_on": {
+    "message": "Browser Lock diaktifkan"
+  },
+  "lk_turn_off": {
+    "message": "Matikan"
+  },
+  "lk_turn_off_btn": {
+    "message": "Matikan Browser Lock"
+  },
+  "lk_unlock": {
+    "message": "Buka kunci"
+  },
+  "lk_unlocked_msg": {
+    "message": "Terbuka. Memulihkan tab…"
+  },
+  "lk_wrong_code": {
+    "message": "Kode pemulihan salah."
+  },
+  "lk_wrong_pw": {
+    "message": "Password salah."
+  },
+  "nt_all_deleted": {
+    "message": "Semua catatan dihapus"
+  },
+  "nt_backup_desc": {
+    "message": "JSON bisa diimpor kembali (juga di komputer lain); CSV untuk dibuka di spreadsheet."
+  },
+  "nt_backup_kw": {
+    "message": "backup ekspor impor export import csv"
+  },
+  "nt_backup_title": {
+    "message": "Cadangan catatan"
+  },
+  "nt_bad_backup": {
+    "message": "File ini bukan cadangan Catatan Tempel."
+  },
+  "nt_bad_json": {
+    "message": "File ini bukan JSON yang valid."
+  },
+  "nt_board_desc": {
+    "message": "Semua catatan dari semua halaman dalam satu papan di dashboard Tab Manager (New Tab), lengkap dengan pencarian."
+  },
+  "nt_board_empty_hint": {
+    "message": "Buka halaman web mana pun, klik kanan, lalu pilih “Tempel catatan di sini”. Semua catatanmu akan terkumpul di sini."
+  },
+  "nt_board_kw": {
+    "message": "papan semua catatan dashboard lihat"
+  },
+  "nt_board_meta_1page": {
+    "message": "$p1$ catatan di $p2$ halaman",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_meta_one": {
+    "message": "$p1$ catatan di $p2$ halaman",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_meta_other": {
+    "message": "$p1$ catatan di $p2$ halaman",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_board_none": {
+    "message": "Belum ada catatan"
+  },
+  "nt_board_off_hint": {
+    "message": "Tab Manager sedang nonaktif; isi catatan tetap bisa dilihat di daftar halaman di bawah"
+  },
+  "nt_board_open": {
+    "message": "Buka papan"
+  },
+  "nt_board_show_fail": {
+    "message": "Catatan tidak bisa ditampilkan"
+  },
+  "nt_board_title": {
+    "message": "Papan semua catatan"
+  },
+  "nt_c_color": {
+    "message": "Warna"
+  },
+  "nt_c_color_aria": {
+    "message": "Warna catatan"
+  },
+  "nt_c_label": {
+    "message": "Catatan"
+  },
+  "nt_c_locked": {
+    "message": "Terkunci, catatan belum disimpan"
+  },
+  "nt_c_menu": {
+    "message": "Menu catatan"
+  },
+  "nt_c_open": {
+    "message": "Buka catatan"
+  },
+  "nt_c_pin": {
+    "message": "Sematkan di layar"
+  },
+  "nt_c_placeholder": {
+    "message": "Tulis catatan…"
+  },
+  "nt_c_resize": {
+    "message": "Ubah ukuran"
+  },
+  "nt_c_save_fail": {
+    "message": "Catatan gagal disimpan."
+  },
+  "nt_c_text_aria": {
+    "message": "Isi catatan"
+  },
+  "nt_c_unpin": {
+    "message": "Lepas sematan"
+  },
+  "nt_clear_aria": {
+    "message": "Hapus catatan di $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clear_body_one": {
+    "message": "$p1$ catatan di $p2$ akan dihapus dan tidak bisa dikembalikan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_clear_body_other": {
+    "message": "$p1$ catatan di $p2$ akan dihapus dan tidak bisa dikembalikan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nt_clear_confirm": {
+    "message": "Yakin? Hapus $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clear_page": {
+    "message": "Hapus catatan halaman ini"
+  },
+  "nt_clear_title": {
+    "message": "Hapus catatan halaman ini?"
+  },
+  "nt_clearall_body": {
+    "message": "$p1$ akan dihapus dan tidak bisa dikembalikan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_clearall_confirm": {
+    "message": "Hapus semua catatan?"
+  },
+  "nt_clearall_desc": {
+    "message": "Menghapus catatan di semua halaman. Ekspor dulu bila ingin menyimpannya."
+  },
+  "nt_clearall_kw": {
+    "message": "hapus reset"
+  },
+  "nt_clearall_title": {
+    "message": "Hapus semua catatan"
+  },
+  "nt_close": {
+    "message": "Tutup"
+  },
+  "nt_color_desc": {
+    "message": "Warna setiap catatan tetap bisa diganti lewat menu ⋯ di catatannya."
+  },
+  "nt_color_kw": {
+    "message": "warna color"
+  },
+  "nt_color_title": {
+    "message": "Warna catatan baru"
+  },
+  "nt_copied": {
+    "message": "Teks catatan disalin"
+  },
+  "nt_copy_fail": {
+    "message": "Gagal menyalin teks"
+  },
+  "nt_copy_text": {
+    "message": "Salin teks"
+  },
+  "nt_copy_text_aria": {
+    "message": "Salin teks catatan"
+  },
+  "nt_count_here_one": {
+    "message": "$p1$ catatan di halaman ini",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_count_here_other": {
+    "message": "$p1$ catatan di halaman ini",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_count_none": {
+    "message": "Belum ada catatan di halaman ini"
+  },
+  "nt_count_unsupported": {
+    "message": "Halaman ini tidak mendukung catatan"
+  },
+  "nt_csv_changed": {
+    "message": "Diubah"
+  },
+  "nt_csv_color": {
+    "message": "Warna"
+  },
+  "nt_csv_created": {
+    "message": "Dibuat"
+  },
+  "nt_csv_note": {
+    "message": "Catatan"
+  },
+  "nt_csv_pinned": {
+    "message": "Disematkan"
+  },
+  "nt_csv_title": {
+    "message": "Judul halaman"
+  },
+  "nt_date_desc": {
+    "message": "Menampilkan kapan catatan terakhir diubah di bilah atasnya."
+  },
+  "nt_date_title": {
+    "message": "Tanggal di bilah catatan"
+  },
+  "nt_del_here": {
+    "message": "Hapus catatan di halaman ini"
+  },
+  "nt_delete_fail": {
+    "message": "Gagal menghapus"
+  },
+  "nt_delete_note": {
+    "message": "Hapus catatan"
+  },
+  "nt_deleted": {
+    "message": "Catatan dihapus"
+  },
+  "nt_empty_note": {
+    "message": "(catatan kosong)"
+  },
+  "nt_empty_short": {
+    "message": "(kosong)"
+  },
+  "nt_err_bad_request": {
+    "message": "Permintaan tidak valid."
+  },
+  "nt_err_bad_url": {
+    "message": "Alamat halaman tidak valid."
+  },
+  "nt_err_limit": {
+    "message": "Batas $p1$ catatan per halaman tercapai.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_err_no_answer": {
+    "message": "Halaman tidak menjawab. Muat ulang halaman lalu coba lagi."
+  },
+  "nt_err_not_found": {
+    "message": "Catatan tidak ditemukan."
+  },
+  "nt_err_not_here": {
+    "message": "Catatan tidak bisa ditempel di halaman ini."
+  },
+  "nt_err_not_loaded": {
+    "message": "Halaman belum selesai dimuat."
+  },
+  "nt_err_off": {
+    "message": "Catatan Tempel sedang nonaktif."
+  },
+  "nt_err_unknown_cmd": {
+    "message": "Perintah tidak dikenal."
+  },
+  "nt_export_csv": {
+    "message": "Ekspor CSV"
+  },
+  "nt_export_fail": {
+    "message": "Gagal mengekspor"
+  },
+  "nt_export_json": {
+    "message": "Ekspor JSON"
+  },
+  "nt_exported": {
+    "message": "Catatan diekspor ke file $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_font_desc": {
+    "message": "Memakai huruf bawaan sistem, jadi tidak ada yang dimuat ke situs."
+  },
+  "nt_font_kw": {
+    "message": "font huruf"
+  },
+  "nt_font_label": {
+    "message": "Huruf catatan"
+  },
+  "nt_font_title": {
+    "message": "Huruf"
+  },
+  "nt_hide": {
+    "message": "Sembunyikan"
+  },
+  "nt_icons_make": {
+    "message": "Jadikan ikon"
+  },
+  "nt_icons_restore": {
+    "message": "Kembalikan"
+  },
+  "nt_import_fail": {
+    "message": "Gagal mengimpor"
+  },
+  "nt_import_json": {
+    "message": "Impor JSON"
+  },
+  "nt_imported_one": {
+    "message": "$p1$ catatan diimpor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_imported_other": {
+    "message": "$p1$ catatan diimpor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_item_title": {
+    "message": "Tampilkan catatan ini di halaman"
+  },
+  "nt_menu_new": {
+    "message": "Tempel catatan di sini"
+  },
+  "nt_more": {
+    "message": "Tampilkan lebih banyak"
+  },
+  "nt_no": {
+    "message": "tidak"
+  },
+  "nt_no_answer": {
+    "message": "Halaman tidak menjawab."
+  },
+  "nt_note_count": {
+    "message": "Jumlah catatan"
+  },
+  "nt_open_aria": {
+    "message": "Buka $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_open_page": {
+    "message": "Buka halaman"
+  },
+  "nt_page_cleared": {
+    "message": "Catatan halaman dihapus"
+  },
+  "nt_page_show_notes": {
+    "message": "Tampilkan isi catatan"
+  },
+  "nt_pages_empty_hint": {
+    "message": "Belum ada catatan. Klik kanan di halaman web → \"Tempel catatan di sini\"."
+  },
+  "nt_pages_kw": {
+    "message": "halaman daftar summary ringkasan url situs"
+  },
+  "nt_pages_none": {
+    "message": "Tidak ada halaman yang cocok."
+  },
+  "nt_pages_title": {
+    "message": "Halaman dengan catatan"
+  },
+  "nt_panel_all": {
+    "message": "Semua catatan"
+  },
+  "nt_panel_clear": {
+    "message": "Hapus semua"
+  },
+  "nt_panel_clear_title": {
+    "message": "Hapus semua catatan di halaman ini"
+  },
+  "nt_panel_here": {
+    "message": "Catatan di halaman ini"
+  },
+  "nt_panel_new": {
+    "message": "Tempel catatan baru"
+  },
+  "nt_pinned": {
+    "message": "Disematkan"
+  },
+  "nt_read_fail": {
+    "message": "Gagal membaca halaman ini."
+  },
+  "nt_search_aria": {
+    "message": "Cari halaman bercatatan"
+  },
+  "nt_search_none": {
+    "message": "Tidak ada catatan yang cocok"
+  },
+  "nt_search_none_hint": {
+    "message": "Coba kata lain, atau kosongkan pencarian."
+  },
+  "nt_search_ph": {
+    "message": "Cari judul atau alamat…"
+  },
+  "nt_set_desc": {
+    "message": "Catatan tempel di halaman web: tampilan catatan baru, daftar halaman, dan cadangannya."
+  },
+  "nt_set_sub": {
+    "message": "Tampilan, halaman, cadangan"
+  },
+  "nt_show": {
+    "message": "Tampilkan"
+  },
+  "nt_show_on_page": {
+    "message": "Tampilkan di halamannya"
+  },
+  "nt_size_kw": {
+    "message": "ukuran besar kecil size"
+  },
+  "nt_size_l": {
+    "message": "Besar"
+  },
+  "nt_size_label": {
+    "message": "Ukuran teks catatan"
+  },
+  "nt_size_m": {
+    "message": "Sedang"
+  },
+  "nt_size_s": {
+    "message": "Kecil"
+  },
+  "nt_size_title": {
+    "message": "Ukuran teks"
+  },
+  "nt_status_count_one": {
+    "message": "$p1$ catatan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_status_count_other": {
+    "message": "$p1$ catatan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nt_status_none": {
+    "message": "belum ada catatan"
+  },
+  "nt_status_off": {
+    "message": "nonaktif"
+  },
+  "nt_status_on": {
+    "message": "aktif"
+  },
+  "nt_this_tab": {
+    "message": "Tab ini"
+  },
+  "nt_title_a": {
+    "message": "Catatan"
+  },
+  "nt_title_b": {
+    "message": "Tempel"
+  },
+  "nt_undo": {
+    "message": "Urungkan"
+  },
+  "nt_view": {
+    "message": "Lihat"
+  },
+  "nt_web_only": {
+    "message": "Catatan hanya bisa ditempel di halaman situs web (http/https)."
+  },
+  "nt_yes": {
+    "message": "ya"
+  },
+  "opt_about": {
+    "message": "Tentang"
+  },
+  "opt_back_tabs": {
+    "message": "Kembali ke Tab Manager"
+  },
+  "opt_general": {
+    "message": "Umum"
+  },
+  "opt_intro": {
+    "message": "Semua modul diatur di satu tempat. Perubahan langsung tersimpan."
+  },
+  "opt_nav_aria": {
+    "message": "Bagian pengaturan"
+  },
+  "opt_no_match": {
+    "message": "Tidak ada pengaturan yang cocok. Coba kata lain."
+  },
+  "opt_saved": {
+    "message": "Tersimpan"
+  },
+  "opt_saved_at": {
+    "message": "Tersimpan $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "opt_search_aria": {
+    "message": "Cari pengaturan"
+  },
+  "opt_search_ph": {
+    "message": "Cari pengaturan, mis. password, YouTube, animasi"
+  },
+  "opt_section_failed": {
+    "message": "Bagian ini gagal dimuat: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "opt_settings": {
+    "message": "Pengaturan"
+  },
+  "opt_title": {
+    "message": "Pengaturan - My Chrome Universe"
+  },
+  "popup_back": {
+    "message": "Kembali"
+  },
+  "popup_lock_enabled": {
+    "message": "Browser Lock diaktifkan"
+  },
+  "popup_lock_failed": {
+    "message": "Gagal mengunci browser"
+  },
+  "popup_lock_now": {
+    "message": "Kunci sekarang"
+  },
+  "popup_modules": {
+    "message": "Modul"
+  },
+  "popup_panel_failed": {
+    "message": "Panel gagal dimuat."
+  },
+  "popup_settings": {
+    "message": "Pengaturan"
+  },
+  "popup_status_idle_never": {
+    "message": "Terbuka · kunci otomatis mati"
+  },
+  "popup_status_idle_one": {
+    "message": "Terbuka · kunci otomatis $p1$ menit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_status_idle_other": {
+    "message": "Terbuka · kunci otomatis $p1$ menit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_status_lock_off": {
+    "message": "Browser Lock nonaktif"
+  },
+  "popup_switch": {
+    "message": "$p1$ aktif",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_aria_result": {
+    "message": "Hasil screenshot, bisa dicoret"
+  },
+  "sh_chooser_foot": {
+    "message": "$p1$ batal · langsung ke Pilih area: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "sh_chooser_title": {
+    "message": "Ambil screenshot"
+  },
+  "sh_close": {
+    "message": "Tutup"
+  },
+  "sh_close_tip": {
+    "message": "Tutup (Esc)"
+  },
+  "sh_color_blue": {
+    "message": "Biru"
+  },
+  "sh_color_green": {
+    "message": "Hijau"
+  },
+  "sh_color_red": {
+    "message": "Merah"
+  },
+  "sh_color_yellow": {
+    "message": "Kuning"
+  },
+  "sh_copied": {
+    "message": "Tersalin"
+  },
+  "sh_copy": {
+    "message": "Salin"
+  },
+  "sh_copy_blocked": {
+    "message": "Situs ini tidak mengizinkan salin. Buka di editor untuk menyalin."
+  },
+  "sh_copy_done": {
+    "message": "Gambar disalin. Tinggal tempel (Ctrl V)"
+  },
+  "sh_dock_label": {
+    "message": "Edit screenshot"
+  },
+  "sh_download": {
+    "message": "Unduh"
+  },
+  "sh_ed_aria_canvas": {
+    "message": "Screenshot yang sedang diedit"
+  },
+  "sh_ed_close_tab": {
+    "message": "Tutup tab"
+  },
+  "sh_ed_color": {
+    "message": "Warna $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_ed_color_h": {
+    "message": "Warna"
+  },
+  "sh_ed_copy": {
+    "message": "Salin ke clipboard"
+  },
+  "sh_ed_copy_failed": {
+    "message": "Gagal menyalin. Coba Unduh."
+  },
+  "sh_ed_cropped": {
+    "message": "Dipotong. Urungkan untuk mengembalikan."
+  },
+  "sh_ed_gone": {
+    "message": "Gambar ini sudah tidak tersimpan."
+  },
+  "sh_ed_gone_sub": {
+    "message": "Hanya 5 screenshot terakhir yang disimpan untuk editor."
+  },
+  "sh_ed_heading": {
+    "message": "Screenshot · $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_ed_hint_crop": {
+    "message": "Tarik kotak di bagian yang ingin disimpan. Urungkan (Ctrl Z) untuk kembali."
+  },
+  "sh_ed_hint_select": {
+    "message": "Klik coretan untuk memilih, seret untuk menggeser, Delete untuk menghapus."
+  },
+  "sh_ed_page": {
+    "message": "halaman"
+  },
+  "sh_ed_tools": {
+    "message": "Alat"
+  },
+  "sh_ed_width_aria": {
+    "message": "Ketebalan garis"
+  },
+  "sh_ed_width_h": {
+    "message": "Ketebalan"
+  },
+  "sh_err_bad_image": {
+    "message": "Gambar tidak valid."
+  },
+  "sh_err_editor": {
+    "message": "Editor tidak bisa dibuka."
+  },
+  "sh_err_failed": {
+    "message": "Screenshot gagal."
+  },
+  "sh_err_no_reply": {
+    "message": "Halaman tidak menjawab."
+  },
+  "sh_err_not_here": {
+    "message": "Halaman ini tidak bisa di-screenshot."
+  },
+  "sh_err_off": {
+    "message": "Screenshot sedang nonaktif."
+  },
+  "sh_err_tab_switched": {
+    "message": "Dibatalkan karena pindah tab."
+  },
+  "sh_file_jpg": {
+    "message": "Gambar JPG"
+  },
+  "sh_file_png": {
+    "message": "Gambar PNG"
+  },
+  "sh_full_canceled": {
+    "message": "Screenshot halaman penuh dibatalkan."
+  },
+  "sh_full_wait": {
+    "message": "Mengambil satu halaman penuh… tekan Esc untuk batal"
+  },
+  "sh_hint_select": {
+    "message": "Tarik untuk memilih area · $p1$ batal",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_locked": {
+    "message": "Browser terkunci."
+  },
+  "sh_mode_area": {
+    "message": "Pilih area"
+  },
+  "sh_mode_area_sub": {
+    "message": "Tarik kotak, edit langsung"
+  },
+  "sh_mode_full": {
+    "message": "Halaman penuh"
+  },
+  "sh_mode_full_sub": {
+    "message": "Scroll otomatis, satu gambar"
+  },
+  "sh_mode_visible": {
+    "message": "Layar terlihat"
+  },
+  "sh_mode_visible_sub": {
+    "message": "Bagian yang sedang tampil"
+  },
+  "sh_open_editor": {
+    "message": "Buka di editor"
+  },
+  "sh_panel_area_sub": {
+    "message": "Tarik kotak, langsung edit"
+  },
+  "sh_panel_foot": {
+    "message": "Lebih cepat: klik kanan di halaman → $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_panel_full": {
+    "message": "Satu halaman penuh"
+  },
+  "sh_panel_full_sub": {
+    "message": "Scroll otomatis, jadi satu gambar"
+  },
+  "sh_panel_not_web": {
+    "message": "Halaman ini tidak bisa di-screenshot. Buka halaman situs web (http/https)."
+  },
+  "sh_panel_start_failed": {
+    "message": "Screenshot gagal dimulai."
+  },
+  "sh_redo": {
+    "message": "Ulangi"
+  },
+  "sh_saved": {
+    "message": "Tersimpan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_set_desc": {
+    "message": "Screenshot area, layar, atau satu halaman penuh lewat klik kanan, lalu edit, salin, atau unduh."
+  },
+  "sh_set_format": {
+    "message": "Format unduhan"
+  },
+  "sh_set_format_desc": {
+    "message": "PNG tajam untuk teks dan UI; JPG lebih kecil untuk foto. Salin selalu memakai PNG."
+  },
+  "sh_set_format_extra": {
+    "message": "format png jpg unduh"
+  },
+  "sh_set_key": {
+    "message": "Pintasan Pilih area"
+  },
+  "sh_set_key_btn": {
+    "message": "Ubah pintasan"
+  },
+  "sh_set_key_desc": {
+    "message": "Bawaan Alt+Shift+P. Klik kanan di halaman → Screenshot… untuk semua mode."
+  },
+  "sh_set_key_extra": {
+    "message": "pintasan shortcut keyboard alt shift p"
+  },
+  "sh_set_sub": {
+    "message": "Format, pintasan"
+  },
+  "sh_status_off": {
+    "message": "nonaktif"
+  },
+  "sh_status_on": {
+    "message": "aktif"
+  },
+  "sh_toast_too_long": {
+    "message": "Halaman terlalu panjang; diambil $p1$ px pertama.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sh_tool_arrow": {
+    "message": "Panah"
+  },
+  "sh_tool_blur": {
+    "message": "Sensor (blur)"
+  },
+  "sh_tool_box": {
+    "message": "Kotak"
+  },
+  "sh_tool_crop": {
+    "message": "Potong"
+  },
+  "sh_tool_mark": {
+    "message": "Stabilo"
+  },
+  "sh_tool_pen": {
+    "message": "Pena"
+  },
+  "sh_tool_select": {
+    "message": "Pilih / geser"
+  },
+  "sh_tool_text": {
+    "message": "Teks"
+  },
+  "sh_undo": {
+    "message": "Urungkan"
+  },
+  "sh_undo_tip": {
+    "message": "Urungkan (Ctrl Z)"
+  },
+  "tm_all_notes": {
+    "message": "Semua catatan"
+  },
+  "tm_all_saved": {
+    "message": "Semua tab sudah tersimpan rapi."
+  },
+  "tm_bm_failed_detail": {
+    "message": "Gagal mengimpor bookmark: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bm_import_failed": {
+    "message": "Gagal mengimpor bookmark"
+  },
+  "tm_bm_imported_one": {
+    "message": "$p1$ folder bookmark diimpor ke ruang “Bookmark Chrome”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bm_imported_other": {
+    "message": "$p1$ folder bookmark diimpor ke ruang “Bookmark Chrome”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_bookmark_generic": {
+    "message": "Bookmark"
+  },
+  "tm_bookmarks_space": {
+    "message": "Bookmark Chrome"
+  },
+  "tm_cancel": {
+    "message": "Batal"
+  },
+  "tm_cant_save_page": {
+    "message": "Halaman ini tidak bisa disimpan."
+  },
+  "tm_card_deleted": {
+    "message": "“$p1$” dihapus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_chip_ab": {
+    "message": "iklan diblokir"
+  },
+  "tm_chip_ab_title": {
+    "message": "Ad Blocker: total iklan diblokir"
+  },
+  "tm_chips_aria": {
+    "message": "Tab di jendela ini"
+  },
+  "tm_close_after": {
+    "message": "Tutup tab setelah disimpan"
+  },
+  "tm_close_search": {
+    "message": "Tutup pencarian"
+  },
+  "tm_close_tab": {
+    "message": "Tutup tab"
+  },
+  "tm_cmd_dedupe": {
+    "message": "Hapus tab duplikat"
+  },
+  "tm_cmd_export": {
+    "message": "Ekspor data (JSON)"
+  },
+  "tm_cmd_fold": {
+    "message": "Lipat semua koleksi"
+  },
+  "tm_cmd_goto_space": {
+    "message": "Pindah ke ruang $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_cmd_guide": {
+    "message": "Tunjukkan kerangka Tab Manager"
+  },
+  "tm_cmd_import": {
+    "message": "Impor data (JSON)…"
+  },
+  "tm_cmd_lock": {
+    "message": "Kunci browser sekarang"
+  },
+  "tm_cmd_new_col": {
+    "message": "Buat koleksi baru"
+  },
+  "tm_cmd_new_space": {
+    "message": "Buat ruang baru"
+  },
+  "tm_cmd_notes": {
+    "message": "Lihat semua catatan tempel"
+  },
+  "tm_cmd_save_session": {
+    "message": "Simpan sesi (semua tab di jendela ini)"
+  },
+  "tm_cmd_settings": {
+    "message": "Buka pengaturan"
+  },
+  "tm_cmd_shortcuts": {
+    "message": "Pintasan keyboard…"
+  },
+  "tm_cmd_show_open": {
+    "message": "Tampilkan tab terbuka"
+  },
+  "tm_cmd_unfold": {
+    "message": "Bentangkan semua koleksi"
+  },
+  "tm_col_created": {
+    "message": "Koleksi baru dibuat"
+  },
+  "tm_col_deleted": {
+    "message": "Koleksi “$p1$” dihapus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_col_empty": {
+    "message": "Koleksi kosong. Tarik tab ke sini."
+  },
+  "tm_col_moved": {
+    "message": "Koleksi dipindahkan"
+  },
+  "tm_col_options": {
+    "message": "Opsi koleksi"
+  },
+  "tm_collapse": {
+    "message": "Lipat"
+  },
+  "tm_collection_generic": {
+    "message": "Koleksi"
+  },
+  "tm_collections": {
+    "message": "Koleksi"
+  },
+  "tm_data_imported": {
+    "message": "Data diimpor"
+  },
+  "tm_dblclick_rename": {
+    "message": "Klik dua kali untuk ganti nama"
+  },
+  "tm_dedupe": {
+    "message": "Hapus duplikat"
+  },
+  "tm_dedupe_removed_one": {
+    "message": "$p1$ tab ganda dihapus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_dedupe_removed_other": {
+    "message": "$p1$ tab ganda dihapus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_dedupe_title": {
+    "message": "Tutup tab yang URL-nya sama"
+  },
+  "tm_default_space": {
+    "message": "Ruang Saya"
+  },
+  "tm_del_space_empty": {
+    "message": "Hapus ruang “$p1$”?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_del_space_msg_one": {
+    "message": "Ruang “$p2$” dan $p1$ koleksi di dalamnya akan dihapus.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_del_space_msg_other": {
+    "message": "Ruang “$p2$” dan $p1$ koleksi di dalamnya akan dihapus.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_del_space_title": {
+    "message": "Hapus ruang?"
+  },
+  "tm_delete": {
+    "message": "Hapus"
+  },
+  "tm_delete_space": {
+    "message": "Hapus ruang"
+  },
+  "tm_drag_hint": {
+    "message": "Tarik tab ke koleksi atau ruang untuk menyimpannya."
+  },
+  "tm_edit": {
+    "message": "Edit"
+  },
+  "tm_edit_tab": {
+    "message": "Edit tab"
+  },
+  "tm_enable": {
+    "message": "Aktifkan Tab Manager"
+  },
+  "tm_err_bad_url": {
+    "message": "URL tidak valid"
+  },
+  "tm_err_bm_denied": {
+    "message": "Izin bookmark ditolak"
+  },
+  "tm_err_col_empty": {
+    "message": "Koleksi kosong"
+  },
+  "tm_err_col_missing": {
+    "message": "Koleksi tidak ditemukan"
+  },
+  "tm_err_no_bookmarks": {
+    "message": "Tidak ada bookmark"
+  },
+  "tm_err_no_tabs": {
+    "message": "Tidak ada tab yang bisa disimpan."
+  },
+  "tm_err_one_space": {
+    "message": "Minimal harus ada satu ruang"
+  },
+  "tm_err_read_file": {
+    "message": "Gagal membaca file: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_err_space_missing": {
+    "message": "Ruang tidak ditemukan"
+  },
+  "tm_err_tab_missing": {
+    "message": "Tab tidak ditemukan"
+  },
+  "tm_err_target_missing": {
+    "message": "Tujuan tidak ditemukan"
+  },
+  "tm_err_unknown_format": {
+    "message": "Format file tidak dikenali"
+  },
+  "tm_err_unknown_op": {
+    "message": "Operasi tidak dikenal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_error_generic": {
+    "message": "Terjadi kesalahan"
+  },
+  "tm_expand": {
+    "message": "Bentangkan"
+  },
+  "tm_field_title": {
+    "message": "Judul"
+  },
+  "tm_file_name": {
+    "message": "File: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_fold_all": {
+    "message": "Lipat semua"
+  },
+  "tm_fold_aria": {
+    "message": "Lipat atau buka koleksi"
+  },
+  "tm_got_it": {
+    "message": "Mengerti"
+  },
+  "tm_greet_eve_one": {
+    "message": "Selamat sore. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_eve_other": {
+    "message": "Selamat sore. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_morning_one": {
+    "message": "Selamat pagi. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_morning_other": {
+    "message": "Selamat pagi. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_night_one": {
+    "message": "Selamat malam. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_night_other": {
+    "message": "Selamat malam. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_noon_one": {
+    "message": "Selamat siang. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_greet_noon_other": {
+    "message": "Selamat siang. $p1$ tab tersimpan aman.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_grp_cols": {
+    "message": "Koleksi"
+  },
+  "tm_grp_commands": {
+    "message": "Perintah"
+  },
+  "tm_grp_notes": {
+    "message": "Catatan"
+  },
+  "tm_grp_tabs": {
+    "message": "Tab tersimpan"
+  },
+  "tm_guide_aria": {
+    "message": "Lihat kerangka Tab Manager"
+  },
+  "tm_guide_cols": {
+    "message": "Kumpulan tab tersimpan di dalam ruang. Bisa dibintangi, dilipat, dan dibuka sekaligus."
+  },
+  "tm_guide_flow": {
+    "message": "Alurnya: buka tab → simpan ke koleksi → buka lagi kapan saja."
+  },
+  "tm_guide_heading": {
+    "message": "Kerangka Tab Manager"
+  },
+  "tm_guide_open": {
+    "message": "Tab yang sedang terbuka di browser. Tarik ke koleksi, atau simpan semuanya sebagai sesi."
+  },
+  "tm_guide_search": {
+    "message": "Tekan $p1$ atau / untuk mencari tab tersimpan atau menjalankan perintah.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_guide_spaces": {
+    "message": "Kelompok besar seperti Kerja, Kuliah, Hiburan. Satu ruang aktif dalam satu waktu."
+  },
+  "tm_guide_title": {
+    "message": "Kerangka"
+  },
+  "tm_head_meta_1_1": {
+    "message": "$p1$ koleksi · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_1_n": {
+    "message": "$p1$ koleksi · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_n_1": {
+    "message": "$p1$ koleksi · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_head_meta_n_n": {
+    "message": "$p1$ koleksi · $p2$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_import": {
+    "message": "Impor"
+  },
+  "tm_import_bookmarks": {
+    "message": "Impor bookmark Chrome"
+  },
+  "tm_import_data": {
+    "message": "Impor data"
+  },
+  "tm_import_failed": {
+    "message": "Gagal mengimpor"
+  },
+  "tm_import_how": {
+    "message": "Cara impor"
+  },
+  "tm_import_merge": {
+    "message": "Tambahkan ke data yang ada"
+  },
+  "tm_import_replace": {
+    "message": "Ganti semua data yang ada"
+  },
+  "tm_inbox": {
+    "message": "Disimpan"
+  },
+  "tm_kw_bookmarks": {
+    "message": "penanda bookmarks"
+  },
+  "tm_kw_dedupe": {
+    "message": "tutup ganda close duplicates"
+  },
+  "tm_kw_export": {
+    "message": "cadangan backup ekspor export"
+  },
+  "tm_kw_guide": {
+    "message": "panduan bantuan guide help"
+  },
+  "tm_kw_import": {
+    "message": "cadangan backup toby impor import"
+  },
+  "tm_kw_notes": {
+    "message": "catatan note sticky papan notes board"
+  },
+  "tm_kw_save": {
+    "message": "simpan tab save"
+  },
+  "tm_kw_shortcuts": {
+    "message": "shortcut tombol pintasan keys"
+  },
+  "tm_kw_theme": {
+    "message": "gelap terang malam fajar tampilan dark light night dawn appearance"
+  },
+  "tm_lock": {
+    "message": "Kunci"
+  },
+  "tm_lock_failed": {
+    "message": "Gagal mengunci browser"
+  },
+  "tm_lock_off": {
+    "message": "Browser Lock sedang nonaktif"
+  },
+  "tm_lock_title": {
+    "message": "Kunci browser (Alt+Shift+L)"
+  },
+  "tm_m_copy_urls": {
+    "message": "Salin semua URL"
+  },
+  "tm_m_dedupe": {
+    "message": "Hapus tab ganda di koleksi ini"
+  },
+  "tm_m_delete_col": {
+    "message": "Hapus koleksi"
+  },
+  "tm_m_move": {
+    "message": "Pindah ke ruang lain…"
+  },
+  "tm_m_open_grp": {
+    "message": "Buka sebagai grup tab"
+  },
+  "tm_m_open_here": {
+    "message": "Buka di jendela ini"
+  },
+  "tm_m_open_win": {
+    "message": "Buka di jendela baru"
+  },
+  "tm_m_rename": {
+    "message": "Ganti nama"
+  },
+  "tm_make_space_first": {
+    "message": "Buat ruang lain dulu"
+  },
+  "tm_menu_save_session": {
+    "message": "Simpan semua tab (sesi)"
+  },
+  "tm_move": {
+    "message": "Pindahkan"
+  },
+  "tm_move_title": {
+    "message": "Pindahkan “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_moved_to": {
+    "message": "Dipindah ke $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_collections_one": {
+    "message": "$p1$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_collections_other": {
+    "message": "$p1$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_dups_closed_one": {
+    "message": "$p1$ tab duplikat ditutup",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_dups_closed_other": {
+    "message": "$p1$ tab duplikat ditutup",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_as_col_one": {
+    "message": "$p1$ tab disimpan sebagai koleksi baru",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_as_col_other": {
+    "message": "$p1$ tab disimpan sebagai koleksi baru",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_done_one": {
+    "message": "$p1$ tab tersimpan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_done_other": {
+    "message": "$p1$ tab tersimpan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_one": {
+    "message": "$p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_other": {
+    "message": "$p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_saved_one": {
+    "message": "$p1$ tab disimpan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_n_tabs_saved_other": {
+    "message": "$p1$ tab disimpan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_nb_search_aria": {
+    "message": "Cari catatan"
+  },
+  "tm_nb_search_ph": {
+    "message": "Cari isi, judul, atau alamat…"
+  },
+  "tm_new_collection": {
+    "message": "Koleksi baru"
+  },
+  "tm_new_drop": {
+    "message": "Tarik tab ke sini untuk membuat koleksi baru"
+  },
+  "tm_new_space": {
+    "message": "Ruang baru"
+  },
+  "tm_new_tab": {
+    "message": "Tab Baru"
+  },
+  "tm_no_cols": {
+    "message": "Belum ada koleksi"
+  },
+  "tm_no_cols_hint": {
+    "message": "Tarik tab dari panel “Tab terbuka” ke sini, atau klik “Simpan sesi” untuk menyimpan semua tab yang terbuka."
+  },
+  "tm_no_dup_tabs": {
+    "message": "Tidak ada tab duplikat"
+  },
+  "tm_no_dupes": {
+    "message": "Tidak ada tab ganda"
+  },
+  "tm_no_results": {
+    "message": "Tidak ada hasil"
+  },
+  "tm_note_empty": {
+    "message": "(catatan kosong)"
+  },
+  "tm_notes_entry_title": {
+    "message": "Semua catatan yang ditempel di halaman web"
+  },
+  "tm_notes_settings": {
+    "message": "Pengaturan catatan"
+  },
+  "tm_off": {
+    "message": "nonaktif"
+  },
+  "tm_off_notice": {
+    "message": "Tab Manager sedang nonaktif."
+  },
+  "tm_off_title": {
+    "message": "Tab Manager sedang nonaktif"
+  },
+  "tm_omnibox_default": {
+    "message": "Cari tab tersimpan di Tab Manager"
+  },
+  "tm_open_all_aria": {
+    "message": "Buka semua tab"
+  },
+  "tm_open_all_title": {
+    "message": "Buka semua di jendela ini"
+  },
+  "tm_open_cur_one": {
+    "message": "Membuka $p1$ tab dari “$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_cur_other": {
+    "message": "Membuka $p1$ tab dari “$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_grp_one": {
+    "message": "Membuka $p1$ tab dari “$p2$” sebagai grup tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_grp_other": {
+    "message": "Membuka $p1$ tab dari “$p2$” sebagai grup tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_manager": {
+    "message": "Buka Tab Manager"
+  },
+  "tm_open_palette": {
+    "message": "Cari tab, koleksi, atau ketik perintah…"
+  },
+  "tm_open_palette_aria": {
+    "message": "Cari tab, koleksi, atau perintah"
+  },
+  "tm_open_tabs": {
+    "message": "Tab terbuka"
+  },
+  "tm_open_win_one": {
+    "message": "Membuka $p1$ tab dari “$p2$” di jendela baru",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_open_win_other": {
+    "message": "Membuka $p1$ tab dari “$p2$” di jendela baru",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_opening": {
+    "message": "Membuka $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_options": {
+    "message": "Opsi"
+  },
+  "tm_page_title": {
+    "message": "Tab Manager"
+  },
+  "tm_pal_all_sub_1_1": {
+    "message": "$p1$ tab di $p2$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_1_n": {
+    "message": "$p1$ tab di $p2$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_n_1": {
+    "message": "$p1$ tab di $p2$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_all_sub_n_n": {
+    "message": "$p1$ tab di $p2$ koleksi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_aria": {
+    "message": "Cari dan perintah"
+  },
+  "tm_pal_close": {
+    "message": "tutup"
+  },
+  "tm_pal_col_sub_one": {
+    "message": "Koleksi di $p2$ · $p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_col_sub_other": {
+    "message": "Koleksi di $p2$ · $p1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_pal_input_aria": {
+    "message": "Cari tab tersimpan atau perintah"
+  },
+  "tm_pal_none": {
+    "message": "Tidak ada yang cocok. Coba kata lain."
+  },
+  "tm_pal_note_sub": {
+    "message": "Catatan di $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_pal_open_tab": {
+    "message": "buka tab"
+  },
+  "tm_pal_ph": {
+    "message": "Cari tab tersimpan atau ketik perintah…"
+  },
+  "tm_pal_run": {
+    "message": "jalankan"
+  },
+  "tm_pal_select": {
+    "message": "pilih"
+  },
+  "tm_pal_show_all": {
+    "message": "Tampilkan semua hasil untuk “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_inbox_active": {
+    "message": "$p1$ (ruang aktif)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_new_col_opt": {
+    "message": "+ Koleksi baru…"
+  },
+  "tm_panel_new_name_ph": {
+    "message": "Nama koleksi baru"
+  },
+  "tm_panel_save_all": {
+    "message": "Simpan semua tab di jendela ini ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_panel_save_to": {
+    "message": "Simpan ke koleksi"
+  },
+  "tm_rename_space": {
+    "message": "Ganti nama ruang"
+  },
+  "tm_results": {
+    "message": "Hasil"
+  },
+  "tm_row_remove_aria": {
+    "message": "Hapus tab dari koleksi"
+  },
+  "tm_save": {
+    "message": "Simpan"
+  },
+  "tm_save_failed": {
+    "message": "Gagal menyimpan"
+  },
+  "tm_save_group": {
+    "message": "Simpan grup"
+  },
+  "tm_save_session": {
+    "message": "Simpan sesi"
+  },
+  "tm_save_this_tab": {
+    "message": "Simpan tab ini"
+  },
+  "tm_save_to_inbox": {
+    "message": "Simpan ke “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_saved_in": {
+    "message": "Tersimpan di “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_saved_inbox": {
+    "message": "Disimpan ke “$p1$” di $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tm_saved_to": {
+    "message": "Disimpan ke “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_n_one": {
+    "message": "$p1$ koleksi cocok",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_n_other": {
+    "message": "$p1$ koleksi cocok",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_search_title": {
+    "message": "Hasil pencarian “$p1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_session_name": {
+    "message": "Sesi $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_set_backup_desc": {
+    "message": "Ekspor semua ruang, koleksi, dan tab ke file JSON, atau pulihkan dari file (juga file ekspor Toby)."
+  },
+  "tm_set_backup_kw": {
+    "message": "backup ekspor impor toby export import cadangan"
+  },
+  "tm_set_backup_title": {
+    "message": "Cadangan data"
+  },
+  "tm_set_bm_btn": {
+    "message": "Impor bookmark"
+  },
+  "tm_set_bm_desc": {
+    "message": "Setiap folder bookmark menjadi satu koleksi di ruang \"Bookmark Chrome\". Chrome meminta izin membaca bookmark lebih dulu."
+  },
+  "tm_set_bm_kw": {
+    "message": "bookmark penanda bookmarks import impor"
+  },
+  "tm_set_close_desc": {
+    "message": "Berlaku untuk \"Simpan sesi\" dan tombol simpan di popup."
+  },
+  "tm_set_dash_desc": {
+    "message": "Ruang, koleksi, dan tab tersimpan di halaman New Tab."
+  },
+  "tm_set_dash_title": {
+    "message": "Dashboard"
+  },
+  "tm_set_desc": {
+    "message": "Cara tab disimpan dan cadangan datanya."
+  },
+  "tm_set_export_json": {
+    "message": "Ekspor JSON"
+  },
+  "tm_set_exported": {
+    "message": "Data diekspor ke file JSON"
+  },
+  "tm_set_import_json": {
+    "message": "Impor JSON"
+  },
+  "tm_set_open_dash": {
+    "message": "Buka dashboard"
+  },
+  "tm_set_sub": {
+    "message": "Simpan, cadangan"
+  },
+  "tm_settings": {
+    "message": "Pengaturan"
+  },
+  "tm_space_created": {
+    "message": "Ruang “$p1$” dibuat",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_space_deleted": {
+    "message": "Ruang dihapus"
+  },
+  "tm_space_generic": {
+    "message": "Ruang"
+  },
+  "tm_space_name_label": {
+    "message": "Nama ruang"
+  },
+  "tm_space_options": {
+    "message": "Opsi ruang"
+  },
+  "tm_spaces": {
+    "message": "Ruang"
+  },
+  "tm_star": {
+    "message": "Beri bintang"
+  },
+  "tm_star_aria": {
+    "message": "Bintangi koleksi"
+  },
+  "tm_starred": {
+    "message": "Berbintang"
+  },
+  "tm_starred_empty": {
+    "message": "Bintangi koleksi agar muncul di sini."
+  },
+  "tm_starred_toast": {
+    "message": "“$p1$” dibintangi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_sticky_notes": {
+    "message": "Catatan Tempel"
+  },
+  "tm_tab_group": {
+    "message": "Grup tab"
+  },
+  "tm_tab_saved": {
+    "message": "Tab disimpan"
+  },
+  "tm_theme_aria_now": {
+    "message": "Ganti tema (sekarang: $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_theme_aria_to": {
+    "message": "Ganti tema (jadi: $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_theme_dark": {
+    "message": "Tema gelap (Malam)"
+  },
+  "tm_theme_failed": {
+    "message": "Gagal mengganti tema"
+  },
+  "tm_theme_light": {
+    "message": "Tema terang (Fajar)"
+  },
+  "tm_theme_switch": {
+    "message": "Ganti tema"
+  },
+  "tm_theme_title": {
+    "message": "Ganti tema: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_this_window": {
+    "message": "Jendela ini"
+  },
+  "tm_to_space": {
+    "message": "Ke ruang"
+  },
+  "tm_toby_space": {
+    "message": "Impor Toby"
+  },
+  "tm_try_other": {
+    "message": "Coba kata kunci lain."
+  },
+  "tm_undo": {
+    "message": "Urungkan"
+  },
+  "tm_unfold_all": {
+    "message": "Bentangkan semua"
+  },
+  "tm_unnamed_group": {
+    "message": "Grup tanpa nama"
+  },
+  "tm_unstar": {
+    "message": "Hapus bintang"
+  },
+  "tm_urls_copied": {
+    "message": "URL disalin"
+  },
+  "tm_window_n": {
+    "message": "Jendela $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tm_zone_search": {
+    "message": "Cari & perintah"
+  },
+  "tr_art_desc": {
+    "message": "Halaman berbahasa asing mendapat tombol Terjemahkan halaman ini; di X, setiap postingan asing mendapat tombol sendiri. Biaya hanya saat diklik. Link dan format tetap."
+  },
+  "tr_art_title": {
+    "message": "Tombol terjemah di artikel & X"
+  },
+  "tr_auto_site": {
+    "message": "Terjemahkan otomatis di situs ini"
+  },
+  "tr_cache_clear": {
+    "message": "Hapus cache"
+  },
+  "tr_cache_desc": {
+    "message": "Video dan artikel yang sudah diterjemahkan disimpan supaya tidak memakai biaya lagi. Ringkasan tersimpan di Catatan Tempel."
+  },
+  "tr_cache_extra": {
+    "message": "cache hapus"
+  },
+  "tr_cache_title": {
+    "message": "Cache terjemahan"
+  },
+  "tr_cap_aria": {
+    "message": "Batas biaya harian dalam dolar"
+  },
+  "tr_cap_desc": {
+    "message": "Setelah batas ini, tidak ada panggilan ke Claude sampai besok. Pemakaian hari ini: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_cap_extra": {
+    "message": "biaya batas budget harga dolar"
+  },
+  "tr_cap_title": {
+    "message": "Batas biaya harian (USD)"
+  },
+  "tr_continue": {
+    "message": "Lanjutkan terjemahan"
+  },
+  "tr_err_bad_key": {
+    "message": "API key tidak valid."
+  },
+  "tr_err_bad_request": {
+    "message": "Permintaan tidak valid."
+  },
+  "tr_err_bad_site": {
+    "message": "Situs tidak valid."
+  },
+  "tr_err_claude_status": {
+    "message": "Claude menjawab error $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_err_failed": {
+    "message": "Terjemahan gagal."
+  },
+  "tr_err_interrupted": {
+    "message": "Jawaban terputus."
+  },
+  "tr_err_key_no_access": {
+    "message": "API key tidak punya akses."
+  },
+  "tr_err_key_rejected": {
+    "message": "API key ditolak."
+  },
+  "tr_err_limit": {
+    "message": "Batas biaya harian tercapai."
+  },
+  "tr_err_mismatch": {
+    "message": "Terjemahan tidak cocok dengan teks asli."
+  },
+  "tr_err_need_key": {
+    "message": "Isi API key Claude di pengaturan Terjemah & Ringkas."
+  },
+  "tr_err_no_transcript": {
+    "message": "Video ini tidak punya transkrip."
+  },
+  "tr_err_not_translated": {
+    "message": "Model tidak menerjemahkan teks ini."
+  },
+  "tr_err_notes_off": {
+    "message": "Nyalakan Catatan Tempel untuk menyimpan ringkasan."
+  },
+  "tr_err_off": {
+    "message": "Terjemah & Ringkas sedang nonaktif."
+  },
+  "tr_err_page_silent": {
+    "message": "Halaman tidak menjawab. Muat ulang lalu coba lagi."
+  },
+  "tr_err_page_untranslatable": {
+    "message": "Halaman ini tidak bisa diterjemahkan."
+  },
+  "tr_err_rate": {
+    "message": "Terlalu banyak permintaan, coba lagi sebentar."
+  },
+  "tr_err_read_settings": {
+    "message": "Gagal membaca pengaturan."
+  },
+  "tr_err_refused": {
+    "message": "Model menolak teks ini."
+  },
+  "tr_err_translate_failed": {
+    "message": "Gagal menerjemahkan."
+  },
+  "tr_err_truncated": {
+    "message": "Jawaban terpotong."
+  },
+  "tr_err_unreachable": {
+    "message": "Tidak bisa menghubungi Claude."
+  },
+  "tr_failed_retry": {
+    "message": "Gagal, coba lagi"
+  },
+  "tr_failed_with": {
+    "message": "Gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_hide_translation": {
+    "message": "Sembunyikan terjemahan"
+  },
+  "tr_info_need_key": {
+    "message": "Isi API key Claude di pengaturan supaya fitur ini bisa dipakai."
+  },
+  "tr_info_translating_page": {
+    "message": "Sedang diterjemahkan di halaman."
+  },
+  "tr_info_web_only": {
+    "message": "Hanya halaman situs web (http/https) yang bisa diterjemahkan."
+  },
+  "tr_info_youtube": {
+    "message": "Di YouTube, tombol Terjemahkan subtitle dan Ringkas ada di pojok kanan atas video."
+  },
+  "tr_key_clear": {
+    "message": "Hapus"
+  },
+  "tr_key_desc": {
+    "message": "Disimpan hanya di browser ini dan hanya dipakai oleh extension untuk memanggil Claude. Jangan bagikan profil Chrome ini."
+  },
+  "tr_key_extra": {
+    "message": "api key kunci anthropic claude"
+  },
+  "tr_key_save": {
+    "message": "Simpan"
+  },
+  "tr_key_saved": {
+    "message": "Tersimpan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tr_key_title": {
+    "message": "API key Claude"
+  },
+  "tr_lang_desc": {
+    "message": "Subtitle, ringkasan, dan artikel diterjemahkan ke bahasa ini."
+  },
+  "tr_lang_extra": {
+    "message": "bahasa language"
+  },
+  "tr_lang_title": {
+    "message": "Bahasa tujuan"
+  },
+  "tr_locked": {
+    "message": "Browser terkunci"
+  },
+  "tr_locked_dot": {
+    "message": "Browser terkunci."
+  },
+  "tr_no_answer": {
+    "message": "tidak ada jawaban"
+  },
+  "tr_open_settings": {
+    "message": "Atur Terjemah & Ringkas"
+  },
+  "tr_set_desc": {
+    "message": "Terjemahan subtitle YouTube, ringkasan ke Catatan Tempel, dan terjemahan artikel memakai Claude Haiku."
+  },
+  "tr_set_sub": {
+    "message": "API key, bahasa, batas biaya"
+  },
+  "tr_show_original": {
+    "message": "Lihat asli"
+  },
+  "tr_show_translation": {
+    "message": "Tampilkan terjemahan"
+  },
+  "tr_site_remove": {
+    "message": "Hapus"
+  },
+  "tr_sites_desc": {
+    "message": "Tambahkan lewat tombol di popup saat membuka situsnya."
+  },
+  "tr_sites_empty": {
+    "message": "Belum ada."
+  },
+  "tr_sites_extra": {
+    "message": "situs kecuali exclude"
+  },
+  "tr_sites_title": {
+    "message": "Situs yang tidak diterjemahkan"
+  },
+  "tr_skip_site": {
+    "message": "Jangan terjemahkan situs ini"
+  },
+  "tr_spend_today": {
+    "message": "Pemakaian hari ini $p1$ dari $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "tr_status_limit": {
+    "message": "batas harian tercapai"
+  },
+  "tr_status_need_key": {
+    "message": "perlu API key"
+  },
+  "tr_status_off": {
+    "message": "nonaktif"
+  },
+  "tr_status_on": {
+    "message": "aktif"
+  },
+  "tr_subs_desc": {
+    "message": "Video berbahasa asing yang punya transkrip mendapat tombol Terjemahkan subtitle dan Ringkas. Biaya hanya saat diklik; video yang sudah pernah diterjemahkan langsung tampil. Video musik dilewati."
+  },
+  "tr_subs_title": {
+    "message": "Subtitle YouTube terjemahan"
+  },
+  "tr_summary_prefix": {
+    "message": "Ringkasan:"
+  },
+  "tr_text_changed": {
+    "message": "Teks berubah, klik lagi"
+  },
+  "tr_this_tab": {
+    "message": "Tab ini"
+  },
+  "tr_to_english": {
+    "message": "Ubah ke Inggris"
+  },
+  "tr_translate": {
+    "message": "Terjemahkan"
+  },
+  "tr_translate_page": {
+    "message": "Terjemahkan halaman ini"
+  },
+  "tr_translating": {
+    "message": "Menerjemahkan…"
+  },
+  "tr_view_translation": {
+    "message": "Lihat terjemahan"
+  },
+  "tr_wa_rejected": {
+    "message": "WhatsApp menolak teks pengganti"
+  },
+  "tr_yt_exists": {
+    "message": "Sudah ada di Catatan"
+  },
+  "tr_yt_hide_aria": {
+    "message": "Sembunyikan subtitle terjemahan untuk video ini"
+  },
+  "tr_yt_region": {
+    "message": "Subtitle terjemahan"
+  },
+  "tr_yt_saved": {
+    "message": "Tersimpan di Catatan"
+  },
+  "tr_yt_summarize": {
+    "message": "Ringkas"
+  },
+  "tr_yt_summarize_aria": {
+    "message": "Ringkas video ini ke Catatan Tempel"
+  },
+  "tr_yt_summarizing": {
+    "message": "Meringkas…"
+  },
+  "tr_yt_summary_failed": {
+    "message": "Ringkasan gagal."
+  },
+  "tr_yt_translate": {
+    "message": "Terjemahkan subtitle"
+  },
+  "tr_yt_translate_aria": {
+    "message": "Terjemahkan subtitle video ini"
+  },
+  "ui_welcome_skip": {
+    "message": "Lewati"
+  },
+  "ui_welcome_tag": {
+    "message": "Ruang browsing pribadimu. Terkunci rapat, tab tertata, bebas iklan."
+  },
+  "un_disable": {
+    "message": "Matikan di situs ini"
+  },
+  "un_enable": {
+    "message": "Aktifkan di situs ini"
+  },
+  "un_err_bad_site": {
+    "message": "Situs tidak valid."
+  },
+  "un_foot": {
+    "message": "Klik kanan, pilih teks, dan Ctrl+C dibuka kembali di semua situs, kecuali situs yang dikecualikan. Perubahan berlaku setelah halaman dimuat ulang."
+  },
+  "un_list_desc": {
+    "message": "Di situs ini klik kanan tidak dibuka, biasanya karena situsnya punya menu klik kanan sendiri (editor, chat, peta). Tambahkan lewat popup di situsnya."
+  },
+  "un_list_kw": {
+    "message": "situs kecuali klik kanan copy"
+  },
+  "un_list_title": {
+    "message": "Situs yang dikecualikan"
+  },
+  "un_none": {
+    "message": "Tidak ada. Klik kanan dibuka di semua situs."
+  },
+  "un_remove": {
+    "message": "Hapus"
+  },
+  "un_reset": {
+    "message": "Kembalikan daftar bawaan"
+  },
+  "un_set_desc": {
+    "message": "Membuka kembali klik kanan, pilih teks, dan salin di situs yang memblokirnya."
+  },
+  "un_set_sub": {
+    "message": "Situs dikecualikan"
+  },
+  "un_state_off": {
+    "message": "Dikecualikan di situs ini"
+  },
+  "un_state_on": {
+    "message": "Aktif di situs ini"
+  },
+  "un_status_off": {
+    "message": "nonaktif"
+  },
+  "un_status_on": {
+    "message": "aktif"
+  },
+  "un_this_tab": {
+    "message": "Tab ini"
+  },
+  "un_web_only": {
+    "message": "Hanya untuk situs web"
+  }
+}

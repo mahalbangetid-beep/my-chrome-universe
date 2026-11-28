@@ -1,0 +1,754 @@
+{
+  "sh_err_not_here": {
+    "en": "This page can't be screenshotted.",
+    "id": "Halaman ini tidak bisa di-screenshot."
+  },
+  "sh_err_off": {
+    "en": "Screenshot is turned off.",
+    "id": "Screenshot sedang nonaktif."
+  },
+  "sh_err_no_reply": {
+    "en": "The page did not respond.",
+    "id": "Halaman tidak menjawab."
+  },
+  "sh_err_tab_switched": {
+    "en": "Canceled because you switched tabs.",
+    "id": "Dibatalkan karena pindah tab."
+  },
+  "sh_toast_too_long": {
+    "en": "Page is too long; captured the first {1} px.",
+    "id": "Halaman terlalu panjang; diambil {1} px pertama."
+  },
+  "sh_err_bad_image": {
+    "en": "Invalid image.",
+    "id": "Gambar tidak valid."
+  },
+  "sh_err_failed": {
+    "en": "Screenshot failed.",
+    "id": "Screenshot gagal."
+  },
+  "sh_locked": {
+    "en": "Browser is locked.",
+    "id": "Browser terkunci."
+  },
+  "sh_mode_area": {
+    "en": "Select area",
+    "id": "Pilih area"
+  },
+  "sh_mode_area_sub": {
+    "en": "Drag a box, edit right away",
+    "id": "Tarik kotak, edit langsung"
+  },
+  "sh_mode_visible": {
+    "en": "Visible screen",
+    "id": "Layar terlihat"
+  },
+  "sh_mode_visible_sub": {
+    "en": "The part showing now",
+    "id": "Bagian yang sedang tampil"
+  },
+  "sh_mode_full": {
+    "en": "Full page",
+    "id": "Halaman penuh"
+  },
+  "sh_mode_full_sub": {
+    "en": "Auto-scroll, one image",
+    "id": "Scroll otomatis, satu gambar"
+  },
+  "sh_chooser_title": {
+    "en": "Take a screenshot",
+    "id": "Ambil screenshot"
+  },
+  "sh_chooser_foot": {
+    "en": "{1} cancel · straight to Select area: {2}",
+    "id": "{1} batal · langsung ke Pilih area: {2}"
+  },
+  "sh_hint_select": {
+    "en": "Drag to select an area · {1} cancel",
+    "id": "Tarik untuk memilih area · {1} batal"
+  },
+  "sh_tool_pen": {
+    "en": "Pen",
+    "id": "Pena"
+  },
+  "sh_tool_arrow": {
+    "en": "Arrow",
+    "id": "Panah"
+  },
+  "sh_tool_box": {
+    "en": "Box",
+    "id": "Kotak"
+  },
+  "sh_tool_text": {
+    "en": "Text",
+    "id": "Teks"
+  },
+  "sh_tool_mark": {
+    "en": "Highlighter",
+    "id": "Stabilo"
+  },
+  "sh_tool_blur": {
+    "en": "Blur",
+    "id": "Sensor (blur)"
+  },
+  "sh_tool_select": {
+    "en": "Select / move",
+    "id": "Pilih / geser"
+  },
+  "sh_tool_crop": {
+    "en": "Crop",
+    "id": "Potong"
+  },
+  "sh_aria_result": {
+    "en": "Screenshot result, you can draw on it",
+    "id": "Hasil screenshot, bisa dicoret"
+  },
+  "sh_color_red": {
+    "en": "Red",
+    "id": "Merah"
+  },
+  "sh_color_yellow": {
+    "en": "Yellow",
+    "id": "Kuning"
+  },
+  "sh_color_green": {
+    "en": "Green",
+    "id": "Hijau"
+  },
+  "sh_color_blue": {
+    "en": "Blue",
+    "id": "Biru"
+  },
+  "sh_ed_color": {
+    "en": "Color {1}",
+    "id": "Warna {1}"
+  },
+  "sh_undo": {
+    "en": "Undo",
+    "id": "Urungkan"
+  },
+  "sh_undo_tip": {
+    "en": "Undo (Ctrl Z)",
+    "id": "Urungkan (Ctrl Z)"
+  },
+  "sh_redo": {
+    "en": "Redo",
+    "id": "Ulangi"
+  },
+  "sh_open_editor": {
+    "en": "Open in editor",
+    "id": "Buka di editor"
+  },
+  "sh_download": {
+    "en": "Download",
+    "id": "Unduh"
+  },
+  "sh_copy": {
+    "en": "Copy",
+    "id": "Salin"
+  },
+  "sh_copied": {
+    "en": "Copied",
+    "id": "Tersalin"
+  },
+  "sh_close": {
+    "en": "Close",
+    "id": "Tutup"
+  },
+  "sh_close_tip": {
+    "en": "Close (Esc)",
+    "id": "Tutup (Esc)"
+  },
+  "sh_dock_label": {
+    "en": "Edit screenshot",
+    "id": "Edit screenshot"
+  },
+  "sh_copy_done": {
+    "en": "Image copied. Just paste (Ctrl V)",
+    "id": "Gambar disalin. Tinggal tempel (Ctrl V)"
+  },
+  "sh_copy_blocked": {
+    "en": "This site does not allow copying. Open in editor to copy.",
+    "id": "Situs ini tidak mengizinkan salin. Buka di editor untuk menyalin."
+  },
+  "sh_saved": {
+    "en": "Saved: {1}",
+    "id": "Tersimpan: {1}"
+  },
+  "sh_err_editor": {
+    "en": "The editor could not be opened.",
+    "id": "Editor tidak bisa dibuka."
+  },
+  "sh_full_wait": {
+    "en": "Capturing the full page… press Esc to cancel",
+    "id": "Mengambil satu halaman penuh… tekan Esc untuk batal"
+  },
+  "sh_full_canceled": {
+    "en": "Full-page screenshot canceled.",
+    "id": "Screenshot halaman penuh dibatalkan."
+  },
+  "sh_file_jpg": {
+    "en": "JPG image",
+    "id": "Gambar JPG"
+  },
+  "sh_file_png": {
+    "en": "PNG image",
+    "id": "Gambar PNG"
+  },
+  "sh_status_on": {
+    "en": "on",
+    "id": "aktif"
+  },
+  "sh_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "sh_panel_area_sub": {
+    "en": "Drag a box, edit right away",
+    "id": "Tarik kotak, langsung edit"
+  },
+  "sh_panel_full": {
+    "en": "Full page",
+    "id": "Satu halaman penuh"
+  },
+  "sh_panel_full_sub": {
+    "en": "Auto-scroll into one image",
+    "id": "Scroll otomatis, jadi satu gambar"
+  },
+  "sh_panel_foot": {
+    "en": "Faster: right-click on the page → {1}",
+    "id": "Lebih cepat: klik kanan di halaman → {1}"
+  },
+  "sh_panel_start_failed": {
+    "en": "Screenshot could not start.",
+    "id": "Screenshot gagal dimulai."
+  },
+  "sh_panel_not_web": {
+    "en": "This page can't be screenshotted. Open a website page (http/https).",
+    "id": "Halaman ini tidak bisa di-screenshot. Buka halaman situs web (http/https)."
+  },
+  "sh_set_sub": {
+    "en": "Format, shortcut",
+    "id": "Format, pintasan"
+  },
+  "sh_set_desc": {
+    "en": "Screenshot an area, the screen, or a full page from the right-click menu, then edit, copy, or download.",
+    "id": "Screenshot area, layar, atau satu halaman penuh lewat klik kanan, lalu edit, salin, atau unduh."
+  },
+  "sh_set_format": {
+    "en": "Download format",
+    "id": "Format unduhan"
+  },
+  "sh_set_format_desc": {
+    "en": "PNG is sharp for text and UI; JPG is smaller for photos. Copy always uses PNG.",
+    "id": "PNG tajam untuk teks dan UI; JPG lebih kecil untuk foto. Salin selalu memakai PNG."
+  },
+  "sh_set_format_extra": {
+    "en": "format png jpg download unduh",
+    "id": "format png jpg unduh"
+  },
+  "sh_set_key": {
+    "en": "Select area shortcut",
+    "id": "Pintasan Pilih area"
+  },
+  "sh_set_key_desc": {
+    "en": "Default Alt+Shift+P. Right-click on the page → Screenshot… for all modes.",
+    "id": "Bawaan Alt+Shift+P. Klik kanan di halaman → Screenshot… untuk semua mode."
+  },
+  "sh_set_key_btn": {
+    "en": "Change shortcut",
+    "id": "Ubah pintasan"
+  },
+  "sh_set_key_extra": {
+    "en": "shortcut keyboard alt shift p pintasan",
+    "id": "pintasan shortcut keyboard alt shift p"
+  },
+  "sh_ed_aria_canvas": {
+    "en": "Screenshot being edited",
+    "id": "Screenshot yang sedang diedit"
+  },
+  "sh_ed_tools": {
+    "en": "Tools",
+    "id": "Alat"
+  },
+  "sh_ed_color_h": {
+    "en": "Color",
+    "id": "Warna"
+  },
+  "sh_ed_width_h": {
+    "en": "Thickness",
+    "id": "Ketebalan"
+  },
+  "sh_ed_width_aria": {
+    "en": "Line thickness",
+    "id": "Ketebalan garis"
+  },
+  "sh_ed_copy": {
+    "en": "Copy to clipboard",
+    "id": "Salin ke clipboard"
+  },
+  "sh_ed_gone": {
+    "en": "This image is no longer saved.",
+    "id": "Gambar ini sudah tidak tersimpan."
+  },
+  "sh_ed_gone_sub": {
+    "en": "Only the last 5 screenshots are kept for the editor.",
+    "id": "Hanya 5 screenshot terakhir yang disimpan untuk editor."
+  },
+  "sh_ed_close_tab": {
+    "en": "Close tab",
+    "id": "Tutup tab"
+  },
+  "sh_ed_heading": {
+    "en": "Screenshot · {1}",
+    "id": "Screenshot · {1}"
+  },
+  "sh_ed_page": {
+    "en": "page",
+    "id": "halaman"
+  },
+  "sh_ed_hint_crop": {
+    "en": "Drag a box over the part to keep. Undo (Ctrl Z) to go back.",
+    "id": "Tarik kotak di bagian yang ingin disimpan. Urungkan (Ctrl Z) untuk kembali."
+  },
+  "sh_ed_hint_select": {
+    "en": "Click a drawing to select it, drag to move it, Delete to remove it.",
+    "id": "Klik coretan untuk memilih, seret untuk menggeser, Delete untuk menghapus."
+  },
+  "sh_ed_cropped": {
+    "en": "Cropped. Undo to restore.",
+    "id": "Dipotong. Urungkan untuk mengembalikan."
+  },
+  "sh_ed_copy_failed": {
+    "en": "Copy failed. Try Download.",
+    "id": "Gagal menyalin. Coba Unduh."
+  },
+  "lk_title": {
+    "en": "Browser Locked",
+    "id": "Browser Terkunci"
+  },
+  "lk_aria_screen": {
+    "en": "Lock screen",
+    "id": "Layar kunci"
+  },
+  "lk_aria_welcome": {
+    "en": "Welcome",
+    "id": "Sambutan"
+  },
+  "lk_gate_open": {
+    "en": "Unlocked.",
+    "id": "Terbuka."
+  },
+  "lk_gate_restoring": {
+    "en": "Restoring tabs…",
+    "id": "Memulihkan tab…"
+  },
+  "lk_h_locked": {
+    "en": "Browser locked",
+    "id": "Browser terkunci"
+  },
+  "lk_sub_enter": {
+    "en": "Enter your password to get into your universe.",
+    "id": "Masukkan password untuk masuk ke universe-mu."
+  },
+  "lk_show_pw": {
+    "en": "Show password",
+    "id": "Tampilkan password"
+  },
+  "lk_hide_pw": {
+    "en": "Hide password",
+    "id": "Sembunyikan password"
+  },
+  "lk_unlock": {
+    "en": "Unlock",
+    "id": "Buka kunci"
+  },
+  "lk_forgot": {
+    "en": "Forgot your password? Use your recovery code",
+    "id": "Lupa password? Pakai kode pemulihan"
+  },
+  "lk_h_forgot": {
+    "en": "Forgot password",
+    "id": "Lupa password"
+  },
+  "lk_sub_recover": {
+    "en": "Enter your recovery code, then set a new password.",
+    "id": "Masukkan kode pemulihan, lalu buat password baru."
+  },
+  "lk_recovery_code": {
+    "en": "Recovery code",
+    "id": "Kode pemulihan"
+  },
+  "lk_new_pw": {
+    "en": "New password",
+    "id": "Password baru"
+  },
+  "lk_confirm_new": {
+    "en": "Repeat new password",
+    "id": "Ulangi password baru"
+  },
+  "lk_set_new": {
+    "en": "Set new password",
+    "id": "Atur password baru"
+  },
+  "lk_back": {
+    "en": "Back to lock screen",
+    "id": "Kembali ke layar kunci"
+  },
+  "lk_h_saved": {
+    "en": "New password saved",
+    "id": "Password baru tersimpan"
+  },
+  "lk_sub_newcode": {
+    "en": "This is your new recovery code. The old code no longer works.",
+    "id": "Ini kode pemulihan barumu. Kode yang lama sudah tidak berlaku."
+  },
+  "lk_note_code": {
+    "en": "Keep this recovery code somewhere safe. It is shown only once and can open the browser if you forget your password.",
+    "id": "Simpan kode pemulihan ini di tempat aman. Kode ini hanya ditampilkan sekali dan bisa membuka browser bila kamu lupa password."
+  },
+  "lk_noted_open": {
+    "en": "I've written it down, open browser",
+    "id": "Saya sudah mencatatnya, buka browser"
+  },
+  "lk_lockout_one": {
+    "en": "Too many wrong attempts. Try again in {1} second.",
+    "id": "Terlalu banyak percobaan salah. Coba lagi dalam {1} detik."
+  },
+  "lk_lockout_other": {
+    "en": "Too many wrong attempts. Try again in {1} seconds.",
+    "id": "Terlalu banyak percobaan salah. Coba lagi dalam {1} detik."
+  },
+  "lk_attempts_left_one": {
+    "en": "{1} attempt left before a pause.",
+    "id": "Sisa {1} percobaan sebelum dijeda."
+  },
+  "lk_attempts_left_other": {
+    "en": "{1} attempts left before a pause.",
+    "id": "Sisa {1} percobaan sebelum dijeda."
+  },
+  "lk_unlocked_msg": {
+    "en": "Unlocked. Restoring tabs…",
+    "id": "Terbuka. Memulihkan tab…"
+  },
+  "lk_toast_locked_tabs_one": {
+    "en": "Browser locked. {1} tab saved and will be restored after you unlock.",
+    "id": "Browser dikunci. {1} tab disimpan dan akan dipulihkan setelah dibuka."
+  },
+  "lk_toast_locked_tabs_other": {
+    "en": "Browser locked. {1} tabs saved and will be restored after you unlock.",
+    "id": "Browser dikunci. {1} tab disimpan dan akan dipulihkan setelah dibuka."
+  },
+  "lk_toast_locked": {
+    "en": "Browser locked.",
+    "id": "Browser dikunci."
+  },
+  "lk_foot_idle_one": {
+    "en": "Auto-lock after {1} minute of inactivity",
+    "id": "Kunci otomatis setelah {1} menit tidak aktif"
+  },
+  "lk_foot_idle_other": {
+    "en": "Auto-lock after {1} minutes of inactivity",
+    "id": "Kunci otomatis setelah {1} menit tidak aktif"
+  },
+  "lk_enter_pw": {
+    "en": "Enter your password first.",
+    "id": "Masukkan password dulu."
+  },
+  "lk_wrong_pw": {
+    "en": "Wrong password.",
+    "id": "Password salah."
+  },
+  "lk_wrong_code": {
+    "en": "Wrong recovery code.",
+    "id": "Kode pemulihan salah."
+  },
+  "lk_new_saved_msg": {
+    "en": "Your new password is saved. Enter it to open the browser.",
+    "id": "Password baru sudah tersimpan. Masukkan password baru untuk membuka browser."
+  },
+  "lk_setup_title": {
+    "en": "Set Password - Browser Lock",
+    "id": "Atur Password - Browser Lock"
+  },
+  "lk_set_pw": {
+    "en": "Set password",
+    "id": "Atur password"
+  },
+  "lk_setup_foot": {
+    "en": "Browser Lock first-time setup",
+    "id": "Pengaturan awal Browser Lock"
+  },
+  "lk_step1": {
+    "en": "Step 1 of 2",
+    "id": "Langkah 1 dari 2"
+  },
+  "lk_step2": {
+    "en": "Step 2 of 2",
+    "id": "Langkah 2 dari 2"
+  },
+  "lk_setup_h": {
+    "en": "Set a browser password",
+    "id": "Atur password browser"
+  },
+  "lk_setup_sub": {
+    "en": "This password is asked every time the browser opens.",
+    "id": "Password ini akan diminta setiap kali browser dibuka."
+  },
+  "lk_repeat_pw": {
+    "en": "Repeat password",
+    "id": "Ulangi password"
+  },
+  "lk_save_pw": {
+    "en": "Save password",
+    "id": "Simpan password"
+  },
+  "lk_setup_note": {
+    "en": "After you save the password, you get a recovery code in case you forget it.",
+    "id": "Setelah password disimpan, kamu mendapat kode pemulihan untuk berjaga-jaga bila lupa password."
+  },
+  "lk_pw_saved": {
+    "en": "Password saved.",
+    "id": "Password tersimpan."
+  },
+  "lk_noted": {
+    "en": "I have written it down",
+    "id": "Saya sudah mencatatnya"
+  },
+  "lk_err_too_many": {
+    "en": "Too many attempts. Try again later.",
+    "id": "Terlalu banyak percobaan. Coba lagi nanti."
+  },
+  "lk_err_current_wrong": {
+    "en": "Current password is wrong.",
+    "id": "Password saat ini salah."
+  },
+  "lk_err_min_len": {
+    "en": "Password must be at least {1} characters.",
+    "id": "Password minimal {1} karakter."
+  },
+  "lk_err_mismatch": {
+    "en": "The two passwords do not match.",
+    "id": "Kedua password tidak sama."
+  },
+  "lk_err_exists": {
+    "en": "A password is already set. Change it in Settings.",
+    "id": "Password sudah diatur. Ganti lewat halaman Pengaturan."
+  },
+  "lk_err_none": {
+    "en": "No password yet.",
+    "id": "Belum ada password."
+  },
+  "lk_err_locked": {
+    "en": "The browser is locked.",
+    "id": "Browser sedang terkunci."
+  },
+  "lk_err_invalid": {
+    "en": "Invalid request.",
+    "id": "Permintaan tidak valid."
+  },
+  "lk_err_create_first": {
+    "en": "Create a password first.",
+    "id": "Buat password terlebih dahulu."
+  },
+  "lk_status_on": {
+    "en": "on",
+    "id": "aktif"
+  },
+  "lk_status_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "lk_panel_open_h": {
+    "en": "Browser unlocked",
+    "id": "Browser terbuka"
+  },
+  "lk_panel_open_sub": {
+    "en": "All modules are ready to use",
+    "id": "Semua modul bisa dipakai"
+  },
+  "lk_fact_idle": {
+    "en": "Auto-lock",
+    "id": "Kunci otomatis"
+  },
+  "lk_fact_screen": {
+    "en": "Lock when screen locks",
+    "id": "Kunci saat layar dikunci"
+  },
+  "lk_fact_key": {
+    "en": "Shortcut",
+    "id": "Pintasan"
+  },
+  "lk_lock_now": {
+    "en": "Lock now",
+    "id": "Kunci sekarang"
+  },
+  "lk_pw_current_req": {
+    "en": "Current password (required to turn off)",
+    "id": "Password saat ini (wajib untuk mematikan)"
+  },
+  "lk_turn_off": {
+    "en": "Turn off",
+    "id": "Matikan"
+  },
+  "lk_cancel": {
+    "en": "Cancel",
+    "id": "Batal"
+  },
+  "lk_open_settings": {
+    "en": "Manage Browser Lock",
+    "id": "Atur Browser Lock"
+  },
+  "lk_incognito_off": {
+    "en": "Incognito mode is not allowed for this extension, so Incognito windows are not locked.",
+    "id": "Mode Incognito belum diizinkan untuk ekstensi ini, jadi jendela Incognito tidak ikut terkunci."
+  },
+  "lk_minutes_one": {
+    "en": "{1} minute",
+    "id": "{1} menit"
+  },
+  "lk_minutes_other": {
+    "en": "{1} minutes",
+    "id": "{1} menit"
+  },
+  "lk_off": {
+    "en": "Off",
+    "id": "Mati"
+  },
+  "lk_on": {
+    "en": "On",
+    "id": "Aktif"
+  },
+  "lk_not_set": {
+    "en": "Not set",
+    "id": "Belum diatur"
+  },
+  "lk_set_sub": {
+    "en": "Password, auto-lock",
+    "id": "Password, kunci otomatis"
+  },
+  "lk_set_desc": {
+    "en": "When the browser locks and how to open it again.",
+    "id": "Kapan browser terkunci dan cara membukanya kembali."
+  },
+  "lk_status_on_desc": {
+    "en": "On: a password is asked every time the browser opens. Turning it off needs the current password.",
+    "id": "Aktif: password diminta setiap kali browser dibuka. Mematikannya butuh password saat ini."
+  },
+  "lk_status_off_desc": {
+    "en": "Off: the browser is not locked when it opens, when idle, when the screen locks, or by shortcut. The password stays saved, so turning it back on needs no new password.",
+    "id": "Nonaktif: browser tidak dikunci saat dibuka, saat tidak ada aktivitas, saat layar dikunci, maupun lewat shortcut. Password tetap tersimpan, jadi mengaktifkan kembali tidak perlu password baru."
+  },
+  "lk_incog_title": {
+    "en": "Incognito mode",
+    "id": "Mode Incognito"
+  },
+  "lk_incog_desc": {
+    "en": "This lock stops other people from using the browser directly, but it is not encryption. To lock Incognito mode too, turn on \"Allow in Incognito\" at chrome://extensions.",
+    "id": "Kunci ini mencegah orang lain memakai browser secara langsung, tapi bukan enkripsi. Agar mode Incognito juga terkunci, aktifkan \"Izinkan dalam mode Incognito\" di chrome://extensions."
+  },
+  "lk_incog_not_allowed": {
+    "en": "It is not allowed right now, so Incognito windows are not locked.",
+    "id": "Saat ini belum diizinkan, jadi jendela Incognito tidak ikut terkunci."
+  },
+  "lk_enabled_title": {
+    "en": "Browser Lock is on",
+    "id": "Browser Lock aktif"
+  },
+  "lk_turn_off_btn": {
+    "en": "Turn off Browser Lock",
+    "id": "Matikan Browser Lock"
+  },
+  "lk_toast_on": {
+    "en": "Browser Lock turned on",
+    "id": "Browser Lock diaktifkan"
+  },
+  "lk_toast_off": {
+    "en": "Browser Lock turned off. Turn it on again any time without a new password.",
+    "id": "Browser Lock dimatikan. Aktifkan lagi kapan saja tanpa password baru."
+  },
+  "lk_idle_title": {
+    "en": "Auto-lock when idle",
+    "id": "Kunci otomatis saat tidak aktif"
+  },
+  "lk_idle_desc": {
+    "en": "Slide to 0 to turn off auto-lock.",
+    "id": "Geser ke 0 untuk mematikan kunci otomatis."
+  },
+  "lk_idle_extra": {
+    "en": "idle minutes time menit waktu",
+    "id": "idle menit waktu"
+  },
+  "lk_screen_title": {
+    "en": "Lock when the computer screen locks",
+    "id": "Kunci saat layar komputer dikunci"
+  },
+  "lk_screen_desc": {
+    "en": "The browser locks too when you lock your computer screen.",
+    "id": "Browser ikut terkunci ketika kamu mengunci layar komputer."
+  },
+  "lk_btn_lock": {
+    "en": "Lock",
+    "id": "Kunci"
+  },
+  "lk_err_lock_failed": {
+    "en": "Couldn't lock the browser",
+    "id": "Gagal mengunci browser"
+  },
+  "lk_no_shortcut": {
+    "en": "No shortcut yet",
+    "id": "Belum ada pintasan"
+  },
+  "lk_locknow_desc": {
+    "en": "Keyboard shortcut that works anywhere in Chrome.",
+    "id": "Pintasan keyboard di mana saja di Chrome."
+  },
+  "lk_locknow_extra": {
+    "en": "{1} shortcut pintasan",
+    "id": "{1} shortcut"
+  },
+  "lk_pw_current": {
+    "en": "Current password",
+    "id": "Password saat ini"
+  },
+  "lk_change": {
+    "en": "Change",
+    "id": "Ubah"
+  },
+  "lk_change_title": {
+    "en": "Change password",
+    "id": "Ganti password"
+  },
+  "lk_change_desc": {
+    "en": "Needs your current password. The new password must be at least {1} characters. Your recovery code stays valid.",
+    "id": "Butuh password saat ini. Password baru minimal {1} karakter. Kode pemulihan tetap berlaku."
+  },
+  "lk_pw_changed": {
+    "en": "Password changed.",
+    "id": "Password berhasil diganti."
+  },
+  "lk_create_code": {
+    "en": "Create recovery code",
+    "id": "Buat kode pemulihan"
+  },
+  "lk_new_code_btn": {
+    "en": "New code",
+    "id": "Buat kode baru"
+  },
+  "lk_recovery_desc": {
+    "en": "The recovery code can open the browser if you forget your password. Creating a new code makes the old one invalid.",
+    "id": "Kode pemulihan bisa membuka browser bila kamu lupa password. Membuat kode baru membuat kode yang lama tidak berlaku."
+  },
+  "lk_code_renewed": {
+    "en": "New recovery code saved. The old code no longer works.",
+    "id": "Kode pemulihan baru tersimpan. Kode yang lama tidak berlaku lagi."
+  },
+  "lk_none_title": {
+    "en": "No password yet",
+    "id": "Belum ada password"
+  },
+  "lk_none_desc": {
+    "en": "Set a password first so the browser can be locked.",
+    "id": "Atur password dulu agar browser bisa dikunci."
+  }
+}

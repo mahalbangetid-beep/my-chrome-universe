@@ -1,26 +1,25 @@
-// Settings sections "Umum" (appearance, module switches) and "Tentang" (version, principles).
+// Settings sections "General" (appearance, module switches) and "About" (version, principles).
 import { h, row, tagRows, toggleRow, segment, itemText, rowMsg, showMsg, errorText, button } from './core/settings-ui.js';
 import { MODULES, getModuleStates, onModuleStatesChanged } from './core/modules.js';
 import { readAppearance, watchAppearance } from './ui/appearance.js';
 import { icon, logo } from './ui/icons.js';
+import { t } from './core/i18n.js';
 
-const THEMES = [['auto', 'Otomatis'], ['light', 'Terang'], ['dark', 'Gelap']];
-const MOTIONS = [['full', 'Penuh'], ['balanced', 'Seimbang'], ['minimal', 'Minim']];
+const THEMES = [['auto', t('gen_theme_auto')], ['light', t('gen_theme_light')], ['dark', t('gen_theme_dark')]];
+const MOTIONS = [['full', t('gen_motion_full')], ['balanced', t('gen_motion_balanced')], ['minimal', t('gen_motion_minimal')]];
 const STYLES = Object.entries(MCU_STYLES).map(([id, st]) => [id, st.name]);
 const ACCENT_NAMES = { solar: 'Surya', ion: 'Ion', nova: 'Nova', sinyal: 'Sinyal', rel: 'Rel', rambu: 'Rambu' };
 const label = (list, v) => list.find(([id]) => id === v)?.[1] || v;
 
 const MODULE_ROWS = [
-  { id: 'adblock', title: 'Modul Ad Blocker', desc: 'Memblokir iklan, pelacak, dan situs berbahaya.' },
-  { id: 'tabs', title: 'Modul Tab Manager', desc: 'Dashboard ruang dan koleksi yang menggantikan halaman New Tab.' },
+  { id: 'adblock', title: t('gen_mod_adblock_title'), desc: t('gen_mod_adblock_desc') },
+  { id: 'tabs', title: t('gen_mod_tabs_title'), desc: t('gen_mod_tabs_desc') },
 ];
 
-const lockDesc = (on) => (on
-  ? 'Aktif. Mematikannya butuh password saat ini; selama aktif, semua modul baru bisa dipakai setelah browser dibuka dengan password.'
-  : 'Nonaktif. Browser tidak dikunci; password tetap tersimpan.');
+const lockDesc = (on) => t(on ? 'gen_lock_on' : 'gen_lock_off');
 
 export const general = {
-  summary: { sub: 'Tema, animasi, modul', desc: 'Tampilan seluruh extension dan modul yang aktif.' },
+  summary: { sub: t('gen_summary_sub'), desc: t('gen_summary_desc') },
 
   async render(root, ctx) {
     const [appearance, states] = await Promise.all([readAppearance(), getModuleStates()]);
@@ -37,45 +36,45 @@ export const general = {
       return true;
     };
 
-    const styleItem = row({ title: 'Gaya', desc: 'Semesta: luar angkasa seperti sekarang. Jalur: rambu penunjuk jalan, datar dan tegas.' });
+    const styleItem = row({ title: t('gen_style_title'), desc: t('gen_style_desc'), extra: `${t('gen_kw_style')} ${t('gen_kw_general')}` });
     const style = segment({
-      id: 'style', label: 'Gaya', options: STYLES, value: appearance.style,
+      id: 'style', label: t('gen_style_title'), options: STYLES, value: appearance.style,
       onPick: async (v) => {
         const ok = await saveAppearance(styleItem, { style: v });
-        if (ok) ctx.toast(`Gaya: ${label(STYLES, v)}`, { icon: 'sparkle' });
+        if (ok) ctx.toast(t('gen_style_toast', label(STYLES, v)), { icon: 'sparkle' });
         return ok;
       },
     });
     styleItem.classList.add('item-gaya');
     styleItem.append(style.el);
 
-    const themeItem = row({ title: 'Tema', desc: 'Gelap: luar angkasa malam. Terang: langit fajar dengan aurora lembut. Otomatis mengikuti tema sistem.' });
+    const themeItem = row({ title: t('gen_theme_title'), desc: t('gen_theme_desc'), extra: `${t('gen_kw_theme')} ${t('gen_kw_general')}` });
     const theme = segment({
-      id: 'theme', label: 'Tema', options: THEMES, value: appearance.theme,
+      id: 'theme', label: t('gen_theme_title'), options: THEMES, value: appearance.theme,
       onPick: async (v) => {
         const ok = await saveAppearance(themeItem, { theme: v });
         if (ok) {
           const light = v === 'light' || (v === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
-          ctx.toast(`Tema: ${label(THEMES, v)}`, { icon: light ? 'sun' : 'moon' });
+          ctx.toast(t('gen_theme_toast', label(THEMES, v)), { icon: light ? 'sun' : 'moon' });
         }
         return ok;
       },
     });
     themeItem.append(theme.el);
 
-    const motionItem = row({ title: 'Tingkat animasi', desc: 'Penuh: semua elemen bergerak. Seimbang: animasi inti saja. Minim: hampir tanpa gerak, untuk komputer lambat atau mata yang mudah lelah.' });
+    const motionItem = row({ title: t('gen_motion_title'), desc: t('gen_motion_desc'), extra: `${t('gen_kw_motion')} ${t('gen_kw_general')}` });
     const motion = segment({
-      id: 'motion', label: 'Tingkat animasi', options: MOTIONS, value: appearance.motion,
+      id: 'motion', label: t('gen_motion_title'), options: MOTIONS, value: appearance.motion,
       onPick: async (v) => {
         const ok = await saveAppearance(motionItem, { motion: v });
-        if (ok) ctx.toast(`Tingkat animasi: ${label(MOTIONS, v)}`, { icon: 'sparkle' });
+        if (ok) ctx.toast(t('gen_motion_toast', label(MOTIONS, v)), { icon: 'sparkle' });
         return ok;
       },
     });
     motionItem.append(motion.el);
 
-    const accentItem = row({ title: 'Warna aksen', desc: 'Dipakai tombol utama, sorotan, dan penanda halaman aktif.' });
-    const swatches = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Warna aksen' });
+    const accentItem = row({ title: t('gen_accent_title'), desc: t('gen_accent_desc'), extra: `${t('gen_kw_accent')} ${t('gen_kw_general')}` });
+    const swatches = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': t('gen_accent_title') });
     const setAccent = (id) => {
       for (const b of swatches.children) {
         b.setAttribute('aria-checked', String(b.dataset.id === id));
@@ -127,8 +126,8 @@ export const general = {
     accentItem.append(swatches);
 
     const welcome = toggleRow(ctx, {
-      id: 'opt-welcome', title: 'Animasi sambutan', checked: appearance.welcome,
-      desc: 'Tampilkan "Welcome to My Chrome Universe" setiap kali browser dibuka.',
+      id: 'opt-welcome', title: t('gen_welcome_title'), checked: appearance.welcome,
+      desc: t('gen_welcome_desc'),
       save: (on) => ctx.send('core:setAppearance', { patch: { welcome: on } }),
     });
 
@@ -138,15 +137,15 @@ export const general = {
       id: `mod-${m.id}`, title: m.title, desc: m.desc, checked: states[m.id], data: { mod: m.id },
       save: async (on) => {
         const result = await ctx.send('core:setModule', { id: m.id, enabled: on });
-        if (result?.ok) ctx.toast(`${m.title.replace('Modul ', '')} ${on ? 'diaktifkan' : 'dimatikan'}`, { icon: on ? 'check' : 'pause' });
+        if (result?.ok) ctx.toast(t(on ? 'core_mod_on' : 'core_mod_off', MODULES.find((x) => x.id === m.id).name), { icon: on ? 'check' : 'pause' });
         return result;
       },
     }));
 
     // Browser Lock is switched in its own section (turning it off needs the password).
     const lockStatus = h('span', { class: 'item-desc' }, lockDesc(states.lock));
-    const lockItem = h('div', { class: 'item' }, itemText('Modul Browser Lock', lockStatus),
-      button('Atur', { ic: 'lock', onclick: () => ctx.goto('lock') }));
+    const lockItem = h('div', { class: 'item' }, itemText(t('gen_lock_title'), lockStatus),
+      button(t('gen_lock_btn'), { ic: 'lock', onclick: () => ctx.goto('lock') }));
 
     // Jalur marks each module row with its line roundel and groups them under "Modul" (Semesta hides both hooks).
     const lineRow = (id, item) => {
@@ -156,7 +155,11 @@ export const general = {
     };
     modules.forEach((m, i) => lineRow(MODULE_ROWS[i].id, m.item));
     lineRow('lock', lockItem);
-    const group = h('p', { class: 'item-sub' }, 'Modul');
+    const group = h('p', { class: 'item-sub' }, t('gen_group_modules'));
+
+    // Search matches the words on screen; these add the other language's terms.
+    welcome.item.dataset.searchExtra = `${t('gen_kw_welcome')} ${t('gen_kw_general')}`;
+    for (const item of [...modules.map((m) => m.item), lockItem]) item.dataset.searchExtra = `${t('gen_kw_module')} ${t('gen_kw_general')}`;
 
     tagRows({ style: styleItem, theme: themeItem, motion: motionItem, accent: accentItem, welcome: welcome.item, group, tabs: modules[1].item, adblock: modules[0].item, lock: lockItem });
     root.replaceChildren(styleItem, themeItem, motionItem, accentItem, welcome.item, group, ...modules.map((m) => m.item), lockItem);
@@ -189,25 +192,25 @@ async function feedVersion(send) {
 
 export const about = {
   summary: {
-    sub: `Versi ${chrome.runtime.getManifest().version}`,
-    desc: 'Satu extension untuk mengunci, merapikan, dan membersihkan browser.',
+    sub: t('gen_about_version', chrome.runtime.getManifest().version),
+    desc: t('gen_about_desc'),
   },
 
   async render(root, ctx) {
     const manifest = chrome.runtime.getManifest();
     const feed = await feedVersion(ctx.send);
-    const principles = ['Lokal, tanpa akun', 'Tanpa telemetri', 'Tanpa "Acceptable Ads"', 'Sumber filter berlisensi jelas'];
+    const principles = [t('gen_p_local'), t('gen_p_telemetry'), t('gen_p_ads'), t('gen_p_lists')];
     const item = h('div', { class: 'item block', style: 'padding:0' },
       h('div', { class: 'about' }, logo(),
         h('div', {}, h('h3', {}, manifest.name),
-          h('p', {}, `Versi ${manifest.version} · feed filter ${feed} · Manifest V${manifest.manifest_version}`))),
+          h('p', {}, t('gen_about_line', manifest.version, feed, manifest.manifest_version)))),
       h('div', { class: 'principles' }, principles.map((p) => h('span', {}, icon('check'), p))));
-    item.dataset.searchExtra = principles.join(' ').toLowerCase();
+    item.dataset.searchExtra = `${principles.join(' ')} ${t('gen_kw_about')}`.toLowerCase();
     const keys = row({
-      title: 'Pintasan keyboard',
-      desc: 'Kunci browser, simpan sesi, dan simpan tab aktif. Ubah tombolnya di halaman pintasan Chrome.',
-      control: button('Atur pintasan', { ic: 'key', onclick: () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) }),
-      extra: 'shortcut',
+      title: t('gen_shortcuts_title'),
+      desc: t('gen_shortcuts_desc'),
+      control: button(t('gen_shortcuts_btn'), { ic: 'key', onclick: () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) }),
+      extra: t('gen_kw_shortcut'),
     });
     root.replaceChildren(item, keys);
   },

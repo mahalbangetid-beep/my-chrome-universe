@@ -2,16 +2,18 @@
 // data. Content scripts send text; the page URL always comes from the sender, never the message.
 import {
   SETTINGS_KEY, KEY_KEY, SPEND_KEY, CACHE_INDEX_KEY, CACHE_PREFIX, LIMITS,
-  cleanSettings, validLines, chunk, chunkByChars, ytChunkKey, articleKey, canonicalVideoUrl, today, budgetAllows, addSpend, touchIndex,
+  cleanSettings, settingsToStore, defaultLang, validLines, chunk, chunkByChars, ytChunkKey, articleKey, canonicalVideoUrl, today, budgetAllows, addSpend, touchIndex,
 } from './store.js';
 import { translateBatch, summarize } from './api.js';
 import { pageKey, PAGE_PREFIX } from '../notes/store.js';
 import { addNote } from '../notes/background.js';
 import { isModuleEnabled, onModuleStatesChanged } from '../../core/modules.js';
 import { messageAllowed, senderAllowed } from '../../core/gate.js';
+import { t } from '../../core/i18n.js';
 import { APPEARANCE_KEY, readAppearance, sheetHref } from '../../ui/appearance.js';
 
-const SUMMARY_PREFIX = 'Ringkasan: ';
+// Stored in the note text, so old notes of either language still count as "already summarized".
+const SUMMARY_PREFIXES = ['Ringkasan: ', 'Summary: ']; // i18n-ok: stored note text
 const ARTICLE_CHUNK = 40;
 const ARTICLE_CHARS = 4000; // small enough that a chunk comes back in seconds
 const YT_MATCHES = ['https://www.youtube.com/*'];
@@ -26,7 +28,9 @@ function serial(task) {
 }
 
 const getOne = async (key) => (await chrome.storage.local.get(key))[key];
-const readSettings = async () => cleanSettings(await getOne(SETTINGS_KEY));
+// A stored language wins; with none stored the target follows the browser's UI language.
+const fallbackLang = () => defaultLang(chrome.i18n.getUILanguage());
+const readSettings = async () => cleanSettings(await getOne(SETTINGS_KEY), fallbackLang());
 
 async function cacheGet(key) {
   const value = await getOne(CACHE_PREFIX + key);
@@ -56,8 +60,8 @@ const RESERVE_USD = 0.01;
 // API key and today's budget, checked before every paid call; call release() after charge().
 async function ready(settings) {
   const apiKey = await getOne(KEY_KEY);
-  if (!apiKey) return { ok: false, error: 'Isi API key Claude di pengaturan Terjemah & Ringkas.' };
-  if (!budgetAllows(await getOne(SPEND_KEY), settings.dailyUsd - reserved)) return { ok: false, error: 'Batas biaya harian tercapai.' };
+  if (!apiKey) return { ok: false, error: t('tr_err_need_key') };
+  if (!budgetAllows(await getOne(SPEND_KEY), settings.dailyUsd - reserved)) return { ok: false, error: t('tr_err_limit') };
   reserved += RESERVE_USD;
   return { ok: true, apiKey, release: () => { reserved -= RESERVE_USD; } };
 }
@@ -85,7 +89,7 @@ const onVideo = (sender, videoId) => {
   }
 };
 
-const OFF = { ok: false, error: 'Terjemah & Ringkas sedang nonaktif.' };
+const off = () => ({ ok: false, error: t('tr_err_off') });
 
 // ---------- content scripts ----------
 
@@ -143,10 +147,10 @@ export const handlers = {
   // One API call at most per request: every cached chunk from `from` on, then one new chunk.
   // cachedOnly: free lookup when a video opens; paid chunks only after the viewer clicks.
   async 'tr:youtube'({ videoId, lines, from, cachedOnly }, sender) {
-    if (!senderPage(sender) || !canonicalVideoUrl(videoId) || (!cachedOnly && !onVideo(sender, videoId))) return { ok: false, error: 'Permintaan tidak valid.' };
-    if (!(await isModuleEnabled('translate'))) return OFF;
+    if (!senderPage(sender) || !canonicalVideoUrl(videoId) || (!cachedOnly && !onVideo(sender, videoId))) return { ok: false, error: t('tr_err_bad_request') };
+    if (!(await isModuleEnabled('translate'))) return off();
     const settings = await readSettings();
-    if (!settings.subtitles) return OFF;
+    if (!settings.subtitles) return off();
     const parts = chunk(validLines(lines), LIMITS.chunkLines);
     const out = [];
     let i = Math.max(0, Math.floor(Number(from) || 0));
@@ -175,13 +179,13 @@ export const handlers = {
 
   async 'tr:summarize'({ videoId, title, lines }, sender) {
     const url = canonicalVideoUrl(videoId);
-    if (!senderPage(sender) || !url || !onVideo(sender, videoId)) return { ok: false, error: 'Permintaan tidak valid.' };
-    if (!(await isModuleEnabled('translate'))) return OFF;
-    if (!(await isModuleEnabled('notes'))) return { ok: false, error: 'Nyalakan Catatan Tempel untuk menyimpan ringkasan.' };
+    if (!senderPage(sender) || !url || !onVideo(sender, videoId)) return { ok: false, error: t('tr_err_bad_request') };
+    if (!(await isModuleEnabled('translate'))) return off();
+    if (!(await isModuleEnabled('notes'))) return { ok: false, error: t('tr_err_notes_off') };
     const page = await getOne(PAGE_PREFIX + url);
-    if (page?.notes?.some((n) => n.text?.startsWith(SUMMARY_PREFIX))) return { ok: true, created: false };
+    if (page?.notes?.some((n) => SUMMARY_PREFIXES.some((p) => n.text?.startsWith(p)))) return { ok: true, created: false };
     const clean = validLines(lines);
-    if (!clean.length) return { ok: false, error: 'Video ini tidak punya transkrip.' };
+    if (!clean.length) return { ok: false, error: t('tr_err_no_transcript') };
     const settings = await readSettings();
     const gate = await ready(settings);
     if (!gate.ok) return gate;
@@ -194,14 +198,14 @@ export const handlers = {
       gate.release();
     }
     if (!r.ok) return { ok: false, error: r.error };
-    const saved = await addNote(url, safeTitle, SUMMARY_PREFIX + r.text);
+    const saved = await addNote(url, safeTitle, `${t('tr_summary_prefix')} ${r.text}`);
     return saved.ok ? { ok: true, created: true } : { ok: false, error: saved.error };
   },
 
   async 'tr:article'({ blocks, inline, force, lang }, sender) {
     const url = senderPage(sender);
-    if (!url || !Array.isArray(blocks)) return { ok: false, error: 'Permintaan tidak valid.' };
-    if (!(await isModuleEnabled('translate'))) return OFF;
+    if (!url || !Array.isArray(blocks)) return { ok: false, error: t('tr_err_bad_request') };
+    if (!(await isModuleEnabled('translate'))) return off();
     const settings = await readSettings();
     if (!force && (!settings.articles || settings.excludedSites.includes(hostOf(url)))) return { ok: false, excluded: true };
     // A caller may ask for another language (WhatsApp: the owner's own message into English).
@@ -239,7 +243,7 @@ export const handlers = {
         gate.release();
       }
       if (r.items && !r.items.includes(null)) await cachePut(key, { items: r.items });
-      else if (!r.items) error = r.error || 'Terjemahan tidak cocok dengan teks asli.';
+      else if (!r.items) error = r.error || t('tr_err_mismatch');
       items.push(...(r.items || part.map(() => null)));
     }
     while (items.length < texts.length) items.push(null);
@@ -259,11 +263,10 @@ export const handlers = {
   },
 
   async 'tr:saveSettings'({ patch }) {
-    if (!patch || typeof patch !== 'object') return { ok: false, error: 'Permintaan tidak valid.' };
+    if (!patch || typeof patch !== 'object') return { ok: false, error: t('tr_err_bad_request') };
     const settings = await serial(async () => {
-      const next = cleanSettings({ ...(await readSettings()), ...patch });
-      await chrome.storage.local.set({ [SETTINGS_KEY]: next });
-      return next;
+      await chrome.storage.local.set({ [SETTINGS_KEY]: settingsToStore(await getOne(SETTINGS_KEY), patch, fallbackLang()) });
+      return readSettings();
     });
     await syncScripts().catch(() => {});
     return { ok: true, settings };
@@ -275,14 +278,14 @@ export const handlers = {
       return { ok: true };
     }
     const k = typeof key === 'string' ? key.trim() : '';
-    if (k.length < 20 || k.length > 300 || /\s/.test(k)) return { ok: false, error: 'API key tidak valid.' };
+    if (k.length < 20 || k.length > 300 || /\s/.test(k)) return { ok: false, error: t('tr_err_bad_key') };
     await chrome.storage.local.set({ [KEY_KEY]: k });
     return { ok: true };
   },
 
   async 'tr:toggleSite'({ host }) {
     const h = typeof host === 'string' ? host.toLowerCase() : '';
-    if (!h) return { ok: false, error: 'Situs tidak valid.' };
+    if (!h) return { ok: false, error: t('tr_err_bad_site') };
     const settings = await readSettings();
     const sites = settings.excludedSites.includes(h) ? settings.excludedSites.filter((s) => s !== h) : [...settings.excludedSites, h];
     return handlers['tr:saveSettings']({ patch: { excludedSites: sites } });
@@ -297,11 +300,11 @@ export const handlers = {
   },
 
   async 'tr:translatePage'({ tabId }) {
-    if (!(await isModuleEnabled('translate'))) return OFF;
+    if (!(await isModuleEnabled('translate'))) return off();
     const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (!pageKey(tab?.url) || hostOf(tab.url).endsWith('youtube.com')) return { ok: false, error: 'Halaman ini tidak bisa diterjemahkan.' };
-    if (!(await ensureArticleScript(tabId))) return { ok: false, error: 'Halaman ini tidak bisa diterjemahkan.' };
-    return (await tell(tabId, { type: 'tr:run', force: true })) || { ok: false, error: 'Halaman tidak menjawab. Muat ulang lalu coba lagi.' };
+    if (!pageKey(tab?.url) || hostOf(tab.url).endsWith('youtube.com')) return { ok: false, error: t('tr_err_page_untranslatable') };
+    if (!(await ensureArticleScript(tabId))) return { ok: false, error: t('tr_err_page_untranslatable') };
+    return (await tell(tabId, { type: 'tr:run', force: true })) || { ok: false, error: t('tr_err_page_silent') };
   },
 };
 

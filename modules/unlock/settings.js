@@ -1,31 +1,32 @@
 // Right-click unlock section of the settings page: the excluded sites list.
+import { t } from '../../core/i18n.js';
 import { h, row, rowMsg, showMsg, errorText, button } from '../../core/settings-ui.js';
 
 export const summary = {
-  sub: 'Situs dikecualikan',
-  desc: 'Membuka kembali klik kanan, pilih teks, dan salin di situs yang memblokirnya.',
+  sub: t('un_set_sub'),
+  desc: t('un_set_desc'),
 };
 
 export async function render(root, ctx) {
   let { settings } = await ctx.send('un:getState');
   const list = h('ul', { class: 'un-sites', id: 'un-sites' });
   const item = row({
-    title: 'Situs yang dikecualikan',
-    desc: 'Di situs ini klik kanan tidak dibuka, biasanya karena situsnya punya menu klik kanan sendiri (editor, chat, peta). Tambahkan lewat popup di situsnya.',
-    block: true, extra: 'situs kecuali klik kanan copy',
+    title: t('un_list_title'),
+    desc: t('un_list_desc'),
+    block: true, extra: t('un_list_kw'),
   });
   const paint = () => {
     list.replaceChildren(...(settings.offSites.length ? settings.offSites.map((s) => h('li', {}, h('span', {}, s),
-      button('Hapus', { cls: 'btn ghost sm rp', onclick: async () => {
+      button(t('un_remove'), { cls: 'btn ghost sm rp', onclick: async () => {
         const r = await ctx.send('un:removeSite', { host: s });
         if (!r?.ok) return showMsg(rowMsg(item), errorText(r));
         settings = r.settings;
         paint();
         ctx.markSaved();
-      } }))) : [h('li', { class: 'st-empty' }, 'Tidak ada. Klik kanan dibuka di semua situs.')]));
+      } }))) : [h('li', { class: 'st-empty' }, t('un_none'))]));
   };
   paint();
-  const reset = button('Kembalikan daftar bawaan', { id: 'un-reset', ic: 'undo', onclick: async () => {
+  const reset = button(t('un_reset'), { id: 'un-reset', ic: 'undo', onclick: async () => {
     const r = await ctx.send('un:resetSites');
     if (!r?.ok) return showMsg(rowMsg(item), errorText(r));
     settings = r.settings;

@@ -1,0 +1,1074 @@
+{
+  "tm_page_title": {
+    "en": "Tab Manager",
+    "id": "Tab Manager"
+  },
+  "tm_new_tab": {
+    "en": "New Tab",
+    "id": "Tab Baru"
+  },
+  "tm_enable": {
+    "en": "Turn on Tab Manager",
+    "id": "Aktifkan Tab Manager"
+  },
+  "tm_off_notice": {
+    "en": "Tab Manager is off.",
+    "id": "Tab Manager sedang nonaktif."
+  },
+  "tm_off_title": {
+    "en": "Tab Manager is off",
+    "id": "Tab Manager sedang nonaktif"
+  },
+  "tm_off": {
+    "en": "off",
+    "id": "nonaktif"
+  },
+  "tm_n_collections_one": {
+    "en": "{1} collection",
+    "id": "{1} koleksi"
+  },
+  "tm_n_collections_other": {
+    "en": "{1} collections",
+    "id": "{1} koleksi"
+  },
+  "tm_inbox": {
+    "en": "Saved",
+    "id": "Disimpan",
+    "note": "Name of the default collection that single tabs are saved into (stored on creation)."
+  },
+  "tm_default_space": {
+    "en": "My Space",
+    "id": "Ruang Saya"
+  },
+  "tm_space_generic": {
+    "en": "Space",
+    "id": "Ruang"
+  },
+  "tm_collection_generic": {
+    "en": "Collection",
+    "id": "Koleksi"
+  },
+  "tm_new_space": {
+    "en": "New space",
+    "id": "Ruang baru"
+  },
+  "tm_new_collection": {
+    "en": "New collection",
+    "id": "Koleksi baru"
+  },
+  "tm_session_name": {
+    "en": "Session {1}",
+    "id": "Sesi {1}"
+  },
+  "tm_toby_space": {
+    "en": "Toby import",
+    "id": "Impor Toby"
+  },
+  "tm_bookmark_generic": {
+    "en": "Bookmarks",
+    "id": "Bookmark"
+  },
+  "tm_bookmarks_space": {
+    "en": "Chrome Bookmarks",
+    "id": "Bookmark Chrome"
+  },
+  "tm_err_space_missing": {
+    "en": "Space not found",
+    "id": "Ruang tidak ditemukan"
+  },
+  "tm_err_one_space": {
+    "en": "At least one space is required",
+    "id": "Minimal harus ada satu ruang"
+  },
+  "tm_err_col_missing": {
+    "en": "Collection not found",
+    "id": "Koleksi tidak ditemukan"
+  },
+  "tm_err_target_missing": {
+    "en": "Destination not found",
+    "id": "Tujuan tidak ditemukan"
+  },
+  "tm_err_tab_missing": {
+    "en": "Tab not found",
+    "id": "Tab tidak ditemukan"
+  },
+  "tm_err_bad_url": {
+    "en": "Invalid URL",
+    "id": "URL tidak valid"
+  },
+  "tm_err_unknown_op": {
+    "en": "Unknown operation: {1}",
+    "id": "Operasi tidak dikenal: {1}"
+  },
+  "tm_err_col_empty": {
+    "en": "Collection is empty",
+    "id": "Koleksi kosong"
+  },
+  "tm_err_no_tabs": {
+    "en": "No tabs can be saved.",
+    "id": "Tidak ada tab yang bisa disimpan."
+  },
+  "tm_cant_save_page": {
+    "en": "This page can't be saved.",
+    "id": "Halaman ini tidak bisa disimpan."
+  },
+  "tm_err_unknown_format": {
+    "en": "Unrecognized file format",
+    "id": "Format file tidak dikenali"
+  },
+  "tm_err_bm_denied": {
+    "en": "Bookmark permission denied",
+    "id": "Izin bookmark ditolak"
+  },
+  "tm_err_no_bookmarks": {
+    "en": "No bookmarks",
+    "id": "Tidak ada bookmark"
+  },
+  "tm_bm_failed_detail": {
+    "en": "Couldn't import bookmarks: {1}",
+    "id": "Gagal mengimpor bookmark: {1}"
+  },
+  "tm_err_read_file": {
+    "en": "Couldn't read file: {1}",
+    "id": "Gagal membaca file: {1}"
+  },
+  "tm_import_failed": {
+    "en": "Couldn't import",
+    "id": "Gagal mengimpor"
+  },
+  "tm_bm_import_failed": {
+    "en": "Couldn't import bookmarks",
+    "id": "Gagal mengimpor bookmark"
+  },
+  "tm_error_generic": {
+    "en": "Something went wrong",
+    "id": "Terjadi kesalahan"
+  },
+  "tm_save_failed": {
+    "en": "Couldn't save",
+    "id": "Gagal menyimpan"
+  },
+  "tm_panel_save_to": {
+    "en": "Save to collection",
+    "id": "Simpan ke koleksi"
+  },
+  "tm_panel_new_name_ph": {
+    "en": "New collection name",
+    "id": "Nama koleksi baru"
+  },
+  "tm_save_this_tab": {
+    "en": "Save this tab",
+    "id": "Simpan tab ini"
+  },
+  "tm_panel_save_all": {
+    "en": "Save all tabs in this window ({1})",
+    "id": "Simpan semua tab di jendela ini ({1})"
+  },
+  "tm_close_after": {
+    "en": "Close tabs after saving",
+    "id": "Tutup tab setelah disimpan"
+  },
+  "tm_open_manager": {
+    "en": "Open Tab Manager",
+    "id": "Buka Tab Manager"
+  },
+  "tm_panel_inbox_active": {
+    "en": "{1} (active space)",
+    "id": "{1} (ruang aktif)"
+  },
+  "tm_panel_new_col_opt": {
+    "en": "+ New collection…",
+    "id": "+ Koleksi baru…"
+  },
+  "tm_saved_in": {
+    "en": "Saved in \"{1}\"",
+    "id": "Tersimpan di “{1}”"
+  },
+  "tm_tab_saved": {
+    "en": "Tab saved",
+    "id": "Tab disimpan"
+  },
+  "tm_n_tabs_saved_one": {
+    "en": "{1} tab saved",
+    "id": "{1} tab disimpan"
+  },
+  "tm_n_tabs_saved_other": {
+    "en": "{1} tabs saved",
+    "id": "{1} tab disimpan"
+  },
+  "tm_n_tabs_done_one": {
+    "en": "{1} tab saved",
+    "id": "{1} tab tersimpan"
+  },
+  "tm_n_tabs_done_other": {
+    "en": "{1} tabs saved",
+    "id": "{1} tab tersimpan"
+  },
+  "tm_n_tabs_one": {
+    "en": "{1} tab",
+    "id": "{1} tab"
+  },
+  "tm_n_tabs_other": {
+    "en": "{1} tabs",
+    "id": "{1} tab"
+  },
+  "tm_menu_save_session": {
+    "en": "Save all tabs (session)",
+    "id": "Simpan semua tab (sesi)"
+  },
+  "tm_omnibox_default": {
+    "en": "Search saved tabs in Tab Manager",
+    "id": "Cari tab tersimpan di Tab Manager"
+  },
+  "tm_set_sub": {
+    "en": "Save, backup",
+    "id": "Simpan, cadangan"
+  },
+  "tm_set_desc": {
+    "en": "How tabs are saved and how your data is backed up.",
+    "id": "Cara tab disimpan dan cadangan datanya."
+  },
+  "tm_set_close_desc": {
+    "en": "Applies to \"Save session\" and the save button in the popup.",
+    "id": "Berlaku untuk \"Simpan sesi\" dan tombol simpan di popup."
+  },
+  "tm_set_backup_title": {
+    "en": "Data backup",
+    "id": "Cadangan data"
+  },
+  "tm_set_backup_desc": {
+    "en": "Export all spaces, collections, and tabs to a JSON file, or restore from a file (Toby exports work too).",
+    "id": "Ekspor semua ruang, koleksi, dan tab ke file JSON, atau pulihkan dari file (juga file ekspor Toby)."
+  },
+  "tm_set_export_json": {
+    "en": "Export JSON",
+    "id": "Ekspor JSON"
+  },
+  "tm_set_import_json": {
+    "en": "Import JSON",
+    "id": "Impor JSON"
+  },
+  "tm_set_backup_kw": {
+    "en": "backup export import toby ekspor impor cadangan",
+    "id": "backup ekspor impor toby export import cadangan",
+    "note": "Search keywords: both languages."
+  },
+  "tm_set_exported": {
+    "en": "Data exported to a JSON file",
+    "id": "Data diekspor ke file JSON"
+  },
+  "tm_data_imported": {
+    "en": "Data imported",
+    "id": "Data diimpor"
+  },
+  "tm_import_bookmarks": {
+    "en": "Import Chrome bookmarks",
+    "id": "Impor bookmark Chrome"
+  },
+  "tm_set_bm_desc": {
+    "en": "Each bookmark folder becomes one collection in the \"Chrome Bookmarks\" space. Chrome asks for permission to read bookmarks first.",
+    "id": "Setiap folder bookmark menjadi satu koleksi di ruang \"Bookmark Chrome\". Chrome meminta izin membaca bookmark lebih dulu."
+  },
+  "tm_set_bm_btn": {
+    "en": "Import bookmarks",
+    "id": "Impor bookmark"
+  },
+  "tm_set_bm_kw": {
+    "en": "bookmark bookmarks import penanda impor",
+    "id": "bookmark penanda bookmarks import impor",
+    "note": "Search keywords: both languages."
+  },
+  "tm_bm_imported_one": {
+    "en": "{1} bookmark folder imported to the \"Chrome Bookmarks\" space",
+    "id": "{1} folder bookmark diimpor ke ruang “Bookmark Chrome”"
+  },
+  "tm_bm_imported_other": {
+    "en": "{1} bookmark folders imported to the \"Chrome Bookmarks\" space",
+    "id": "{1} folder bookmark diimpor ke ruang “Bookmark Chrome”"
+  },
+  "tm_set_open_dash": {
+    "en": "Open dashboard",
+    "id": "Buka dashboard"
+  },
+  "tm_set_dash_title": {
+    "en": "Dashboard",
+    "id": "Dashboard"
+  },
+  "tm_set_dash_desc": {
+    "en": "Spaces, collections, and saved tabs on the New Tab page.",
+    "id": "Ruang, koleksi, dan tab tersimpan di halaman New Tab."
+  },
+  "tm_cancel": {
+    "en": "Cancel",
+    "id": "Batal"
+  },
+  "tm_save": {
+    "en": "Save",
+    "id": "Simpan"
+  },
+  "tm_delete": {
+    "en": "Delete",
+    "id": "Hapus"
+  },
+  "tm_import_data": {
+    "en": "Import data",
+    "id": "Impor data"
+  },
+  "tm_file_name": {
+    "en": "File: {1}",
+    "id": "File: {1}"
+  },
+  "tm_import_how": {
+    "en": "Import method",
+    "id": "Cara impor"
+  },
+  "tm_import_merge": {
+    "en": "Add to existing data",
+    "id": "Tambahkan ke data yang ada"
+  },
+  "tm_import_replace": {
+    "en": "Replace all existing data",
+    "id": "Ganti semua data yang ada"
+  },
+  "tm_import": {
+    "en": "Import",
+    "id": "Impor"
+  },
+  "tm_open_palette_aria": {
+    "en": "Search tabs, collections, or commands",
+    "id": "Cari tab, koleksi, atau perintah"
+  },
+  "tm_open_palette": {
+    "en": "Search tabs, collections, or type a command…",
+    "id": "Cari tab, koleksi, atau ketik perintah…"
+  },
+  "tm_chip_ab_title": {
+    "en": "Ad Blocker: total ads blocked",
+    "id": "Ad Blocker: total iklan diblokir"
+  },
+  "tm_chip_ab": {
+    "en": "ads blocked",
+    "id": "iklan diblokir"
+  },
+  "tm_lock_title": {
+    "en": "Lock browser (Alt+Shift+L)",
+    "id": "Kunci browser (Alt+Shift+L)"
+  },
+  "tm_lock": {
+    "en": "Lock",
+    "id": "Kunci"
+  },
+  "tm_theme_switch": {
+    "en": "Switch theme",
+    "id": "Ganti tema"
+  },
+  "tm_guide_aria": {
+    "en": "Show the Tab Manager layout",
+    "id": "Lihat kerangka Tab Manager"
+  },
+  "tm_guide_title": {
+    "en": "Layout",
+    "id": "Kerangka"
+  },
+  "tm_settings": {
+    "en": "Settings",
+    "id": "Pengaturan"
+  },
+  "tm_open_tabs": {
+    "en": "Open tabs",
+    "id": "Tab terbuka"
+  },
+  "tm_zone_search": {
+    "en": "Search & commands",
+    "id": "Cari & perintah"
+  },
+  "tm_spaces": {
+    "en": "Spaces",
+    "id": "Ruang"
+  },
+  "tm_collections": {
+    "en": "Collections",
+    "id": "Koleksi"
+  },
+  "tm_starred": {
+    "en": "Starred",
+    "id": "Berbintang"
+  },
+  "tm_sticky_notes": {
+    "en": "Sticky Notes",
+    "id": "Catatan Tempel"
+  },
+  "tm_notes_entry_title": {
+    "en": "All notes stuck on web pages",
+    "id": "Semua catatan yang ditempel di halaman web"
+  },
+  "tm_all_notes": {
+    "en": "All notes",
+    "id": "Semua catatan"
+  },
+  "tm_fold_all": {
+    "en": "Collapse all",
+    "id": "Lipat semua"
+  },
+  "tm_unfold_all": {
+    "en": "Expand all",
+    "id": "Bentangkan semua"
+  },
+  "tm_space_options": {
+    "en": "Space options",
+    "id": "Opsi ruang"
+  },
+  "tm_nb_search_ph": {
+    "en": "Search text, title, or address…",
+    "id": "Cari isi, judul, atau alamat…"
+  },
+  "tm_nb_search_aria": {
+    "en": "Search notes",
+    "id": "Cari catatan"
+  },
+  "tm_notes_settings": {
+    "en": "Notes settings",
+    "id": "Pengaturan catatan"
+  },
+  "tm_close_search": {
+    "en": "Close search",
+    "id": "Tutup pencarian"
+  },
+  "tm_dedupe_title": {
+    "en": "Close tabs with the same URL",
+    "id": "Tutup tab yang URL-nya sama"
+  },
+  "tm_dedupe": {
+    "en": "Remove duplicates",
+    "id": "Hapus duplikat"
+  },
+  "tm_save_session": {
+    "en": "Save session",
+    "id": "Simpan sesi"
+  },
+  "tm_drag_hint": {
+    "en": "Drag a tab to a collection or space to save it.",
+    "id": "Tarik tab ke koleksi atau ruang untuk menyimpannya."
+  },
+  "tm_guide_heading": {
+    "en": "Tab Manager layout",
+    "id": "Kerangka Tab Manager"
+  },
+  "tm_guide_spaces": {
+    "en": "Big groups like Work, School, Fun. One space is active at a time.",
+    "id": "Kelompok besar seperti Kerja, Kuliah, Hiburan. Satu ruang aktif dalam satu waktu."
+  },
+  "tm_guide_cols": {
+    "en": "Saved tabs grouped inside a space. They can be starred, collapsed, and opened all at once.",
+    "id": "Kumpulan tab tersimpan di dalam ruang. Bisa dibintangi, dilipat, dan dibuka sekaligus."
+  },
+  "tm_guide_open": {
+    "en": "Tabs currently open in the browser. Drag them into a collection, or save them all as a session.",
+    "id": "Tab yang sedang terbuka di browser. Tarik ke koleksi, atau simpan semuanya sebagai sesi."
+  },
+  "tm_guide_search": {
+    "en": "Press {1} or / to search saved tabs or run commands.",
+    "id": "Tekan {1} atau / untuk mencari tab tersimpan atau menjalankan perintah."
+  },
+  "tm_guide_flow": {
+    "en": "The flow: open a tab → save it to a collection → reopen it anytime.",
+    "id": "Alurnya: buka tab → simpan ke koleksi → buka lagi kapan saja."
+  },
+  "tm_got_it": {
+    "en": "Got it",
+    "id": "Mengerti"
+  },
+  "tm_pal_aria": {
+    "en": "Search and commands",
+    "id": "Cari dan perintah"
+  },
+  "tm_pal_ph": {
+    "en": "Search saved tabs or type a command…",
+    "id": "Cari tab tersimpan atau ketik perintah…"
+  },
+  "tm_pal_input_aria": {
+    "en": "Search saved tabs or commands",
+    "id": "Cari tab tersimpan atau perintah"
+  },
+  "tm_results": {
+    "en": "Results",
+    "id": "Hasil"
+  },
+  "tm_pal_select": {
+    "en": "select",
+    "id": "pilih"
+  },
+  "tm_pal_run": {
+    "en": "run",
+    "id": "jalankan"
+  },
+  "tm_pal_open_tab": {
+    "en": "open tab",
+    "id": "buka tab"
+  },
+  "tm_pal_close": {
+    "en": "close",
+    "id": "tutup"
+  },
+  "tm_lock_failed": {
+    "en": "Couldn't lock the browser",
+    "id": "Gagal mengunci browser"
+  },
+  "tm_lock_off": {
+    "en": "Browser Lock is off",
+    "id": "Browser Lock sedang nonaktif"
+  },
+  "tm_theme_light": {
+    "en": "Light theme (Fajar)",
+    "id": "Tema terang (Fajar)"
+  },
+  "tm_theme_dark": {
+    "en": "Dark theme (Malam)",
+    "id": "Tema gelap (Malam)"
+  },
+  "tm_theme_title": {
+    "en": "Switch theme: {1}",
+    "id": "Ganti tema: {1}"
+  },
+  "tm_theme_aria_to": {
+    "en": "Switch theme (to: {1})",
+    "id": "Ganti tema (jadi: {1})"
+  },
+  "tm_theme_aria_now": {
+    "en": "Switch theme (now: {1})",
+    "id": "Ganti tema (sekarang: {1})"
+  },
+  "tm_theme_failed": {
+    "en": "Couldn't switch theme",
+    "id": "Gagal mengganti tema"
+  },
+  "tm_space_name_label": {
+    "en": "Space name",
+    "id": "Nama ruang"
+  },
+  "tm_space_created": {
+    "en": "Space \"{1}\" created",
+    "id": "Ruang “{1}” dibuat"
+  },
+  "tm_cmd_save_session": {
+    "en": "Save session (all tabs in this window)",
+    "id": "Simpan sesi (semua tab di jendela ini)"
+  },
+  "tm_kw_save": {
+    "en": "save tab simpan",
+    "id": "simpan tab save",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_lock": {
+    "en": "Lock browser now",
+    "id": "Kunci browser sekarang"
+  },
+  "tm_cmd_dedupe": {
+    "en": "Remove duplicate tabs",
+    "id": "Hapus tab duplikat"
+  },
+  "tm_kw_dedupe": {
+    "en": "close duplicates tutup ganda",
+    "id": "tutup ganda close duplicates",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_notes": {
+    "en": "View all sticky notes",
+    "id": "Lihat semua catatan tempel"
+  },
+  "tm_kw_notes": {
+    "en": "notes note sticky board catatan papan",
+    "id": "catatan note sticky papan notes board",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_new_col": {
+    "en": "Create new collection",
+    "id": "Buat koleksi baru"
+  },
+  "tm_cmd_new_space": {
+    "en": "Create new space",
+    "id": "Buat ruang baru"
+  },
+  "tm_cmd_fold": {
+    "en": "Collapse all collections",
+    "id": "Lipat semua koleksi"
+  },
+  "tm_cmd_unfold": {
+    "en": "Expand all collections",
+    "id": "Bentangkan semua koleksi"
+  },
+  "tm_cmd_show_open": {
+    "en": "Show open tabs",
+    "id": "Tampilkan tab terbuka"
+  },
+  "tm_kw_theme": {
+    "en": "dark light night dawn appearance gelap terang malam fajar tampilan",
+    "id": "gelap terang malam fajar tampilan dark light night dawn appearance",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_guide": {
+    "en": "Show the Tab Manager layout",
+    "id": "Tunjukkan kerangka Tab Manager"
+  },
+  "tm_kw_guide": {
+    "en": "guide help panduan bantuan",
+    "id": "panduan bantuan guide help",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_settings": {
+    "en": "Open settings",
+    "id": "Buka pengaturan"
+  },
+  "tm_cmd_export": {
+    "en": "Export data (JSON)",
+    "id": "Ekspor data (JSON)"
+  },
+  "tm_kw_export": {
+    "en": "backup export cadangan ekspor",
+    "id": "cadangan backup ekspor export",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_import": {
+    "en": "Import data (JSON)…",
+    "id": "Impor data (JSON)…"
+  },
+  "tm_kw_import": {
+    "en": "backup import toby cadangan impor",
+    "id": "cadangan backup toby impor import",
+    "note": "Search keywords: both languages."
+  },
+  "tm_kw_bookmarks": {
+    "en": "bookmarks penanda",
+    "id": "penanda bookmarks",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_shortcuts": {
+    "en": "Keyboard shortcuts…",
+    "id": "Pintasan keyboard…"
+  },
+  "tm_kw_shortcuts": {
+    "en": "shortcut keys tombol pintasan",
+    "id": "shortcut tombol pintasan keys",
+    "note": "Search keywords: both languages."
+  },
+  "tm_cmd_goto_space": {
+    "en": "Go to space {1}",
+    "id": "Pindah ke ruang {1}"
+  },
+  "tm_opening": {
+    "en": "Opening {1}",
+    "id": "Membuka {1}"
+  },
+  "tm_grp_commands": {
+    "en": "Commands",
+    "id": "Perintah"
+  },
+  "tm_grp_tabs": {
+    "en": "Saved tabs",
+    "id": "Tab tersimpan"
+  },
+  "tm_grp_notes": {
+    "en": "Notes",
+    "id": "Catatan"
+  },
+  "tm_note_empty": {
+    "en": "(empty note)",
+    "id": "(catatan kosong)"
+  },
+  "tm_pal_note_sub": {
+    "en": "Note on {1}",
+    "id": "Catatan di {1}"
+  },
+  "tm_pal_none": {
+    "en": "No matches. Try another word.",
+    "id": "Tidak ada yang cocok. Coba kata lain."
+  },
+  "tm_pal_show_all": {
+    "en": "Show all results for \"{1}\"",
+    "id": "Tampilkan semua hasil untuk “{1}”"
+  },
+  "tm_pal_col_sub_one": {
+    "en": "Collection in {2} · {1} tab",
+    "id": "Koleksi di {2} · {1} tab"
+  },
+  "tm_pal_col_sub_other": {
+    "en": "Collection in {2} · {1} tabs",
+    "id": "Koleksi di {2} · {1} tab"
+  },
+  "tm_pal_all_sub_1_1": {
+    "en": "{1} tab in {2} collection",
+    "id": "{1} tab di {2} koleksi"
+  },
+  "tm_pal_all_sub_1_n": {
+    "en": "{1} tab in {2} collections",
+    "id": "{1} tab di {2} koleksi"
+  },
+  "tm_pal_all_sub_n_1": {
+    "en": "{1} tabs in {2} collection",
+    "id": "{1} tab di {2} koleksi"
+  },
+  "tm_pal_all_sub_n_n": {
+    "en": "{1} tabs in {2} collections",
+    "id": "{1} tab di {2} koleksi"
+  },
+  "tm_moved_to": {
+    "en": "Moved to {1}",
+    "id": "Dipindah ke {1}"
+  },
+  "tm_starred_empty": {
+    "en": "Star a collection to see it here.",
+    "id": "Bintangi koleksi agar muncul di sini."
+  },
+  "tm_greet_morning_one": {
+    "en": "Good morning. {1} saved tab is safe.",
+    "id": "Selamat pagi. {1} tab tersimpan aman."
+  },
+  "tm_greet_morning_other": {
+    "en": "Good morning. {1} saved tabs are safe.",
+    "id": "Selamat pagi. {1} tab tersimpan aman."
+  },
+  "tm_greet_noon_one": {
+    "en": "Good afternoon. {1} saved tab is safe.",
+    "id": "Selamat siang. {1} tab tersimpan aman."
+  },
+  "tm_greet_noon_other": {
+    "en": "Good afternoon. {1} saved tabs are safe.",
+    "id": "Selamat siang. {1} tab tersimpan aman."
+  },
+  "tm_greet_eve_one": {
+    "en": "Good evening. {1} saved tab is safe.",
+    "id": "Selamat sore. {1} tab tersimpan aman."
+  },
+  "tm_greet_eve_other": {
+    "en": "Good evening. {1} saved tabs are safe.",
+    "id": "Selamat sore. {1} tab tersimpan aman."
+  },
+  "tm_greet_night_one": {
+    "en": "Good evening. {1} saved tab is safe.",
+    "id": "Selamat malam. {1} tab tersimpan aman."
+  },
+  "tm_greet_night_other": {
+    "en": "Good evening. {1} saved tabs are safe.",
+    "id": "Selamat malam. {1} tab tersimpan aman."
+  },
+  "tm_chips_aria": {
+    "en": "Tabs in this window",
+    "id": "Tab di jendela ini"
+  },
+  "tm_saved_to": {
+    "en": "Saved to \"{1}\"",
+    "id": "Disimpan ke “{1}”"
+  },
+  "tm_head_meta_1_1": {
+    "en": "{1} collection · {2} tab",
+    "id": "{1} koleksi · {2} tab"
+  },
+  "tm_head_meta_1_n": {
+    "en": "{1} collection · {2} tabs",
+    "id": "{1} koleksi · {2} tab"
+  },
+  "tm_head_meta_n_1": {
+    "en": "{1} collections · {2} tab",
+    "id": "{1} koleksi · {2} tab"
+  },
+  "tm_head_meta_n_n": {
+    "en": "{1} collections · {2} tabs",
+    "id": "{1} koleksi · {2} tab"
+  },
+  "tm_expand": {
+    "en": "Expand",
+    "id": "Bentangkan"
+  },
+  "tm_collapse": {
+    "en": "Collapse",
+    "id": "Lipat"
+  },
+  "tm_unstar": {
+    "en": "Remove star",
+    "id": "Hapus bintang"
+  },
+  "tm_star": {
+    "en": "Star",
+    "id": "Beri bintang"
+  },
+  "tm_edit_tab": {
+    "en": "Edit tab",
+    "id": "Edit tab"
+  },
+  "tm_edit": {
+    "en": "Edit",
+    "id": "Edit"
+  },
+  "tm_row_remove_aria": {
+    "en": "Remove tab from collection",
+    "id": "Hapus tab dari koleksi"
+  },
+  "tm_fold_aria": {
+    "en": "Collapse or expand collection",
+    "id": "Lipat atau buka koleksi"
+  },
+  "tm_dblclick_rename": {
+    "en": "Double-click to rename",
+    "id": "Klik dua kali untuk ganti nama"
+  },
+  "tm_star_aria": {
+    "en": "Star collection",
+    "id": "Bintangi koleksi"
+  },
+  "tm_open_all_aria": {
+    "en": "Open all tabs",
+    "id": "Buka semua tab"
+  },
+  "tm_open_all_title": {
+    "en": "Open all in this window",
+    "id": "Buka semua di jendela ini"
+  },
+  "tm_col_options": {
+    "en": "Collection options",
+    "id": "Opsi koleksi"
+  },
+  "tm_options": {
+    "en": "Options",
+    "id": "Opsi"
+  },
+  "tm_col_empty": {
+    "en": "Collection is empty. Drag tabs here.",
+    "id": "Koleksi kosong. Tarik tab ke sini."
+  },
+  "tm_new_drop": {
+    "en": "Drag tabs here to create a new collection",
+    "id": "Tarik tab ke sini untuk membuat koleksi baru"
+  },
+  "tm_col_created": {
+    "en": "New collection created",
+    "id": "Koleksi baru dibuat"
+  },
+  "tm_no_cols": {
+    "en": "No collections yet",
+    "id": "Belum ada koleksi"
+  },
+  "tm_no_cols_hint": {
+    "en": "Drag tabs from the \"Open tabs\" panel here, or click \"Save session\" to save every open tab.",
+    "id": "Tarik tab dari panel “Tab terbuka” ke sini, atau klik “Simpan sesi” untuk menyimpan semua tab yang terbuka."
+  },
+  "tm_search_n_one": {
+    "en": "{1} matching collection",
+    "id": "{1} koleksi cocok"
+  },
+  "tm_search_n_other": {
+    "en": "{1} matching collections",
+    "id": "{1} koleksi cocok"
+  },
+  "tm_search_title": {
+    "en": "Search results for \"{1}\"",
+    "id": "Hasil pencarian “{1}”"
+  },
+  "tm_no_results": {
+    "en": "No results",
+    "id": "Tidak ada hasil"
+  },
+  "tm_try_other": {
+    "en": "Try a different keyword.",
+    "id": "Coba kata kunci lain."
+  },
+  "tm_starred_toast": {
+    "en": "\"{1}\" starred",
+    "id": "“{1}” dibintangi"
+  },
+  "tm_open_cur_one": {
+    "en": "Opening {1} tab from \"{2}\"",
+    "id": "Membuka {1} tab dari “{2}”"
+  },
+  "tm_open_cur_other": {
+    "en": "Opening {1} tabs from \"{2}\"",
+    "id": "Membuka {1} tab dari “{2}”"
+  },
+  "tm_open_win_one": {
+    "en": "Opening {1} tab from \"{2}\" in a new window",
+    "id": "Membuka {1} tab dari “{2}” di jendela baru"
+  },
+  "tm_open_win_other": {
+    "en": "Opening {1} tabs from \"{2}\" in a new window",
+    "id": "Membuka {1} tab dari “{2}” di jendela baru"
+  },
+  "tm_open_grp_one": {
+    "en": "Opening {1} tab from \"{2}\" as a tab group",
+    "id": "Membuka {1} tab dari “{2}” sebagai grup tab"
+  },
+  "tm_open_grp_other": {
+    "en": "Opening {1} tabs from \"{2}\" as a tab group",
+    "id": "Membuka {1} tab dari “{2}” sebagai grup tab"
+  },
+  "tm_make_space_first": {
+    "en": "Create another space first",
+    "id": "Buat ruang lain dulu"
+  },
+  "tm_move_title": {
+    "en": "Move \"{1}\"",
+    "id": "Pindahkan “{1}”"
+  },
+  "tm_to_space": {
+    "en": "To space",
+    "id": "Ke ruang"
+  },
+  "tm_move": {
+    "en": "Move",
+    "id": "Pindahkan"
+  },
+  "tm_col_moved": {
+    "en": "Collection moved",
+    "id": "Koleksi dipindahkan"
+  },
+  "tm_urls_copied": {
+    "en": "URLs copied",
+    "id": "URL disalin"
+  },
+  "tm_col_deleted": {
+    "en": "Collection \"{1}\" deleted",
+    "id": "Koleksi “{1}” dihapus"
+  },
+  "tm_undo": {
+    "en": "Undo",
+    "id": "Urungkan"
+  },
+  "tm_m_open_here": {
+    "en": "Open in this window",
+    "id": "Buka di jendela ini"
+  },
+  "tm_m_open_win": {
+    "en": "Open in new window",
+    "id": "Buka di jendela baru"
+  },
+  "tm_m_open_grp": {
+    "en": "Open as tab group",
+    "id": "Buka sebagai grup tab"
+  },
+  "tm_m_rename": {
+    "en": "Rename",
+    "id": "Ganti nama"
+  },
+  "tm_m_move": {
+    "en": "Move to another space…",
+    "id": "Pindah ke ruang lain…"
+  },
+  "tm_m_dedupe": {
+    "en": "Remove duplicate tabs in this collection",
+    "id": "Hapus tab ganda di koleksi ini"
+  },
+  "tm_dedupe_removed_one": {
+    "en": "{1} duplicate tab removed",
+    "id": "{1} tab ganda dihapus"
+  },
+  "tm_dedupe_removed_other": {
+    "en": "{1} duplicate tabs removed",
+    "id": "{1} tab ganda dihapus"
+  },
+  "tm_no_dupes": {
+    "en": "No duplicate tabs",
+    "id": "Tidak ada tab ganda"
+  },
+  "tm_m_copy_urls": {
+    "en": "Copy all URLs",
+    "id": "Salin semua URL"
+  },
+  "tm_m_delete_col": {
+    "en": "Delete collection",
+    "id": "Hapus koleksi"
+  },
+  "tm_field_title": {
+    "en": "Title",
+    "id": "Judul"
+  },
+  "tm_card_deleted": {
+    "en": "\"{1}\" deleted",
+    "id": "“{1}” dihapus"
+  },
+  "tm_rename_space": {
+    "en": "Rename space",
+    "id": "Ganti nama ruang"
+  },
+  "tm_delete_space": {
+    "en": "Delete space",
+    "id": "Hapus ruang"
+  },
+  "tm_del_space_msg_one": {
+    "en": "Space \"{2}\" and the {1} collection in it will be deleted.",
+    "id": "Ruang “{2}” dan {1} koleksi di dalamnya akan dihapus."
+  },
+  "tm_del_space_msg_other": {
+    "en": "Space \"{2}\" and the {1} collections in it will be deleted.",
+    "id": "Ruang “{2}” dan {1} koleksi di dalamnya akan dihapus."
+  },
+  "tm_del_space_empty": {
+    "en": "Delete space \"{1}\"?",
+    "id": "Hapus ruang “{1}”?"
+  },
+  "tm_del_space_title": {
+    "en": "Delete space?",
+    "id": "Hapus ruang?"
+  },
+  "tm_space_deleted": {
+    "en": "Space deleted",
+    "id": "Ruang dihapus"
+  },
+  "tm_save_to_inbox": {
+    "en": "Save to \"{1}\"",
+    "id": "Simpan ke “{1}”"
+  },
+  "tm_close_tab": {
+    "en": "Close tab",
+    "id": "Tutup tab"
+  },
+  "tm_unnamed_group": {
+    "en": "Unnamed group",
+    "id": "Grup tanpa nama"
+  },
+  "tm_tab_group": {
+    "en": "Tab group",
+    "id": "Grup tab"
+  },
+  "tm_save_group": {
+    "en": "Save group",
+    "id": "Simpan grup"
+  },
+  "tm_this_window": {
+    "en": "This window",
+    "id": "Jendela ini"
+  },
+  "tm_window_n": {
+    "en": "Window {1}",
+    "id": "Jendela {1}"
+  },
+  "tm_all_saved": {
+    "en": "All tabs are saved neatly.",
+    "id": "Semua tab sudah tersimpan rapi."
+  },
+  "tm_n_tabs_as_col_one": {
+    "en": "{1} tab saved as a new collection",
+    "id": "{1} tab disimpan sebagai koleksi baru"
+  },
+  "tm_n_tabs_as_col_other": {
+    "en": "{1} tabs saved as a new collection",
+    "id": "{1} tab disimpan sebagai koleksi baru"
+  },
+  "tm_n_dups_closed_one": {
+    "en": "{1} duplicate tab closed",
+    "id": "{1} tab duplikat ditutup"
+  },
+  "tm_n_dups_closed_other": {
+    "en": "{1} duplicate tabs closed",
+    "id": "{1} tab duplikat ditutup"
+  },
+  "tm_no_dup_tabs": {
+    "en": "No duplicate tabs",
+    "id": "Tidak ada tab duplikat"
+  },
+  "tm_saved_inbox": {
+    "en": "Saved to \"{1}\" in {2}",
+    "id": "Disimpan ke “{1}” di {2}"
+  },
+  "tm_grp_cols": {
+    "en": "Collections",
+    "id": "Koleksi"
+  }
+}

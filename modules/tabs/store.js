@@ -10,16 +10,22 @@
 // }
 // Card: { id, url, title, createdAt }
 
+import { t, LOCALE } from '../../core/i18n.js';
+
 export const STORAGE_KEY = 'tm:data';
-export const INBOX_NAME = 'Disimpan';
+// Default names are stored when created (in the UI language of that moment); lookups by name use findInbox.
+export const INBOX_NAME = t('tm_inbox');
+const INBOX_STORED = ['Disimpan', 'Saved']; // i18n-ok: stored names an inbox may carry, whichever language created it
+
+export const findInbox = (space) => space.collections.find((c) => c.name === INBOX_NAME) || space.collections.find((c) => INBOX_STORED.includes(c.name));
 
 const uid = () => crypto.randomUUID();
 
-export function newSpace(name = 'Ruang Saya') {
+export function newSpace(name = t('tm_default_space')) {
   return { id: uid(), name, collections: [] };
 }
 
-export function newCollection(name = 'Koleksi baru', cards = []) {
+export function newCollection(name = t('tm_new_collection'), cards = []) {
   return { id: uid(), name, starred: false, collapsed: false, createdAt: Date.now(), cards };
 }
 
@@ -39,11 +45,11 @@ export function normalize(data) {
   data.settings = { theme: 'auto', closeAfterSave: false, ...data.settings };
   for (const space of data.spaces) {
     space.id ||= uid();
-    space.name ||= 'Ruang';
+    space.name ||= t('tm_space_generic');
     space.collections = Array.isArray(space.collections) ? space.collections : [];
     for (const col of space.collections) {
       col.id ||= uid();
-      col.name ||= 'Koleksi';
+      col.name ||= t('tm_collection_generic');
       col.starred = Boolean(col.starred);
       col.collapsed = Boolean(col.collapsed);
       col.createdAt ||= Date.now();
@@ -96,59 +102,59 @@ function cleanName(name, fallback) {
 }
 
 export function sessionName(date = new Date()) {
-  const text = date.toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return `Sesi ${text}`;
+  const text = date.toLocaleString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return t('tm_session_name', text);
 }
 
 // Applies one operation to `data` in place. Returns { ok, ...extra } or throws.
 export function applyOp(data, op) {
   switch (op.type) {
     case 'space/create': {
-      const space = newSpace(cleanName(op.name, 'Ruang baru'));
+      const space = newSpace(cleanName(op.name, t('tm_new_space')));
       data.spaces.push(space);
       data.activeSpaceId = space.id;
       return { ok: true, id: space.id };
     }
     case 'space/rename': {
       const space = findSpace(data, op.spaceId);
-      if (!space) throw new Error('Ruang tidak ditemukan');
+      if (!space) throw new Error(t('tm_err_space_missing'));
       space.name = cleanName(op.name, space.name);
       return { ok: true };
     }
     case 'space/delete': {
-      if (data.spaces.length <= 1) throw new Error('Minimal harus ada satu ruang');
+      if (data.spaces.length <= 1) throw new Error(t('tm_err_one_space'));
       data.spaces = data.spaces.filter((s) => s.id !== op.spaceId);
       if (data.activeSpaceId === op.spaceId) data.activeSpaceId = data.spaces[0].id;
       return { ok: true };
     }
     case 'space/activate': {
-      if (!findSpace(data, op.spaceId)) throw new Error('Ruang tidak ditemukan');
+      if (!findSpace(data, op.spaceId)) throw new Error(t('tm_err_space_missing'));
       data.activeSpaceId = op.spaceId;
       return { ok: true };
     }
     case 'collection/create': {
       const space = findSpace(data, op.spaceId || data.activeSpaceId);
-      if (!space) throw new Error('Ruang tidak ditemukan');
+      if (!space) throw new Error(t('tm_err_space_missing'));
       const cards = (op.tabs || []).filter((t) => isSavableUrl(t.url)).map(newCard);
-      const collection = newCollection(cleanName(op.name, 'Koleksi baru'), cards);
+      const collection = newCollection(cleanName(op.name, t('tm_new_collection')), cards);
       insertAt(space.collections, collection, op.index ?? 0);
       return { ok: true, id: collection.id, saved: cards.length };
     }
     case 'collection/rename': {
       const found = findCollection(data, op.collectionId);
-      if (!found) throw new Error('Koleksi tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_col_missing'));
       found.collection.name = cleanName(op.name, found.collection.name);
       return { ok: true };
     }
     case 'collection/delete': {
       const found = findCollection(data, op.collectionId);
-      if (!found) throw new Error('Koleksi tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_col_missing'));
       found.space.collections = found.space.collections.filter((c) => c.id !== op.collectionId);
       return { ok: true };
     }
     case 'collection/update': {
       const found = findCollection(data, op.collectionId);
-      if (!found) throw new Error('Koleksi tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_col_missing'));
       for (const key of ['starred', 'collapsed']) if (key in op) found.collection[key] = Boolean(op[key]);
       return { ok: true };
     }
@@ -160,7 +166,7 @@ export function applyOp(data, op) {
     case 'collection/move': {
       const found = findCollection(data, op.collectionId);
       const target = findSpace(data, op.toSpaceId || found?.space.id);
-      if (!found || !target) throw new Error('Tujuan tidak ditemukan');
+      if (!found || !target) throw new Error(t('tm_err_target_missing'));
       const from = found.space.collections.indexOf(found.collection);
       found.space.collections.splice(from, 1);
       let index = op.index;
@@ -170,7 +176,7 @@ export function applyOp(data, op) {
     }
     case 'collection/dedupe': {
       const found = findCollection(data, op.collectionId);
-      if (!found) throw new Error('Koleksi tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_col_missing'));
       const seen = new Set();
       const before = found.collection.cards.length;
       found.collection.cards = found.collection.cards.filter((c) => !seen.has(c.url) && seen.add(c.url));
@@ -178,7 +184,7 @@ export function applyOp(data, op) {
     }
     case 'card/add': {
       const found = findCollection(data, op.collectionId);
-      if (!found) throw new Error('Koleksi tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_col_missing'));
       const cards = (op.tabs || []).filter((t) => isSavableUrl(t.url)).map(newCard);
       let index = op.index ?? found.collection.cards.length;
       for (const card of cards) insertAt(found.collection.cards, card, index++);
@@ -186,24 +192,24 @@ export function applyOp(data, op) {
     }
     case 'card/update': {
       const found = findCard(data, op.cardId);
-      if (!found) throw new Error('Tab tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_tab_missing'));
       if (op.title !== undefined) found.card.title = cleanName(op.title, found.card.url);
       if (op.url !== undefined) {
-        if (!isSavableUrl(op.url)) throw new Error('URL tidak valid');
+        if (!isSavableUrl(op.url)) throw new Error(t('tm_err_bad_url'));
         found.card.url = op.url;
       }
       return { ok: true };
     }
     case 'card/delete': {
       const found = findCard(data, op.cardId);
-      if (!found) throw new Error('Tab tidak ditemukan');
+      if (!found) throw new Error(t('tm_err_tab_missing'));
       found.collection.cards.splice(found.index, 1);
       return { ok: true };
     }
     case 'card/move': {
       const found = findCard(data, op.cardId);
       const target = findCollection(data, op.toCollectionId);
-      if (!found || !target) throw new Error('Tujuan tidak ditemukan');
+      if (!found || !target) throw new Error(t('tm_err_target_missing'));
       found.collection.cards.splice(found.index, 1);
       let index = op.index;
       // Moving down within the same list: the removal shifted later positions.
@@ -237,7 +243,7 @@ export function applyOp(data, op) {
       return { ok: true };
     }
     default:
-      throw new Error(`Operasi tidak dikenal: ${op.type}`);
+      throw new Error(t('tm_err_unknown_op', op.type));
   }
 }
 

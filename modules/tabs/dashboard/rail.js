@@ -1,5 +1,6 @@
 // Zone 1: clock and greeting, spaces as planets with a sliding indicator, starred collections.
 import { runOp, h } from '../common.js';
+import { t, tn } from '../../../core/i18n.js';
 import { icon } from '../../../ui/icons.js';
 import { act } from './dialogs.js';
 import { planetColor } from './collections.js';
@@ -52,7 +53,7 @@ export function renderRail(data, { onActivate, onReveal, onSpaceMenu, onDropTabs
       e.preventDefault();
       clearDropMarks();
       if (drag.kind === 'collection') {
-        act(runOp({ type: 'collection/move', collectionId: drag.collectionId, toSpaceId: space.id, index: 0 }), `Dipindah ke ${space.name}`);
+        act(runOp({ type: 'collection/move', collectionId: drag.collectionId, toSpaceId: space.id, index: 0 }), t('tm_moved_to', space.name));
       } else {
         onDropTabs(space.id, drag, e, button);
       }
@@ -104,7 +105,7 @@ function renderStarred(data, onReveal) {
     ? items.map(({ space, c }) => h('li', { class: before && !before.has(c.id) ? 'new' : null },
       h('button', { type: 'button', dataset: { id: c.id }, title: `${c.name} — ${space.name}`, onclick: () => onReveal(space.id, c.id) },
         icon('star'), h('span', { class: 'starred-name' }, c.name), h('small', {}, space.name))))
-    : [h('li', { class: 'empty-note' }, 'Bintangi koleksi agar muncul di sini.')]));
+    : [h('li', { class: 'empty-note' }, t('tm_starred_empty'))]));
   if (focusId) star.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.focus();
 }
 
@@ -114,8 +115,8 @@ export function tickClock() {
   const hour = d.getHours();
   $('clock').replaceChildren(pad(hour), h('i', {}, '.'), pad(d.getMinutes()));
   const saved = lastData.spaces.reduce((n, s) => n + tabCount(s), 0);
-  const part = hour < 11 ? 'pagi' : hour < 15 ? 'siang' : hour < 18 ? 'sore' : 'malam';
-  $('greet').textContent = `Selamat ${part}. ${saved} tab tersimpan aman.`;
+  const part = hour < 11 ? 'morning' : hour < 15 ? 'noon' : hour < 18 ? 'eve' : 'night';
+  $('greet').textContent = tn(`tm_greet_${part}`, saved);
 }
 
 setInterval(tickClock, 15000);

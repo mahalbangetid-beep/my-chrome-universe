@@ -2,6 +2,7 @@
 import { MODULES, getModuleStates, onModuleStatesChanged, setModuleState } from './modules.js';
 import { messageAllowed, senderAllowed } from './gate.js';
 import { rebuildMenus } from './menus.js';
+import { t } from './i18n.js';
 import { APPEARANCE_KEY, WELCOME_KEY, validPatch, normalizeAppearance } from '../ui/appearance.js';
 
 // Context menus are rebuilt from the module providers whenever they may be stale.
@@ -33,14 +34,14 @@ const handlers = {
   },
 
   async 'core:setModule'({ id, enabled }) {
-    if (id === 'lock') return { ok: false, error: 'Gunakan pengaturan Browser Lock' };
-    if (!MODULES.some((m) => m.id === id)) return { ok: false, error: 'Modul tidak dikenal' };
-    if (typeof enabled !== 'boolean') return { ok: false, error: 'Permintaan tidak valid.' };
+    if (id === 'lock') return { ok: false, error: t('core_err_lock_use') };
+    if (!MODULES.some((m) => m.id === id)) return { ok: false, error: t('core_err_unknown_module') };
+    if (typeof enabled !== 'boolean') return { ok: false, error: t('core_err_bad_request') };
     return { ok: true, modules: await setModuleState(id, enabled) };
   },
 
   'core:setAppearance'({ patch }) {
-    if (!patch || typeof patch !== 'object') return { ok: false, error: 'Permintaan tidak valid.' };
+    if (!patch || typeof patch !== 'object') return { ok: false, error: t('core_err_bad_request') };
     const run = appearanceQueue.then(() => setAppearance(patch));
     appearanceQueue = run.catch(() => {});
     return run;
@@ -54,7 +55,7 @@ async function setAppearance(patch) {
   const raw = got[APPEARANCE_KEY] && typeof got[APPEARANCE_KEY] === 'object' ? got[APPEARANCE_KEY] : {};
   const valid = validPatch(patch, normalizeAppearance(raw));
   // Nothing usable left (e.g. an accent the current style does not offer, after a switch in another tab): say so, the UI reverts.
-  if (!Object.keys(valid).length && Object.keys(patch).length) return { ok: false, error: 'Pengaturan tidak berlaku untuk gaya yang aktif.' };
+  if (!Object.keys(valid).length && Object.keys(patch).length) return { ok: false, error: t('core_err_style_na') };
   await chrome.storage.local.set({ [APPEARANCE_KEY]: { ...raw, ...valid } });
   return { ok: true };
 }

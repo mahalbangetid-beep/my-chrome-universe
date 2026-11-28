@@ -1,12 +1,14 @@
 // Screenshot editor tab: opens the image the worker stored in IndexedDB (?id=…), lets the owner
 // annotate, crop, copy and download it. Shapes are base-image pixels (see store.js / draw.js).
 import { guardPage } from '../../core/page-guard.js';
+import { t, applyI18n } from '../../core/i18n.js';
 import { initAppearance, watchAppearance } from '../../ui/appearance.js';
 import { getShot } from './idb.js';
 import { render, exportBlob, saveBlob } from './draw.js';
 import { arrangeEditor } from './layout.js';
 import { SHOT_COLORS, SETTINGS_KEY, cleanSettings, cleanShapes, hitTest, fileName, toBase } from './store.js';
 
+applyI18n();
 await guardPage('tab');
 await initAppearance();
 
@@ -78,7 +80,7 @@ const past = [];
 const future = [];
 
 $('ed').hidden = false;
-$('ed-title').textContent = `Screenshot · ${record.host || 'halaman'}`;
+$('ed-title').textContent = t('sh_ed_heading', record.host || t('sh_ed_page'));
 document.title = `Screenshot ${record.host || ''} - My Chrome Universe`;
 const canvas = $('ed-canvas');
 const ctx = canvas.getContext('2d');
@@ -133,7 +135,7 @@ function undo() { if (!past.length) return; future.push(JSON.stringify({ shapes,
 function redo() { if (!future.length) return; past.push(JSON.stringify({ shapes, crop })); restoreState(future.pop()); }
 
 // ---------- rail ----------
-const TOOLS = [['select', 'Pilih / geser', 'V'], ['pen', 'Pena', 'P'], ['arrow', 'Panah', 'A'], ['box', 'Kotak', 'R'], ['text', 'Teks', 'T'], ['mark', 'Stabilo', 'H'], ['blur', 'Sensor (blur)', 'B'], ['crop', 'Potong', 'C']];
+const TOOLS = [['select', t('sh_tool_select'), 'V'], ['pen', t('sh_tool_pen'), 'P'], ['arrow', t('sh_tool_arrow'), 'A'], ['box', t('sh_tool_box'), 'R'], ['text', t('sh_tool_text'), 'T'], ['mark', t('sh_tool_mark'), 'H'], ['blur', t('sh_tool_blur'), 'B'], ['crop', t('sh_tool_crop'), 'C']];
 const toolBtns = new Map();
 function railButton(name, label, key, onClick) {
   const b = document.createElement('button');
@@ -156,8 +158,8 @@ for (const [id, label, key] of TOOLS) {
   toolBtns.set(id, b);
 }
 $('ed-rail').append(Object.assign(document.createElement('span'), { className: 'sp' }));
-const undoBtn = railButton('undo', 'Urungkan', 'Ctrl Z', undo);
-const redoBtn = railButton('redo', 'Ulangi', 'Ctrl ⇧ Z', redo);
+const undoBtn = railButton('undo', t('sh_undo'), 'Ctrl Z', undo);
+const redoBtn = railButton('redo', t('sh_redo'), 'Ctrl ⇧ Z', redo);
 function syncHistory() { undoBtn.disabled = !past.length; redoBtn.disabled = !future.length; }
 syncHistory();
 const arrange = (style) => arrangeEditor(!!MCU_STYLES[style]?.tools, { undoBtn, redoBtn });
@@ -171,7 +173,7 @@ function setTool(id) {
   for (const [k, b] of toolBtns) b.setAttribute('aria-pressed', String(k === id));
   canvas.classList.toggle('move', id === 'select');
   canvas.style.cursor = '';
-  $('ed-hint').textContent = id === 'crop' ? 'Tarik kotak di bagian yang ingin disimpan. Urungkan (Ctrl Z) untuk kembali.' : id === 'select' ? 'Klik coretan untuk memilih, seret untuk menggeser, Delete untuk menghapus.' : '';
+  $('ed-hint').textContent = id === 'crop' ? t('sh_ed_hint_crop') : id === 'select' ? t('sh_ed_hint_select') : '';
   paint();
 }
 
@@ -181,7 +183,7 @@ for (const c of SHOT_COLORS) {
   b.type = 'button';
   b.className = 'ed-sw';
   b.style.setProperty('--c', c);
-  b.setAttribute('aria-label', `Warna ${c}`);
+  b.setAttribute('aria-label', t('sh_ed_color', c));
   b.setAttribute('aria-pressed', String(c === color));
   b.addEventListener('click', () => {
     color = c;
@@ -273,7 +275,7 @@ function applyCrop() {
   if (x1 - x0 < 8 || y1 - y0 < 8) return paint();
   commit();
   crop = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  toast('Dipotong. Urungkan untuk mengembalikan.');
+  toast(t('sh_ed_cropped'));
   paint();
 }
 
@@ -314,17 +316,17 @@ $('ed-copy').addEventListener('click', async (e) => {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
     b.classList.add('done');
     b.firstElementChild.replaceWith(svg('check'));
-    b.lastElementChild.textContent = 'Tersalin';
-    toast('Gambar disalin. Tinggal tempel (Ctrl V)');
-    setTimeout(() => { b.classList.remove('done'); b.firstElementChild.replaceWith(svg('copy')); b.lastElementChild.textContent = 'Salin ke clipboard'; }, 1800);
+    b.lastElementChild.textContent = t('sh_copied');
+    toast(t('sh_copy_done'));
+    setTimeout(() => { b.classList.remove('done'); b.firstElementChild.replaceWith(svg('copy')); b.lastElementChild.textContent = t('sh_ed_copy'); }, 1800);
   } catch {
-    toast('Gagal menyalin. Coba Unduh.', true);
+    toast(t('sh_ed_copy_failed'), true);
   }
 });
 $('ed-dl').addEventListener('click', async (e) => {
   ripple($('ed-dl'), e);
   const saved = await saveBlob(await result(), fileName(record.host, new Date(), fmt), fmt);
-  if (saved) toast(`Tersimpan: ${saved}`);
+  if (saved) toast(t('sh_saved', saved));
 });
 
 // ---------- keyboard ----------

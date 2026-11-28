@@ -1,14 +1,15 @@
 // Translate & summarize section of the settings page: API key, language, daily cap, switches,
 // excluded sites, cache. The full key is never sent back here; only a masked form.
 import { h, row, tagRows, rowMsg, showMsg, errorText, toggleRow, button } from '../../core/settings-ui.js';
+import { t, LOCALE } from '../../core/i18n.js';
+import { TARGET_LANGS } from './store.js';
 
 export const summary = {
-  sub: 'API key, bahasa, batas biaya',
-  desc: 'Terjemahan subtitle YouTube, ringkasan ke Catatan Tempel, dan terjemahan artikel memakai Claude Haiku.',
+  sub: t('tr_set_sub'),
+  desc: t('tr_set_desc'),
 };
 
-const LANGS = ['id', 'en', 'ms', 'ja', 'ko', 'zh', 'ar', 'es', 'fr', 'de'];
-const names = new Intl.DisplayNames(['id'], { type: 'language' });
+const names = new Intl.DisplayNames([LOCALE], { type: 'language' });
 
 export async function render(root, ctx) {
   let state = await ctx.send('tr:getState');
@@ -26,17 +27,17 @@ export async function render(root, ctx) {
   };
 
   // ---------- API key ----------
-  const keyInput = h('input', { class: 'input', type: 'password', id: 'tr-key', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'API key Claude' });
+  const keyInput = h('input', { class: 'input', type: 'password', id: 'tr-key', autocomplete: 'off', spellcheck: 'false', 'aria-label': t('tr_key_title') });
   const keyItem = row({
-    title: 'API key Claude',
-    desc: 'Disimpan hanya di browser ini dan hanya dipakai oleh extension untuk memanggil Claude. Jangan bagikan profil Chrome ini.',
-    extra: 'api key kunci anthropic claude',
+    title: t('tr_key_title'),
+    desc: t('tr_key_desc'),
+    extra: t('tr_key_extra'),
   });
-  const keySave = button('Simpan', { id: 'tr-key-save', ic: 'check', cls: 'btn primary sm rp' });
-  const keyClear = button('Hapus', { id: 'tr-key-clear', ic: 'trash', cls: 'btn ghost danger sm rp' });
+  const keySave = button(t('tr_key_save'), { id: 'tr-key-save', ic: 'check', cls: 'btn primary sm rp' });
+  const keyClear = button(t('tr_key_clear'), { id: 'tr-key-clear', ic: 'trash', cls: 'btn ghost danger sm rp' });
   const paintKey = () => {
     keyInput.value = '';
-    keyInput.placeholder = state.hasKey ? `Tersimpan: ${state.maskedKey}` : 'sk-ant-…';
+    keyInput.placeholder = state.hasKey ? t('tr_key_saved', state.maskedKey) : 'sk-ant-…';
     keyClear.disabled = !state.hasKey;
   };
   const setKey = async (key) => {
@@ -54,16 +55,16 @@ export async function render(root, ctx) {
   paintKey();
 
   // ---------- language & cap ----------
-  const langSelect = h('select', { class: 'input', id: 'tr-lang', 'aria-label': 'Bahasa tujuan' },
-    LANGS.map((l) => h('option', { value: l, selected: l === settings.lang }, `${names.of(l)} (${l})`)));
-  const langItem = row({ title: 'Bahasa tujuan', desc: 'Subtitle, ringkasan, dan artikel diterjemahkan ke bahasa ini.', control: langSelect, extra: 'bahasa language' });
+  const langSelect = h('select', { class: 'input', id: 'tr-lang', 'aria-label': t('tr_lang_title') },
+    TARGET_LANGS.map((l) => h('option', { value: l, selected: l === settings.lang }, `${names.of(l)} (${l})`)));
+  const langItem = row({ title: t('tr_lang_title'), desc: t('tr_lang_desc'), control: langSelect, extra: t('tr_lang_extra') });
   langSelect.addEventListener('change', () => save(langItem, { lang: langSelect.value }));
 
-  const capInput = h('input', { class: 'input', type: 'number', id: 'tr-cap', min: '0.01', max: '50', step: '0.05', value: String(settings.dailyUsd), 'aria-label': 'Batas biaya harian dalam dolar' });
+  const capInput = h('input', { class: 'input', type: 'number', id: 'tr-cap', min: '0.01', max: '50', step: '0.05', value: String(settings.dailyUsd), 'aria-label': t('tr_cap_aria') });
   const capItem = row({
-    title: 'Batas biaya harian (USD)',
-    desc: `Setelah batas ini, tidak ada panggilan ke Claude sampai besok. Pemakaian hari ini: $${(state.spendToday || 0).toFixed(4)}.`,
-    control: capInput, extra: 'biaya batas budget harga dolar',
+    title: t('tr_cap_title'),
+    desc: t('tr_cap_desc', `$${(state.spendToday || 0).toFixed(4)}`),
+    control: capInput, extra: t('tr_cap_extra'),
   });
   capInput.addEventListener('change', async () => {
     const saved = await save(capItem, { dailyUsd: Number(capInput.value) });
@@ -71,41 +72,41 @@ export async function render(root, ctx) {
   });
 
   const subRow = toggleRow(ctx, {
-    id: 'tr-subtitles', title: 'Subtitle YouTube terjemahan', checked: settings.subtitles,
-    desc: 'Video berbahasa asing yang punya transkrip mendapat tombol Terjemahkan subtitle dan Ringkas. Biaya hanya saat diklik; video yang sudah pernah diterjemahkan langsung tampil. Video musik dilewati.',
+    id: 'tr-subtitles', title: t('tr_subs_title'), checked: settings.subtitles,
+    desc: t('tr_subs_desc'),
     save: (on) => ctx.send('tr:saveSettings', { patch: { subtitles: on } }),
   });
   const artRow = toggleRow(ctx, {
-    id: 'tr-articles', title: 'Tombol terjemah di artikel & X', checked: settings.articles,
-    desc: 'Halaman berbahasa asing mendapat tombol Terjemahkan halaman ini; di X, setiap postingan asing mendapat tombol sendiri. Biaya hanya saat diklik. Link dan format tetap.',
+    id: 'tr-articles', title: t('tr_art_title'), checked: settings.articles,
+    desc: t('tr_art_desc'),
     save: (on) => ctx.send('tr:saveSettings', { patch: { articles: on } }),
   });
 
   // ---------- excluded sites ----------
   const siteList = h('ul', { class: 'tr-sites', id: 'tr-sites' });
-  const sitesItem = row({ title: 'Situs yang tidak diterjemahkan', desc: 'Tambahkan lewat tombol di popup saat membuka situsnya.', block: true, extra: 'situs kecuali exclude' });
+  const sitesItem = row({ title: t('tr_sites_title'), desc: t('tr_sites_desc'), block: true, extra: t('tr_sites_extra') });
   const paintSites = (sites) => {
     siteList.replaceChildren(...(sites.length ? sites.map((s) => h('li', {}, h('span', {}, s),
-      button('Hapus', { cls: 'btn ghost sm rp', onclick: async () => {
+      button(t('tr_site_remove'), { cls: 'btn ghost sm rp', onclick: async () => {
         const r = await ctx.send('tr:toggleSite', { host: s });
         if (!r?.ok) return showMsg(rowMsg(sitesItem), errorText(r));
         paintSites(r.settings.excludedSites);
         ctx.markSaved();
-      } }))) : [h('li', { class: 'st-empty' }, 'Belum ada.')]));
+      } }))) : [h('li', { class: 'st-empty' }, t('tr_sites_empty'))]));
   };
   paintSites(settings.excludedSites);
   sitesItem.append(siteList);
 
   // ---------- cache ----------
   const cacheItem = row({
-    title: 'Cache terjemahan',
-    desc: 'Video dan artikel yang sudah diterjemahkan disimpan supaya tidak memakai biaya lagi. Ringkasan tersimpan di Catatan Tempel.',
-    control: button('Hapus cache', { id: 'tr-clear', ic: 'trash', cls: 'btn ghost danger sm rp', onclick: async () => {
+    title: t('tr_cache_title'),
+    desc: t('tr_cache_desc'),
+    control: button(t('tr_cache_clear'), { id: 'tr-clear', ic: 'trash', cls: 'btn ghost danger sm rp', onclick: async () => {
       const r = await ctx.send('tr:clearCache');
       if (!r?.ok) return showMsg(rowMsg(cacheItem), errorText(r));
       ctx.markSaved();
     } }),
-    extra: 'cache hapus',
+    extra: t('tr_cache_extra'),
   });
 
   const style = h('style', {}, '.tr-key-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tr-key-row .input{flex:1;min-width:180px}'
