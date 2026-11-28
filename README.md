@@ -1,490 +1,495 @@
 <div align="center">
 
-<img src="assets/screenshots/hero.png" alt="My Chrome Universe: dashboard Tab Manager dan popup ekstensi" width="100%">
+**English** · [Bahasa Indonesia](README.id.md)
+
+<img src="assets/screenshots/hero.png" alt="My Chrome Universe: Tab Manager dashboard and extension popup" width="100%">
 
 # My Chrome Universe
 
-**Satu ekstensi Chrome untuk semua kebutuhan browsing harian, tanpa mengirim datamu ke mana pun.**
+**One Chrome extension for everyday browsing, and none of your data ever leaves your browser.**
 
-Ad Blocker · Tab Manager · Catatan Tempel · Terjemah & Ringkas · Screenshot · Buka Klik Kanan · Browser Lock
+Ad Blocker · Tab Manager · Sticky Notes · Translate & Summarize · Screenshot · Right-Click Unlock · Browser Lock
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
-[![Chrome 121+](https://img.shields.io/badge/Chrome-121%2B-34A853?logo=googlechrome&logoColor=white)](#-instalasi)
-[![Lisensi GPLv3](https://img.shields.io/badge/Lisensi-GPLv3-blue)](LICENSE.txt)
-[![100% lokal](https://img.shields.io/badge/Data-100%25%20lokal-5EEAD4)](#-privasi-adalah-fondasinya)
-[![Tanpa telemetri](https://img.shields.io/badge/Telemetri-tidak%20ada-FF5C7A)](#-privasi-adalah-fondasinya)
-[![Tanpa build](https://img.shields.io/badge/Build-tidak%20perlu-FFB547)](#-instalasi)
+[![Chrome 121+](https://img.shields.io/badge/Chrome-121%2B-34A853?logo=googlechrome&logoColor=white)](#-installation)
+[![License GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE.txt)
+[![100% local](https://img.shields.io/badge/Data-100%25%20local-5EEAD4)](#-privacy-is-the-foundation)
+[![No telemetry](https://img.shields.io/badge/Telemetry-none-FF5C7A)](#-privacy-is-the-foundation)
+[![No build step](https://img.shields.io/badge/Build-not%20needed-FFB547)](#-installation)
 
-[Instalasi](#-instalasi) · [Fitur](#-fitur) · [Privasi](#-privasi-adalah-fondasinya) · [Pintasan](#%EF%B8%8F-pintasan-keyboard) · [FAQ](#-faq)
+[Install](#-installation) · [Features](#-features) · [Privacy](#-privacy-is-the-foundation) · [Shortcuts](#%EF%B8%8F-keyboard-shortcuts) · [FAQ](#-faq)
 
 </div>
 
+> [!NOTE]
+> **Interface language:** the extension's interface is currently in **Indonesian**. English, picked automatically from your Chrome language, is in progress. Feature names in this README use the English labels that version will show.
+
 ---
 
-## 🌌 Kenapa My Chrome Universe ada
+## 🌌 Why My Chrome Universe exists
 
-Kebanyakan ekstensi gratis dibayar dengan datamu. Ad blocker menjual "iklan yang diizinkan", tab manager meminta akun dan menyimpan tabmu di server, aplikasi catatan menyinkronkan semuanya ke cloud, dan hampir semuanya diam-diam mengirim telemetri.
+Most free extensions are paid for with your data. Ad blockers sell "acceptable ads", tab managers want an account and keep your tabs on their servers, note apps sync everything to the cloud, and nearly all of them quietly send telemetry.
 
-**My Chrome Universe (MCU) dibuat dengan prinsip sebaliknya: privasi bukan fitur tambahan, melainkan fondasinya.**
+**My Chrome Universe (MCU) is built on the opposite principle: privacy is not a feature, it is the foundation.**
 
-- 🔒 **Semua data tinggal di browsermu.** Tab tersimpan, catatan, screenshot, dan pengaturan disimpan di penyimpanan lokal Chrome. Tidak ada server MCU, karena memang tidak ada.
-- 👤 **Tanpa akun.** Pasang lalu langsung pakai. Tidak ada daftar, login, atau email.
-- 📡 **Tanpa telemetri, analitik, atau pelacak.** MCU tidak menghitung, mencatat, atau melaporkan apa pun tentang caramu browsing.
-- 🚫 **Tanpa "Acceptable Ads".** Iklan diblokir karena kamu ingin iklan diblokir, bukan karena ada yang membayar supaya iklannya lolos.
-- 🧾 **Terbuka sepenuhnya.** Setiap baris kode bisa kamu baca di repo ini. Tidak ada kode yang diunduh dari luar lalu dijalankan.
-- 🧩 **Satu ekstensi, bukan tujuh.** Lebih sedikit ekstensi berarti lebih sedikit pihak yang bisa membaca halamanmu.
+- 🔒 **Your data stays in your browser.** Saved tabs, notes, screenshots and settings live in Chrome's local storage. There is no MCU server, because there doesn't need to be one.
+- 👤 **No account.** Install it and use it. No sign-up, no login, no email.
+- 📡 **No telemetry, analytics or trackers.** MCU does not count, log or report anything about how you browse.
+- 🚫 **No "Acceptable Ads".** Ads are blocked because you want them blocked, not let through because someone paid.
+- 🧾 **Fully open.** Every line of code is in this repo. No code is downloaded from elsewhere and run.
+- 🧩 **One extension instead of seven.** Fewer extensions means fewer parties that can read your pages.
 
 > [!NOTE]
-> Hanya ada dua hal yang pernah menghubungi internet, dan keduanya transparan. Lihat [Ke mana saja MCU terhubung](#ke-mana-saja-mcu-terhubung).
+> Only two things ever reach the internet, and both are out in the open. See [Where MCU connects](#where-mcu-connects).
 
 ---
 
-## ✨ Sekilas
+## ✨ At a glance
 
 <div align="center">
-<img src="assets/screenshots/popups.png" alt="Popup MCU: beranda, Ad Blocker, Terjemah & Ringkas, Browser Lock" width="100%">
-<sub>Popup ekstensi: beranda modul, Ad Blocker, Terjemah & Ringkas, dan Browser Lock.</sub>
+<img src="assets/screenshots/popups.png" alt="MCU popup: home, Ad Blocker, Translate & Summarize, Browser Lock" width="100%">
+<sub>The extension popup: module home, Ad Blocker, Translate & Summarize, and Browser Lock.</sub>
 </div>
 
 <br>
 
-| Modul | Apa gunanya | Butuh internet? |
+| Module | What it does | Needs the internet? |
 |---|---|---|
-| 🛡️ **Ad Blocker** | Memblokir iklan, pelacak, situs berbahaya, dan iklan video YouTube | Hanya untuk memperbarui daftar filter (bisa dimatikan) |
-| 🗂️ **Tab Manager** | Mengganti halaman New Tab dengan dashboard Ruang dan Koleksi untuk menyimpan tab | Tidak |
-| 📝 **Catatan Tempel** | Menempel catatan berwarna langsung di halaman web mana pun | Tidak |
-| 🌐 **Terjemah & Ringkas** | Menerjemahkan subtitle YouTube, artikel, X, Reddit, dan WhatsApp Web, serta meringkas video | Ya, hanya saat kamu klik, memakai API key Claude milikmu sendiri |
-| 📸 **Screenshot** | Mengambil area, layar terlihat, atau satu halaman penuh, lalu mengeditnya | Tidak |
-| 🖱️ **Buka Klik Kanan** | Mengaktifkan lagi klik kanan, seleksi teks, dan salin di situs yang memblokirnya | Tidak |
-| 🔐 **Browser Lock** | Mengunci browser dengan password, termasuk saat Chrome dibuka | Tidak |
+| 🛡️ **Ad Blocker** | Blocks ads, trackers, dangerous sites and YouTube video ads | Only to update filter lists (can be turned off) |
+| 🗂️ **Tab Manager** | Replaces the New Tab page with a dashboard of Spaces and Collections for saved tabs | No |
+| 📝 **Sticky Notes** | Pins colourful notes right onto any web page | No |
+| 🌐 **Translate & Summarize** | Translates YouTube subtitles, articles, X, Reddit and WhatsApp Web, and summarizes videos | Yes, only when you click, using your own Claude API key |
+| 📸 **Screenshot** | Captures an area, the visible screen or a full page, then lets you edit it | No |
+| 🖱️ **Right-Click Unlock** | Brings back right-click, text selection and copy on sites that block them | No |
+| 🔐 **Browser Lock** | Locks the browser with a password, including when Chrome starts | No |
 
-Setiap modul bisa dinyalakan atau dimatikan sendiri-sendiri dari popup. Modul yang mati benar-benar diam: menu, pintasan, dan skripnya ikut berhenti.
+Each module can be switched on or off on its own from the popup. A switched-off module goes fully quiet: its menus, shortcuts and scripts stop too.
 
 ---
 
-## 📑 Daftar isi
+## 📑 Contents
 
-- [Kenapa My Chrome Universe ada](#-kenapa-my-chrome-universe-ada)
-- [Instalasi](#-instalasi)
-- [Fitur](#-fitur)
+- [Why My Chrome Universe exists](#-why-my-chrome-universe-exists)
+- [Installation](#-installation)
+- [Features](#-features)
   - [Ad Blocker](#%EF%B8%8F-ad-blocker)
   - [Tab Manager](#%EF%B8%8F-tab-manager)
-  - [Catatan Tempel](#-catatan-tempel)
-  - [Terjemah & Ringkas](#-terjemah--ringkas)
+  - [Sticky Notes](#-sticky-notes)
+  - [Translate & Summarize](#-translate--summarize)
   - [Screenshot](#-screenshot)
-  - [Buka Klik Kanan](#%EF%B8%8F-buka-klik-kanan)
+  - [Right-Click Unlock](#%EF%B8%8F-right-click-unlock)
   - [Browser Lock](#-browser-lock)
-  - [Tampilan: Gaya, Tema, Animasi](#-tampilan-gaya-tema-animasi)
-- [Pintasan keyboard](#%EF%B8%8F-pintasan-keyboard)
-- [Privasi adalah fondasinya](#-privasi-adalah-fondasinya)
-- [Batasan yang perlu kamu tahu](#%EF%B8%8F-batasan-yang-perlu-kamu-tahu)
+  - [Look: styles, themes, motion](#-look-styles-themes-motion)
+- [Keyboard shortcuts](#%EF%B8%8F-keyboard-shortcuts)
+- [Privacy is the foundation](#-privacy-is-the-foundation)
+- [Limits you should know](#%EF%B8%8F-limits-you-should-know)
 - [FAQ](#-faq)
-- [Untuk pengembang](#%EF%B8%8F-untuk-pengembang)
-- [Lisensi dan kredit](#-lisensi-dan-kredit)
+- [For developers](#%EF%B8%8F-for-developers)
+- [License and credits](#-license-and-credits)
 
 ---
 
-## 🚀 Instalasi
+## 🚀 Installation
 
-MCU belum ada di Chrome Web Store. Cara memasangnya mudah, tidak butuh build, npm, atau alat tambahan apa pun.
+MCU is not on the Chrome Web Store yet. Installing it is still easy: no build step, no npm, no extra tools.
 
-**Kebutuhan:** Google Chrome (atau browser berbasis Chromium seperti Edge dan Brave) **versi 121 atau lebih baru**.
+**Requirements:** Google Chrome (or a Chromium-based browser such as Edge or Brave), **version 121 or newer**.
 
-### Cara 1: Unduh ZIP (paling mudah)
+### Option 1: Download the ZIP (easiest)
 
-1. Buka halaman [**Releases**](https://github.com/mahalbangetid-beep/my-chrome-universe/releases/latest), lalu unduh file `my-chrome-universe-vX.Y.Z.zip`.
-2. Ekstrak (unzip) ke folder yang **tidak akan kamu hapus**, misalnya `Documents/my-chrome-universe`. Chrome memuat ekstensi langsung dari folder ini.
-3. Buka `chrome://extensions` di address bar.
-4. Nyalakan **Developer mode** (pojok kanan atas).
-5. Klik **Load unpacked**, lalu pilih folder hasil ekstrak (folder yang berisi `manifest.json`).
-6. Selesai. Tab **"Atur password"** akan terbuka otomatis. Lihat [Langkah pertama](#langkah-pertama).
+1. Go to [**Releases**](https://github.com/mahalbangetid-beep/my-chrome-universe/releases/latest) and download `my-chrome-universe-vX.Y.Z.zip`.
+2. Unzip it into a folder you **won't delete**, for example `Documents/my-chrome-universe`. Chrome loads the extension straight from this folder.
+3. Open `chrome://extensions` in the address bar.
+4. Turn on **Developer mode** (top right).
+5. Click **Load unpacked** and pick the unzipped folder (the one that contains `manifest.json`).
+6. Done. A **"Set password"** tab opens on its own. See [First steps](#first-steps).
 
-### Cara 2: Clone dengan Git
+### Option 2: Clone with Git
 
 ```bash
 git clone https://github.com/mahalbangetid-beep/my-chrome-universe.git
 ```
 
-Lalu ikuti langkah 3 sampai 6 di atas dan pilih folder `my-chrome-universe`. Untuk memperbarui, jalankan `git pull`, lalu tekan tombol ↻ (reload) di kartu MCU pada `chrome://extensions`.
+Then follow steps 3 to 6 above and pick the `my-chrome-universe` folder. To update, run `git pull` and press the ↻ (reload) button on the MCU card in `chrome://extensions`.
 
-### Langkah pertama
+### First steps
 
-1. **Buat password browser** (minimal 4 karakter). Selama belum ada password, modul lain belum bisa dipakai.
-2. **Catat kode pemulihan** yang muncul (format `XXXX-XXXX-XXXX-XXXX-XXXX`). Kode ini hanya ditampilkan sekali, dan menjadi satu-satunya jalan masuk kalau kamu lupa password.
-3. **Sematkan ikon MCU** di toolbar (ikon puzzle 🧩 → pin) supaya popup mudah dibuka.
-4. *(Opsional)* Kalau ingin jendela Incognito ikut terkunci, buka `chrome://extensions` → **Details** MCU → nyalakan **Allow in Incognito**.
-5. *(Opsional)* Kalau ingin memakai fitur terjemah, isi API key Claude di **Pengaturan → Terjemah & Ringkas**.
+1. **Create a browser password** (at least 4 characters). Other modules stay unavailable until a password exists.
+2. **Write down the recovery code** you are shown (format `XXXX-XXXX-XXXX-XXXX-XXXX`). It is shown only once and is the only way back in if you forget your password.
+3. **Pin the MCU icon** to the toolbar (puzzle icon 🧩 → pin) so the popup is one click away.
+4. *(Optional)* To lock Incognito windows too, open `chrome://extensions` → MCU **Details** → turn on **Allow in Incognito**.
+5. *(Optional)* To use translation, paste a Claude API key in **Settings → Translate & Summarize**.
 
 > [!TIP]
-> Bahasa antarmuka MCU adalah Bahasa Indonesia. Jika bahasa browsermu Indonesia, daftar filter iklan khusus situs Indonesia juga otomatis aktif.
+> If your browser language is Indonesian, the Indonesian ad filter list turns on automatically.
 
 ---
 
-## 🧭 Fitur
+## 🧭 Features
 
 ### 🛡️ Ad Blocker
 
-Memblokir iklan, pelacak, dan situs berbahaya memakai `declarativeNetRequest` bawaan Chrome. Daftar filter sudah dibundel di dalam ekstensi, jadi MCU langsung bekerja tanpa internet.
+Blocks ads, trackers and dangerous sites with Chrome's built-in `declarativeNetRequest`. The filter lists ship inside the extension, so MCU works offline from the first minute.
 
 <div align="center">
-<img src="assets/screenshots/picker.png" alt="Pemilih elemen: menyorot elemen yang akan diblokir" width="80%">
-<br><sub>Pemilih elemen: arahkan kursor ke iklan, klik, lalu Blokir.</sub>
+<img src="assets/screenshots/picker.png" alt="Element picker highlighting an element to block" width="80%">
+<br><sub>Element picker: point at an ad, click, then Block.</sub>
 </div>
 
 <br>
 
-- **Lima daftar filter** yang bisa dinyalakan satu per satu:
+- **Five filter lists** you can switch on one by one:
 
-  | Daftar | Bawaan | Isi |
+  | List | Default | Contents |
   |---|---|---|
-  | **Iklan** | ✅ Aktif | EasyList, uBlock filters (+ Quick fixes, Unbreak), AdGuard Base, ABP Anti-Circumvention, Adblock Warning Removal |
-  | **Keamanan** | ✅ Aktif | uBlock Badware risks, Resource abuse, NoCoin (penambang kripto) |
-  | **Indonesia** | Otomatis jika bahasa browser Indonesia | ABPindo, AdBlockID |
-  | **Privasi** | Mati | EasyPrivacy, uBlock Privacy (pelacak) |
-  | **Gangguan** | Mati | Fanboy Annoyance, uBlock Annoyances, Cookie Notices, AdGuard Annoyances (pop-up, banner cookie) |
+  | **Ads** | ✅ On | EasyList, uBlock filters (+ Quick fixes, Unbreak), AdGuard Base, ABP Anti-Circumvention, Adblock Warning Removal |
+  | **Security** | ✅ On | uBlock Badware risks, Resource abuse, NoCoin (crypto miners) |
+  | **Indonesia** | On automatically when the browser language is Indonesian | ABPindo, AdBlockID |
+  | **Privacy** | Off | EasyPrivacy, uBlock Privacy (trackers) |
+  | **Annoyances** | Off | Fanboy Annoyance, uBlock Annoyances, Cookie Notices, AdGuard Annoyances (pop-ups, cookie banners) |
 
-- **Pemblokir iklan video YouTube.** Iklan dibuang dari data pemutar sebelum sempat tampil, dengan cadangan lompat otomatis.
-- **Pemilih elemen ("Blokir elemen…").** Klik kanan atau tombol di popup, sorot elemen, atur cakupan dengan slider, lihat pratinjau, lalu blokir. Hasilnya tersimpan sebagai filter pribadimu.
-- **Situs diizinkan.** Matikan pemblokiran untuk satu situs (termasuk subdomainnya) dengan satu sakelar.
-- **Jeda di semua situs.** Hentikan sementara semua pemblokiran dengan satu klik.
-- **Filter saya.** Tulis filter sendiri dengan sintaks Adblock Plus: `||domain^`, pola URL, opsi `$script,third-party`, `domain##selector`, dan pengecualian `@@`.
-- **Penghitung.** Jumlah iklan yang diblokir tampil di ikon toolbar, di popup ("di halaman ini", "Total diblokir", "Aturan aktif"), dan di dashboard.
-- **Pembaruan filter harian.** Daftar filter diperbarui otomatis setiap hari. Setiap file diverifikasi dengan SHA-256 dan hanya boleh berisi aturan blokir atau sembunyikan elemen, tidak pernah kode. Fitur ini bisa dimatikan.
-- **Pengukur batas aturan.** MCU memperingatkan kalau jumlah aturan aktif melewati batas aman Chrome (30.000).
+- **YouTube video ad blocking.** Ads are stripped from the player data before they can play, with an automatic skip as a fallback.
+- **Element picker ("Block element…").** From the right-click menu or the popup: highlight an element, tune the scope with a slider, preview, then block. The result is saved as your own filter.
+- **Allowed sites.** Turn blocking off for one site (subdomains included) with a single switch.
+- **Pause everywhere.** Stop all blocking for a while with one click.
+- **My filters.** Write your own filters in Adblock Plus syntax: `||domain^`, URL patterns, `$script,third-party` options, `domain##selector`, and `@@` exceptions.
+- **Counters.** Blocked counts show on the toolbar icon, in the popup ("on this page", "Total blocked", "Active rules") and on the dashboard.
+- **Daily filter updates.** Lists update themselves once a day. Every file is checked with SHA-256 and may only contain block or hide-element rules, never code. You can turn this off.
+- **Rule-limit meter.** MCU warns you when active rules go past Chrome's safe limit (30,000).
 
 ### 🗂️ Tab Manager
 
-Mengganti halaman **New Tab** dengan dashboard untuk menyimpan dan menata tab. Struktur datanya **Ruang → Koleksi → Tab**.
+Replaces the **New Tab** page with a dashboard for saving and organising tabs. The structure is **Spaces → Collections → Tabs**.
 
 <div align="center">
-<img src="assets/screenshots/dashboard-dark.png" alt="Dashboard Tab Manager (tema gelap)" width="100%">
-<sub>Dashboard di halaman New Tab: Ruang di kiri, Koleksi di tengah, Tab terbuka di kanan.</sub>
+<img src="assets/screenshots/dashboard-dark.png" alt="Tab Manager dashboard (dark theme)" width="100%">
+<sub>The New Tab dashboard: Spaces on the left, Collections in the middle, Open tabs on the right.</sub>
 </div>
 
 <br>
 
-- **Ruang** untuk memisahkan konteks (mis. *Kerja* dan *Pribadi*). Setiap Ruang punya koleksi **"Disimpan"** sebagai kotak masuk.
-- **Koleksi** bisa dibintangi, dilipat, diganti nama (klik dua kali), dipindah ke Ruang lain, dan dibersihkan dari tab ganda. Ada juga **Buka semua**, **Buka di jendela baru**, **Buka sebagai grup tab** (grup tab Chrome bernama), dan **Salin semua URL**.
-- **Seret dan lepas.** Seret tab terbuka ke koleksi atau Ruang, ubah urutan kartu dan koleksi, atau jatuhkan link dari mana saja.
-- **Panel "Tab terbuka".** Lihat semua tab di semua jendela, **Simpan sesi** sekaligus, simpan satu per satu, dan **Hapus duplikat**.
-- **Hapus dengan aman.** Setiap penghapusan bisa dibatalkan lewat tombol **Urungkan**.
+- **Spaces** keep contexts apart (e.g. *Work* and *Personal*). Each Space has a **"Saved"** collection as its inbox.
+- **Collections** can be starred, folded, renamed (double-click), moved to another Space and cleaned of duplicate tabs. There are also **Open all**, **Open in new window**, **Open as tab group** (a named Chrome tab group) and **Copy all URLs**.
+- **Drag and drop.** Drag open tabs into a collection or Space, reorder cards and collections, or drop links from anywhere.
+- **"Open tabs" panel.** See every tab in every window, **Save session** in one go, save tabs one at a time, and **Remove duplicates**.
+- **Safe deletes.** Every delete can be taken back with **Undo**.
 
 <div align="center">
-<img src="assets/screenshots/palette.png" alt="Palet perintah Ctrl+K" width="100%">
-<sub>Palet perintah (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> atau <kbd>/</kbd>): cari tab, koleksi, dan catatan, atau jalankan perintah.</sub>
+<img src="assets/screenshots/palette.png" alt="Ctrl+K command palette" width="100%">
+<sub>Command palette (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>): search tabs, collections and notes, or run a command.</sub>
 </div>
 
 <br>
 
-- **Palet perintah.** Cari tab tersimpan, catatan, dan koleksi. Jalankan perintah seperti *Simpan sesi*, *Kunci browser*, *Hapus tab duplikat*, *Ganti tema*, *Ekspor/Impor data*, *Impor bookmark Chrome*, atau *Pindah ke ruang…*.
-- **Pencarian dari address bar.** Ketik `tm` lalu spasi untuk mencari tab tersimpan langsung dari omnibox.
-- **Popup.** Simpan tab aktif atau semua tab jendela ke koleksi pilihanmu (atau buat koleksi baru), dengan opsi **Tutup tab setelah disimpan**.
-- **Cadangan dan impor.** Ekspor/impor **JSON** (pilih *Tambahkan* atau *Ganti semua*), impor file ekspor **Toby**, dan **impor bookmark Chrome** (setiap folder menjadi satu koleksi). Izin bookmark hanya diminta saat kamu mengklik tombol ini.
-- **Panduan "Kerangka Tab Manager"** menjelaskan empat zona dashboard saat pertama kali dibuka.
+- **Command palette.** Search saved tabs, notes and collections. Run commands such as *Save session*, *Lock browser*, *Remove duplicate tabs*, *Switch theme*, *Export/Import data*, *Import Chrome bookmarks* or *Go to space…*.
+- **Address bar search.** Type `tm` and a space to search saved tabs straight from the omnibox.
+- **Popup.** Save the active tab or every tab in the window to a collection of your choice (or a new one), with an option to **close tabs after saving**.
+- **Backup and import.** Export/import **JSON** (choose *Add* or *Replace all*), import **Toby** export files, and **import Chrome bookmarks** (each folder becomes a collection). The bookmarks permission is only requested when you click that button.
+- **"Tab Manager layout" guide** explains the dashboard's four zones the first time you open it.
 
 <details>
-<summary><b>Lihat dashboard dalam tema terang</b></summary>
+<summary><b>See the dashboard in the light theme</b></summary>
 <br>
-<img src="assets/screenshots/dashboard-light.png" alt="Dashboard Tab Manager (tema terang)" width="100%">
+<img src="assets/screenshots/dashboard-light.png" alt="Tab Manager dashboard (light theme)" width="100%">
 </details>
 
-### 📝 Catatan Tempel
+### 📝 Sticky Notes
 
-Tempel catatan berwarna langsung di atas halaman web. Saat halaman itu dibuka lagi, catatanmu muncul di tempat yang sama.
+Pin colourful notes right on top of a web page. Open that page again and your notes are back in the same place.
 
 <div align="center">
-<img src="assets/screenshots/notes-page.png" alt="Catatan tempel di sebuah halaman web" width="80%">
-<br><sub>Catatan bisa digeser, diubah ukurannya, disematkan, dan diberi warna.</sub>
+<img src="assets/screenshots/notes-page.png" alt="Sticky notes on a web page" width="80%">
+<br><sub>Notes can be dragged, resized, pinned and coloured.</sub>
 </div>
 
 <br>
 
-- **Tiga cara membuat catatan:** tombol **Tempel catatan baru** di popup, klik kanan **"Tempel catatan di sini"** (teks yang sedang diseleksi langsung menjadi isi catatan), atau pintasan yang bisa kamu atur sendiri.
-- **Bisa digeser dan diubah ukurannya**, dengan **7 warna**: Surya, Ion, Nova, Nebula, Langit, Bulan, Malam.
-- **Sematkan di layar.** Catatan tetap terlihat walau halaman di-scroll.
-- **Jadikan ikon.** Kecilkan catatan menjadi bulatan supaya tidak menutupi halaman.
-- **Salin teks**, **Hapus** (bisa diurungkan), dan **tanggal edit terakhir** di bilah catatan.
-- **Tersimpan per alamat halaman** dan tetap muncul di situs SPA (YouTube, Reddit, dll.) saat kamu berpindah halaman. Satu situs tidak bisa membaca catatan situs lain.
+- **Three ways to add a note:** **New sticky note** in the popup, right-click **"Stick a note here"** (selected text becomes the note), or a shortcut you set yourself.
+- **Drag and resize**, in **7 colours**: Surya, Ion, Nova, Nebula, Langit, Bulan, Malam.
+- **Pin to screen.** The note stays in view while the page scrolls.
+- **Make it an icon.** Shrink a note to a small orb so it doesn't cover the page.
+- **Copy text**, **Delete** (with undo), and the **last-edited date** in the note bar.
+- **Saved per page address**, and they come back on SPA sites (YouTube, Reddit, etc.) as you move between pages. One site can never read another site's notes.
 
 <div align="center">
-<img src="assets/screenshots/notes-board.png" alt="Papan semua catatan di dashboard" width="100%">
-<sub>Papan "Semua catatan": semua catatan dari semua halaman di satu tempat, lengkap dengan pencarian.</sub>
+<img src="assets/screenshots/notes-board.png" alt="All notes board on the dashboard" width="100%">
+<sub>"All notes" board: every note from every page in one place, with search.</sub>
 </div>
 
 <br>
 
-- **Papan semua catatan** dengan pencarian isi, judul, dan alamat, plus **Tampilkan di halamannya**.
-- **Pengaturan:** warna catatan baru, huruf (Sans/Serif/Mono), ukuran teks, dan tampil atau tidaknya tanggal.
-- **Cadangan:** ekspor **JSON** atau **CSV**, impor JSON (gabung atau ganti).
+- **All-notes board** with search across text, title and address, plus **Show on its page**.
+- **Settings:** colour for new notes, font (Sans/Serif/Mono), text size, and whether the date shows.
+- **Backup:** export as **JSON** or **CSV**, import JSON (merge or replace).
 
-### 🌐 Terjemah & Ringkas
+### 🌐 Translate & Summarize
 
-Terjemahan berkualitas tinggi dengan **Claude** (Anthropic), memakai **API key milikmu sendiri**. MCU tidak punya server perantara, jadi permintaan dikirim langsung dari browsermu ke Anthropic.
+High-quality translation by **Claude** (Anthropic), with **your own API key**. MCU has no middleman server: requests go straight from your browser to Anthropic.
 
 > [!IMPORTANT]
-> **Tidak ada yang diterjemahkan otomatis.** Teks baru dikirim ke Anthropic **setelah kamu mengklik** tombol terjemah. Selama tidak diklik, tidak ada satu kata pun yang keluar dari browsermu. Deteksi bahasa dilakukan di perangkat.
+> **Nothing is translated automatically.** Text is sent to Anthropic **only after you click** a translate button. Until you click, not a single word leaves your browser. Language detection runs on your device.
 
 <div align="center">
-<img src="assets/screenshots/youtube.png" alt="Subtitle terjemahan di pemutar YouTube" width="80%">
-<br><sub>Tombol "Terjemahkan subtitle" dan "Ringkas" di pojok video YouTube.</sub>
+<img src="assets/screenshots/youtube.png" alt="Translated subtitles in the YouTube player" width="80%">
+<br><sub>"Translate subtitles" and "Summarize" buttons in the corner of a YouTube video.</sub>
 </div>
 
 <br>
 
-| Di mana | Apa yang bisa dilakukan |
+| Where | What you can do |
 |---|---|
-| **YouTube** | **Terjemahkan subtitle**: terjemahan tampil langsung di pemutar. **Ringkas**: ringkasan video disimpan sebagai Catatan Tempel di halaman video. |
-| **Artikel dan blog** | **Terjemahkan halaman ini**, lalu bolak-balik antara **Lihat asli** dan **Lihat terjemahan**. Link dan format tetap utuh. |
-| **X (Twitter)** | Tombol **Terjemahkan** di bawah setiap post berbahasa asing. |
-| **Reddit** | Tombol **Terjemahkan** per post dan per komentar (Reddit baru dan old.reddit.com). |
-| **WhatsApp Web** | **Terjemahkan** setiap pesan masuk, dan tombol **Ubah ke Inggris** untuk mengubah pesan yang sedang kamu ketik. Pesan tidak pernah dikirim otomatis; kamu tetap yang menekan Enter. |
+| **YouTube** | **Translate subtitles**: the translation shows right in the player. **Summarize**: the video summary is saved as a Sticky Note on the video page. |
+| **Articles and blogs** | **Translate this page**, then switch between **Show original** and **Show translation**. Links and formatting stay intact. |
+| **X (Twitter)** | A **Translate** button under every foreign-language post. |
+| **Reddit** | A **Translate** button on each post and comment (new Reddit and old.reddit.com). |
+| **WhatsApp Web** | **Translate** any incoming message, plus a **Change to English** button for the message you are typing. Nothing is ever sent for you; you still press Enter. |
 
-- **Bahasa tujuan:** Indonesia (bawaan), Inggris, Melayu, Jepang, Korea, Mandarin, Arab, Spanyol, Prancis, Jerman.
-- **Batas biaya harian** (bawaan **US$0,50**). Saat tercapai, terjemahan berhenti sampai besok. Pemakaian hari ini terlihat di popup.
-- **Cache terjemahan.** Video dan halaman yang pernah diterjemahkan dibuka lagi **gratis** dari cache lokal. Cache bisa dihapus kapan saja.
-- **Daftar situs yang tidak diterjemahkan** untuk menyembunyikan tombol di situs tertentu.
+- **Target language:** Indonesian, English, Malay, Japanese, Korean, Chinese, Arabic, Spanish, French, German.
+- **Daily spending cap** (default **US$0.50**). Once it is reached, translation stops until the next day. Today's usage shows in the popup.
+- **Translation cache.** Videos and pages you translated before open again **for free** from the local cache. You can clear the cache any time.
+- **Sites not to translate** hides the buttons on chosen sites.
 
-**Cara mendapatkan API key:** buat akun di [console.anthropic.com](https://console.anthropic.com/), buat API key (`sk-ant-…`), lalu tempel di **Pengaturan → Terjemah & Ringkas**. Biaya dibayar langsung ke Anthropic sesuai pemakaianmu; MCU tidak mengambil apa pun.
+**Getting an API key:** sign up at [console.anthropic.com](https://console.anthropic.com/), create an API key (`sk-ant-…`), and paste it into **Settings → Translate & Summarize**. You pay Anthropic directly for what you use; MCU takes nothing.
 
 ### 📸 Screenshot
 
 <div align="center">
-<img src="assets/screenshots/shot-chooser.png" alt="Pilihan mode screenshot" width="80%">
-<br><sub>Tiga mode: Pilih area, Layar terlihat, dan Halaman penuh.</sub>
+<img src="assets/screenshots/shot-chooser.png" alt="Screenshot mode chooser" width="80%">
+<br><sub>Three modes: Select area, Visible screen and Full page.</sub>
 </div>
 
 <br>
 
-- **Pilih area** (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>): tarik kotak, lalu langsung coret, salin, atau unduh di halaman itu juga.
-- **Layar terlihat**: ambil bagian yang sedang tampil.
-- **Halaman penuh**: MCU menggulir halaman otomatis dan menyatukannya menjadi satu gambar (sampai 16.000 px). Header yang menempel disembunyikan supaya tidak berulang.
-- Bisa dibuka dari klik kanan **"Screenshot…"**, pintasan keyboard, atau popup.
+- **Select area** (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>): drag a box, then draw on it, copy it or download it right there on the page.
+- **Visible screen**: capture what is currently in view.
+- **Full page**: MCU scrolls the page by itself and stitches it into one image (up to 16,000 px). Sticky headers are hidden so they don't repeat.
+- Start it from the right-click **"Screenshot…"**, the keyboard shortcut or the popup.
 
 <div align="center">
-<img src="assets/screenshots/shot-editor.png" alt="Editor screenshot" width="100%">
-<sub>Editor: pena, panah, kotak, teks, stabilo, sensor (blur), dan potong.</sub>
+<img src="assets/screenshots/shot-editor.png" alt="Screenshot editor" width="100%">
+<sub>Editor: pen, arrow, box, text, highlighter, blur and crop.</sub>
 </div>
 
 <br>
 
-- **Editor lengkap:** Pilih/geser (<kbd>V</kbd>), Pena (<kbd>P</kbd>), Panah (<kbd>A</kbd>), Kotak (<kbd>R</kbd>), Teks (<kbd>T</kbd>), Stabilo (<kbd>H</kbd>), **Sensor/blur** yang benar-benar memburamkan piksel (<kbd>B</kbd>), dan Potong (<kbd>C</kbd>).
-- **Urungkan dan Ulangi** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>), 6 warna, dan pengatur ketebalan.
-- **Salin ke clipboard** atau **Unduh** sebagai **PNG** atau **JPG**.
-- Hanya **5 screenshot terakhir** yang disimpan, dan semuanya di perangkatmu (IndexedDB). Tidak ada yang diunggah ke mana pun.
+- **Full editor:** Select/move (<kbd>V</kbd>), Pen (<kbd>P</kbd>), Arrow (<kbd>A</kbd>), Box (<kbd>R</kbd>), Text (<kbd>T</kbd>), Highlighter (<kbd>H</kbd>), **Blur** that really pixelates (<kbd>B</kbd>), and Crop (<kbd>C</kbd>).
+- **Undo and Redo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>), 6 colours and a thickness slider.
+- **Copy to clipboard** or **Download** as **PNG** or **JPG**.
+- Only the **last 5 screenshots** are kept, all on your device (IndexedDB). Nothing is uploaded anywhere.
 
-### 🖱️ Buka Klik Kanan
+### 🖱️ Right-Click Unlock
 
-Banyak situs memblokir klik kanan, seleksi teks, atau salin. Modul ini **membukanya kembali**, langsung aktif di semua situs.
+Many sites block right-click, text selection or copying. This module **turns them back on**, everywhere, right away.
 
-- Mengembalikan **klik kanan**, **seleksi teks**, dan **salin** (Ctrl+C).
-- Sudah membawa **daftar pengecualian** untuk aplikasi web yang memang butuh klik kanan sendiri: Google Docs/Drive/Gmail, Figma, Canva, Notion, Miro, Office, VS Code web, Discord, WhatsApp Web, Telegram Web, Slack, YouTube, dan lainnya.
-- Dari popup: **Matikan di situs ini** atau **Aktifkan di situs ini**. Daftar pengecualian bisa diedit atau dikembalikan ke bawaan.
+- Restores **right-click**, **text selection** and **copy** (Ctrl+C).
+- Ships with an **exclusion list** for web apps that need their own right-click: Google Docs/Drive/Gmail, Figma, Canva, Notion, Miro, Office, VS Code for the web, Discord, WhatsApp Web, Telegram Web, Slack, YouTube and more.
+- From the popup: **Turn off on this site** or **Turn on on this site**. The exclusion list can be edited or reset to the default.
 
 ### 🔐 Browser Lock
 
-Kunci browsermu dengan password supaya orang lain tidak bisa melihat tab dan datamu saat kamu meninggalkan komputer.
+Lock your browser with a password so nobody can look at your tabs and data while you are away from the computer.
 
 <table>
 <tr>
-<td width="50%"><img src="assets/screenshots/lock.png" alt="Layar kunci"></td>
-<td width="50%"><img src="assets/screenshots/lock-recovery.png" alt="Kode pemulihan"></td>
+<td width="50%"><img src="assets/screenshots/lock.png" alt="Lock screen"></td>
+<td width="50%"><img src="assets/screenshots/lock-recovery.png" alt="Recovery code"></td>
 </tr>
 <tr>
-<td align="center"><sub>Layar kunci</sub></td>
-<td align="center"><sub>Kode pemulihan, hanya ditampilkan sekali</sub></td>
+<td align="center"><sub>Lock screen</sub></td>
+<td align="center"><sub>Recovery code, shown only once</sub></td>
 </tr>
 </table>
 
-- **Selalu terkunci saat Chrome dibuka.**
-- **Kunci kapan saja:** <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, tombol **Kunci sekarang** di popup, chip **Kunci** di dashboard, atau palet perintah.
-- **Kunci otomatis** setelah tidak aktif (0 sampai 240 menit) dan **saat layar komputer dikunci**.
-- **Tab tetap aman.** Saat terkunci, semua tab ditutup dan alamatnya diingat. Setelah dibuka, semua tab dikembalikan. Tab yang dibuka saat terkunci juga ditahan.
-- **Kode pemulihan** jika lupa password, dan bisa dibuat ulang kapan saja.
-- **Perlindungan tebak-tebakan:** setelah 5 percobaan salah, ada jeda yang terus berlipat (30 detik sampai 15 menit).
-- **Password tidak pernah disimpan.** Yang disimpan hanya hash **PBKDF2-SHA256 (310.000 iterasi)** dengan salt acak. Kode pemulihan juga hanya disimpan hash-nya.
-- Mematikan Browser Lock **membutuhkan password saat ini**.
+- **Always locked when Chrome starts.**
+- **Lock any time:** <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, **Lock now** in the popup, the **Lock** chip on the dashboard, or the command palette.
+- **Auto-lock** after a period of inactivity (0 to 240 minutes) and **when the computer's screen locks**.
+- **Your tabs are safe.** While locked, every tab is closed and its address remembered. After unlocking, they all come back. Tabs opened while locked are held too.
+- **Recovery code** in case you forget your password; you can make a new one any time.
+- **Guessing protection:** after 5 wrong attempts, a wait kicks in that keeps doubling (30 seconds up to 15 minutes).
+- **Your password is never stored.** Only a **PBKDF2-SHA256 (310,000 iterations)** hash with a random salt is kept. The recovery code is stored as a hash too.
+- Turning Browser Lock off **requires the current password**.
 
-### 🎨 Tampilan: Gaya, Tema, Animasi
+### 🎨 Look: styles, themes, motion
 
-MCU punya **dua gaya desain** lengkap yang bisa kamu ganti kapan saja. Perubahan langsung berlaku di semua halaman ekstensi.
+MCU has **two complete design styles** you can switch between at any time. The change applies to every extension page at once.
 
 <div align="center">
-<img src="assets/screenshots/styles.png" alt="Perbandingan gaya Semesta dan Jalur" width="100%">
+<img src="assets/screenshots/styles.png" alt="Semesta and Jalur styles side by side" width="100%">
 </div>
 
 <br>
 
-- **Gaya Semesta** (bawaan): nuansa luar angkasa dengan langit berbintang, nebula, orbit, dan animasi sambutan *"Welcome to My Chrome Universe"*. Warna aksen: Surya, Ion, Nova.
-- **Gaya Jalur**: terinspirasi rambu penunjuk jalan, datar dan tegas, dengan tata letak sendiri (pintu geser di layar kunci, palet alat di header editor). Warna aksen: Sinyal, Rel, Rambu.
-- **Tema:** Otomatis (mengikuti sistem), Terang ("langit fajar"), atau Gelap ("luar angkasa malam").
-- **Tingkat animasi:** Penuh, Seimbang, atau Minim. Pilihan Minim otomatis dipakai jika sistemmu meminta gerak dikurangi (*reduced motion*).
-- **Font dibundel di dalam ekstensi** (Plus Jakarta Sans, Unbounded, JetBrains Mono), jadi tidak ada permintaan ke Google Fonts atau CDN mana pun.
+- **Semesta style** (default): a space theme with a starry sky, nebulae, orbits and a *"Welcome to My Chrome Universe"* intro animation. Accent colours: Surya, Ion, Nova.
+- **Jalur style**: inspired by road signs, flat and bold, with its own layouts (sliding doors on the lock screen, the tool palette in the editor header). Accent colours: Sinyal, Rel, Rambu.
+- **Theme:** Auto (follows the system), Light ("dawn sky") or Dark ("night space").
+- **Motion level:** Full, Balanced or Minimal. Minimal is picked automatically when your system asks for *reduced motion*.
+- **Fonts ship inside the extension** (Plus Jakarta Sans, Unbounded, JetBrains Mono), so there are no requests to Google Fonts or any CDN.
 
 <details>
-<summary><b>Lihat halaman Pengaturan dan gaya Jalur lainnya</b></summary>
+<summary><b>See the Settings page and more of the Jalur style</b></summary>
 <br>
-<img src="assets/screenshots/settings.png" alt="Halaman Pengaturan" width="100%">
+<img src="assets/screenshots/settings.png" alt="Settings page" width="100%">
 <br><br>
-<img src="assets/screenshots/jalur-lock.png" alt="Layar kunci gaya Jalur" width="100%">
+<img src="assets/screenshots/jalur-lock.png" alt="Lock screen in the Jalur style" width="100%">
 <br><br>
-<img src="assets/screenshots/jalur-editor.png" alt="Editor screenshot gaya Jalur" width="100%">
+<img src="assets/screenshots/jalur-editor.png" alt="Screenshot editor in the Jalur style" width="100%">
 </details>
 
-Semua pengaturan ada di satu halaman (**Pengaturan**, ikon ⚙️ di popup), lengkap dengan pencarian dan indikator **Tersimpan**.
+All settings live on one page (**Settings**, the ⚙️ icon in the popup), with search and a **Saved** indicator.
 
 ---
 
-## ⌨️ Pintasan keyboard
+## ⌨️ Keyboard shortcuts
 
-| Pintasan | Aksi |
+| Shortcut | Action |
 |---|---|
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Kunci browser sekarang |
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Simpan semua tab di jendela ini sebagai koleksi |
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Simpan tab aktif ke koleksi "Disimpan" |
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Screenshot area |
-| *(atur sendiri)* | Tempel catatan baru di halaman ini |
-| <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> atau <kbd>/</kbd> | Palet perintah (di dashboard) |
-| `tm` + <kbd>Spasi</kbd> | Cari tab tersimpan dari address bar |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Lock the browser now |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Save every tab in this window as a collection |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Save the active tab to the "Saved" collection |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Area screenshot |
+| *(set your own)* | New sticky note on this page |
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd> | Command palette (on the dashboard) |
+| `tm` + <kbd>Space</kbd> | Search saved tabs from the address bar |
 
-Semua pintasan bisa diubah di `chrome://extensions/shortcuts`.
+Every shortcut can be changed at `chrome://extensions/shortcuts`.
 
-**Menu klik kanan:** *Blokir elemen…* · *Tab Manager* (Simpan tab ini, Simpan semua tab, Buka Tab Manager) · *Tempel catatan di sini* · *Screenshot…*
+**Right-click menu:** *Block element…* · *Tab Manager* (Save this tab, Save all tabs, Open Tab Manager) · *Stick a note here* · *Screenshot…*
 
 ---
 
-## 🔏 Privasi adalah fondasinya
+## 🔏 Privacy is the foundation
 
-### Di mana datamu disimpan
+### Where your data is kept
 
-Semuanya ada **di dalam profil Chrome-mu sendiri**:
+Everything stays **inside your own Chrome profile**:
 
-| Data | Tempat |
+| Data | Where |
 |---|---|
-| Tab tersimpan, catatan, pengaturan, filter pribadi, cache terjemahan | `chrome.storage.local` |
-| Status terkunci, tab yang sedang ditahan | `chrome.storage.session` (hilang saat Chrome ditutup) |
-| 5 screenshot terakhir | IndexedDB milik ekstensi |
-| Password Browser Lock | **Tidak disimpan**, hanya hash PBKDF2 |
+| Saved tabs, notes, settings, your filters, translation cache | `chrome.storage.local` |
+| Lock state, tabs being held while locked | `chrome.storage.session` (cleared when Chrome closes) |
+| The last 5 screenshots | The extension's own IndexedDB |
+| Browser Lock password | **Not stored**, only a PBKDF2 hash |
 
-MCU **tidak memakai** `chrome.storage.sync`, jadi datamu juga tidak ikut tersinkron ke akun Google. Untuk memindahkan data ke komputer lain, pakai fitur **Ekspor** di Tab Manager dan Catatan Tempel.
+MCU **does not use** `chrome.storage.sync`, so your data isn't synced to your Google account either. To move data to another computer, use **Export** in Tab Manager and Sticky Notes.
 
-### Ke mana saja MCU terhubung
+### Where MCU connects
 
-Hanya dua tujuan, dan tidak ada yang lain:
+Exactly two destinations, nothing else:
 
-| Tujuan | Kapan | Apa yang dikirim |
+| Destination | When | What is sent |
 |---|---|---|
-| **Feed filter iklan** (`mahalbangetid-beep.github.io/ad-blocker-filters`) | Sekali sehari, atau saat kamu klik **Perbarui sekarang**. Bisa dimatikan. | **Tidak ada data pribadi.** Hanya permintaan GET untuk mengunduh daftar filter terbaru. |
-| **API Anthropic** (`api.anthropic.com`) | **Hanya saat kamu mengklik** tombol terjemah atau ringkas, dan hanya jika kamu sudah mengisi API key. | Teks yang ingin kamu terjemahkan atau ringkas, bersama API key milikmu. |
+| **Ad filter feed** (`mahalbangetid-beep.github.io/ad-blocker-filters`) | Once a day, or when you click **Update now**. Can be turned off. | **No personal data.** Just GET requests that download the latest filter lists. |
+| **Anthropic API** (`api.anthropic.com`) | **Only when you click** a translate or summarize button, and only if you have entered an API key. | The text you want translated or summarized, together with your own API key. |
 
-Tidak ada analitik, telemetri, laporan error, iklan, atau kode dari luar. Ikon situs diambil dari cache favicon lokal Chrome.
+No analytics, telemetry, error reporting, ads or remote code. Site icons come from Chrome's local favicon cache.
 
-### Izin yang diminta, dan alasannya
+### Permissions requested, and why
 
-| Izin | Untuk apa |
+| Permission | What for |
 |---|---|
-| `declarativeNetRequest` | Memblokir iklan dan pelacak dengan mesin bawaan Chrome |
-| `storage`, `unlimitedStorage` | Menyimpan data secara lokal (daftar filter dan catatan bisa besar) |
-| `tabs`, `tabGroups` | Menyimpan, membuka, dan mengelompokkan tab; menutup tab saat browser dikunci |
-| `scripting` | Menampilkan catatan, pemilih elemen, alat screenshot, dan tombol terjemah di halaman |
-| `webNavigation` | Memunculkan ulang catatan saat kamu berpindah halaman di situs SPA |
-| `webRequest` | Dideklarasikan di manifest. Kode saat ini tidak memakainya; pemblokiran dilakukan oleh `declarativeNetRequest` |
-| `contextMenus` | Menu klik kanan |
-| `alarms` | Jadwal pembaruan filter harian |
-| `idle` | Kunci otomatis saat tidak aktif atau saat layar komputer dikunci |
-| `favicon` | Menampilkan ikon situs dari cache lokal Chrome |
-| `<all_urls>` | Memblokir iklan, menempel catatan, dan menampilkan tombol terjemah di situs mana pun |
-| `bookmarks` *(opsional)* | Hanya diminta saat kamu mengklik **Impor bookmark Chrome** |
+| `declarativeNetRequest` | Blocking ads and trackers with Chrome's built-in engine |
+| `storage`, `unlimitedStorage` | Keeping data locally (filter lists and notes can be large) |
+| `tabs`, `tabGroups` | Saving, opening and grouping tabs; closing tabs when the browser locks |
+| `scripting` | Showing notes, the element picker, screenshot tools and translate buttons on pages |
+| `webNavigation` | Bringing notes back when you move between pages on SPA sites |
+| `webRequest` | Declared in the manifest. The current code doesn't use it; blocking is done by `declarativeNetRequest` |
+| `contextMenus` | The right-click menu |
+| `alarms` | The daily filter update schedule |
+| `idle` | Auto-lock on inactivity or when the computer's screen locks |
+| `favicon` | Showing site icons from Chrome's local cache |
+| `<all_urls>` | Blocking ads, placing notes and showing translate buttons on any site |
+| `bookmarks` *(optional)* | Requested only when you click **Import Chrome bookmarks** |
 
 ---
 
-## ⚠️ Batasan yang perlu kamu tahu
+## ⚠️ Limits you should know
 
-Kami lebih suka jujur daripada menjanjikan berlebihan:
+We would rather be honest than overpromise:
 
-- **Browser Lock adalah kunci kenyamanan, bukan enkripsi.** Kunci ini mencegah orang lain memakai browsermu secara langsung. Namun orang yang paham teknis masih bisa melewatinya, misalnya dengan mematikan ekstensi, memakai profil Chrome lain, atau membaca file profil di disk. Jendela Incognito hanya ikut terkunci jika MCU diizinkan di Incognito.
-- **API key Claude disimpan tanpa enkripsi** di penyimpanan lokal ekstensi. Siapa pun yang bisa membuka profil Chrome-mu secara teknis bisa membacanya. Gunakan batas biaya harian dan jangan berbagi profil Chrome.
-- **Ad Blocker bukan uBlock Origin.** Karena batasan Manifest V3, sebagian sintaks filter tingkat lanjut tidak didukung; filter seperti itu dilewati dan jumlahnya ditampilkan. Pemblokiran iklan YouTube bergantung pada format pemutar YouTube saat ini dan bisa berhenti bekerja jika YouTube mengubahnya.
-- **Tombol terjemah di X, Reddit, dan WhatsApp Web** bergantung pada struktur halaman situs tersebut. Jika situsnya berubah, tombolnya bisa hilang sampai MCU diperbarui. Terjemahan YouTube hanya untuk `www.youtube.com` (bukan Shorts, embed, atau m.youtube.com).
-- **Tidak ada sinkronisasi antarperangkat** (memang disengaja). Gunakan ekspor/impor untuk memindahkan data.
-- **Menghapus ekstensi menghapus semua datanya.** Ekspor dulu tab dan catatanmu sebelum uninstall.
+- **Browser Lock is a convenience lock, not encryption.** It stops other people from using your browser directly. Someone with technical know-how can still get around it, for example by disabling the extension, using another Chrome profile or reading the profile files on disk. Incognito windows are only locked if MCU is allowed in Incognito.
+- **The Claude API key is stored unencrypted** in the extension's local storage. Anyone who can open your Chrome profile can technically read it. Use the daily spending cap and don't share your Chrome profile.
+- **The Ad Blocker is not uBlock Origin.** Because of Manifest V3 limits, some advanced filter syntax isn't supported; such filters are skipped and counted. YouTube ad blocking depends on YouTube's current player format and can stop working if YouTube changes it.
+- **Translate buttons on X, Reddit and WhatsApp Web** depend on those sites' page structure. If a site changes, its button may disappear until MCU is updated. YouTube translation works on `www.youtube.com` only (not Shorts, embeds or m.youtube.com).
+- **No sync between devices** (on purpose). Use export/import to move your data.
+- **Removing the extension deletes all of its data.** Export your tabs and notes before uninstalling.
 
 ---
 
 ## ❓ FAQ
 
 <details>
-<summary><b>Apakah MCU benar-benar gratis?</b></summary>
+<summary><b>Is MCU really free?</b></summary>
 <br>
-Ya. MCU gratis, open source (GPLv3), tanpa iklan, dan tanpa versi berbayar. Satu-satunya biaya yang mungkin muncul adalah pemakaian API Claude jika kamu memakai fitur terjemah, dan itu dibayar langsung ke Anthropic dari akunmu sendiri.
+Yes. MCU is free, open source (GPLv3), ad-free, and has no paid tier. The only possible cost is Claude API usage if you use translation, and you pay that to Anthropic directly from your own account.
 </details>
 
 <details>
-<summary><b>Apakah saya harus memakai semua modul?</b></summary>
+<summary><b>Do I have to use every module?</b></summary>
 <br>
-Tidak. Matikan modul yang tidak kamu perlukan dari popup. Satu pengecualian: Browser Lock meminta password dibuat saat instalasi pertama. Setelah itu kamu bisa mematikannya (dengan memasukkan password tersebut).
+No. Switch off the modules you don't need from the popup. One exception: Browser Lock asks you to create a password on first install. After that you can switch it off (by entering that password).
 </details>
 
 <details>
-<summary><b>Saya lupa password dan kode pemulihan. Bagaimana?</b></summary>
+<summary><b>I forgot my password and my recovery code. What now?</b></summary>
 <br>
-Tanpa keduanya, MCU tidak bisa dibuka. Yang bisa dilakukan hanyalah menghapus lalu memasang ulang ekstensi, dan <b>semua data MCU akan hilang</b>. Karena itu simpan kode pemulihan di tempat aman dan rutin ekspor data penting.
+Without either, MCU can't be unlocked. The only way out is to remove and reinstall the extension, and <b>all MCU data will be lost</b>. Keep your recovery code somewhere safe and export important data regularly.
 </details>
 
 <details>
-<summary><b>Kenapa New Tab saya berubah?</b></summary>
+<summary><b>Why did my New Tab page change?</b></summary>
 <br>
-Tab Manager menggantikan halaman New Tab dengan dashboard. Ini bagian dari cara kerja modul Tab Manager.
+Tab Manager replaces the New Tab page with its dashboard. That is how the Tab Manager module works.
 </details>
 
 <details>
-<summary><b>Kenapa harus pakai API key sendiri untuk terjemahan?</b></summary>
+<summary><b>Why do I need my own API key for translation?</b></summary>
 <br>
-Supaya tidak ada server perantara yang ikut melihat teksmu. Dengan key milikmu sendiri, teks dikirim langsung dari browser ke Anthropic, dan hanya saat kamu mengklik.
+So that no middleman server ever sees your text. With your own key, text goes straight from your browser to Anthropic, and only when you click.
 </details>
 
 <details>
-<summary><b>Apakah bisa di Edge, Brave, atau Opera?</b></summary>
+<summary><b>Does it work in Edge, Brave or Opera?</b></summary>
 <br>
-MCU dibuat dan diuji di Google Chrome. Browser berbasis Chromium versi 121+ umumnya bisa memuat ekstensi ini dengan cara yang sama (Load unpacked), tetapi belum diuji secara resmi.
+MCU is built and tested in Google Chrome. Chromium-based browsers version 121+ can usually load it the same way (Load unpacked), but they haven't been officially tested.
 </details>
 
 <details>
-<summary><b>Bagaimana cara memperbarui MCU?</b></summary>
+<summary><b>How do I update MCU?</b></summary>
 <br>
-Jika memasang lewat ZIP: unduh rilis terbaru, ganti isi folder lama dengan yang baru (folder dan lokasinya tetap sama), lalu klik ↻ di <code>chrome://extensions</code>. Datamu tetap aman selama ekstensi tidak dihapus. Jika memakai Git: <code>git pull</code> lalu ↻.
+If you installed from the ZIP: download the latest release, replace the contents of your old folder with the new files (same folder, same location), then click ↻ in <code>chrome://extensions</code>. Your data stays safe as long as the extension isn't removed. If you use Git: <code>git pull</code>, then ↻.
 </details>
 
 ---
 
-## 🛠️ Untuk pengembang
+## 🛠️ For developers
 
-MCU ditulis dengan **JavaScript murni (ES modules), HTML, dan CSS**, tanpa framework, bundler, atau langkah build. Folder root repo adalah folder ekstensinya.
+MCU is written in **plain JavaScript (ES modules), HTML and CSS**, with no framework, bundler or build step. The repo root is the extension folder.
 
 ```
 my-chrome-universe/
 ├── manifest.json          # Manifest V3
-├── background.js          # Service worker: memuat background tiap modul
-├── popup.* · options.*    # Popup dan halaman Pengaturan
-├── core/                  # Daftar modul, gerbang kunci, menu klik kanan, utilitas bersama
-├── ui/                    # Token desain, gaya Semesta/Jalur, ikon, animasi, font
+├── background.js          # Service worker: loads each module's background
+├── popup.* · options.*    # Popup and Settings page
+├── core/                  # Module registry, lock gate, context menus, shared helpers
+├── ui/                    # Design tokens, Semesta/Jalur styles, icons, motion, fonts
 ├── modules/
-│   ├── adblock/           # Ad Blocker: aturan DNR, filter kosmetik, pemilih elemen, YouTube
-│   ├── tabs/              # Tab Manager dan dashboard New Tab
-│   ├── notes/             # Catatan Tempel
-│   ├── translate/         # Terjemah & Ringkas
-│   ├── shot/              # Screenshot dan editor
-│   ├── unlock/            # Buka Klik Kanan
+│   ├── adblock/           # Ad Blocker: DNR rules, cosmetic filters, element picker, YouTube
+│   ├── tabs/              # Tab Manager and the New Tab dashboard
+│   ├── notes/             # Sticky Notes
+│   ├── translate/         # Translate & Summarize
+│   ├── shot/              # Screenshot and editor
+│   ├── unlock/            # Right-Click Unlock
 │   └── lock/              # Browser Lock
-└── tools/shots/           # Uji tangkapan layar (Playwright)
+└── tools/shots/           # Screenshot tests (Playwright)
 ```
 
-**Self-check** (Node.js 20+, tanpa dependensi):
+**Self-checks** (Node.js 20+, no dependencies):
 
 ```bash
-for f in $(git ls-files '*.check.mjs'); do node "$f" || echo "GAGAL: $f"; done
+for f in $(git ls-files '*.check.mjs'); do node "$f" || echo "FAILED: $f"; done
 ```
 
-**Uji tampilan** dengan Playwright (membandingkan piksel dengan baseline gaya Semesta):
+**Visual tests** with Playwright (pixel comparison against the Semesta baselines):
 
 ```bash
 npm --prefix tools/shots install
@@ -492,39 +497,39 @@ npx --prefix tools/shots playwright install chromium
 npm --prefix tools/shots test
 ```
 
-**Membuat ZIP rilis** (folder `tools/`, `docs/`, dan `assets/` otomatis dikecualikan lewat `.gitattributes`):
+**Building the release ZIP** (`tools/`, `docs/` and `assets/` are left out automatically via `.gitattributes`):
 
 ```bash
 git archive --format=zip --prefix=my-chrome-universe/ -o my-chrome-universe.zip HEAD
 ```
 
-### Kontribusi
+### Contributing
 
-Laporan bug dan pull request sangat diterima. Sebelum mengirim PR:
+Bug reports and pull requests are very welcome. Before you send a PR:
 
-1. Jaga prinsip privasi: **tidak ada** telemetri, akun, kode dari luar, atau permintaan jaringan baru tanpa alasan yang jelas dan terdokumentasi di README ini.
-2. Jalankan self-check di atas.
-3. Untuk perubahan tampilan, sertakan screenshot sebelum dan sesudah.
+1. Keep the privacy promise: **no** telemetry, accounts, remote code, or new network requests without a clear reason documented in this README.
+2. Run the self-checks above.
+3. For visual changes, include before and after screenshots.
 
 ---
 
-## 📜 Lisensi dan kredit
+## 📜 License and credits
 
-My Chrome Universe dirilis di bawah lisensi **[GNU General Public License v3.0](LICENSE.txt)**.
+My Chrome Universe is released under the **[GNU General Public License v3.0](LICENSE.txt)**.
 
-Terima kasih kepada para pengelola daftar filter yang menjadi dasar Ad Blocker:
+Thanks to the maintainers of the filter lists the Ad Blocker is built on:
 [EasyList & EasyPrivacy](https://easylist.to/) (GPLv3 / CC BY-SA 3.0) ·
 [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) (GPLv3) ·
 [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) (GPLv3) ·
 [ABP Anti-Circumvention](https://github.com/abp-filters/abp-filters-anti-cv) (CC BY-SA 3.0) ·
-ABPindo dan AdBlockID ·
+ABPindo and AdBlockID ·
 Fanboy Annoyance & Cookie Notices ·
 NoCoin.
-Daftar lengkap sumber dan lisensinya ada di **Pengaturan → Ad Blocker → Cara kerja dan sumber filter**.
+The full list of sources and their licenses is in **Settings → Ad Blocker → How it works and filter sources**.
 
-Font: [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), [Unbounded](https://github.com/googlefonts/unbounded), dan [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), semuanya di bawah [SIL Open Font License](ui/fonts/OFL.txt).
+Fonts: [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), [Unbounded](https://github.com/googlefonts/unbounded) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), all under the [SIL Open Font License](ui/fonts/OFL.txt).
 
 <div align="center">
 <br>
-<sub>Dibuat dengan 🪐 untuk browsing yang tenang, rapi, dan pribadi.</sub>
+<sub>Made with 🪐 for calm, tidy, private browsing.</sub>
 </div>
