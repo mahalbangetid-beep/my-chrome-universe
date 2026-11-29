@@ -371,5 +371,25 @@
     "en": "cache clear delete hapus",
     "id": "cache hapus",
     "note": "Search keywords, both languages"
+  },
+  "tr_err_key_locked": {
+    "en": "Unlock the browser first.",
+    "id": "Buka kunci browser dulu."
+  },
+  "tr_key_unprotected": {
+    "en": "Your API key is stored unencrypted because Browser Lock is off. Turn on Browser Lock to encrypt it.",
+    "id": "API key disimpan tanpa enkripsi karena Browser Lock mati. Nyalakan Browser Lock untuk mengenkripsinya."
+  },
+  "tr_key_protected": {
+    "en": "Your API key is encrypted with your Browser Lock password.",
+    "id": "API key dienkripsi dengan password Browser Lock."
+  },
+  "tr_key_cleared": {
+    "en": "Your API key was removed because it could not be decrypted after recovery. Enter it again.",
+    "id": "API key dihapus karena tidak bisa didekripsi setelah pemulihan. Masukkan lagi."
+  },
+  "tr_key_pending": {
+    "en": "Your API key will be encrypted the next time you unlock the browser with your password.",
+    "id": "API key akan dienkripsi setelah browser dibuka dengan password berikutnya."
   }
 }

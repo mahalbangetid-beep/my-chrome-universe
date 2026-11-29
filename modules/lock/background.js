@@ -3,6 +3,7 @@ import { guardAction, lockStatus, messageAllowed, senderAllowed, LOCK_PATH, SETU
 import { isModuleEnabled, setModuleState } from '../../core/modules.js';
 import { WELCOME_KEY } from '../../ui/appearance.js';
 import { t } from '../../core/i18n.js';
+import * as vault from '../../core/vault.js';
 
 const LOCK_URL = chrome.runtime.getURL(LOCK_PATH);
 const SETUP_URL = chrome.runtime.getURL(SETUP_PATH);
@@ -18,7 +19,8 @@ const DEFAULT_SETTINGS = { idleMinutes: 0, lockOnScreenLock: true };
 // Storage layout (all keys prefixed "lock:"):
 //   local:   lock:auth (password record), lock:recovery (recovery code record),
 //            lock:settings, lock:failures, lock:lockoutUntil
-//   session: lock:unlocked (cleared when the browser closes, so every startup is locked), lock:savedTabs,
+//            vault:wrapPw + vault:wrapCode (the API key's data key, wrapped; core/vault.js)
+//   session: vault:dek (the data key while unlocked), lock:unlocked (cleared when the browser closes, so every startup is locked), lock:savedTabs,
 //            lock:handoffPending + lock:firstRestored (unlock handoff to the dashboard not finished yet)
 // The on/off switch lives in core:modules (core/modules.js); core/gate.js derives the status.
 // Lock state lives in storage rather than in service-worker variables because
@@ -135,6 +137,7 @@ async function quarantine(tab) {
 async function lock() {
   if (!(await getAuth()) || !(await isModuleEnabled('lock'))) return false;
   await chrome.storage.session.set({ 'lock:unlocked': false });
+  await vault.lock(vault.chromeStore());
   // A manual or idle lock never plays the startup welcome (even if it was never consumed).
   await chrome.storage.session.remove(['lock:handoffPending', 'lock:firstRestored', WELCOME_KEY]);
   await sweep();
@@ -284,14 +287,17 @@ function checkSecret(secret, key, onSuccess) {
 const checkPassword = (password) => checkSecret(password, 'lock:auth');
 
 // Stores a fresh recovery code (hash only, written together with `extra`) and returns
-// the plain code, to be shown once.
-async function rotateRecoveryCode(extra = {}) {
+// the plain code, to be shown once. `vaultStep(normalizedCode)` runs first and wraps the API key's
+// data key with the new code; keyCleared says the recovery lost an encrypted API key.
+async function rotateRecoveryCode(extra = {}, vaultStep) {
   const recoveryCode = generateRecoveryCode();
+  const normalized = normalizeRecoveryCode(recoveryCode);
+  const stepped = vaultStep ? await vaultStep(normalized) : null;
   await chrome.storage.local.set({
     ...extra,
-    'lock:recovery': await createPasswordRecord(normalizeRecoveryCode(recoveryCode)),
+    'lock:recovery': await createPasswordRecord(normalized),
   });
-  return { recoveryCode };
+  return stepped?.cleared ? { recoveryCode, keyCleared: true } : { recoveryCode };
 }
 
 // Settings pages show these instead of the raw checkPassword codes.
@@ -346,15 +352,26 @@ const handlers = {
         'lock:auth': await createPasswordRecord(password),
         'lock:failures': 0,
         'lock:lockoutUntil': 0,
-      });
+      }, (code) => vault.setup(vault.chromeStore(), password, code));
       await chrome.storage.session.set({ 'lock:unlocked': true });
+      if (await isModuleEnabled('lock')) await vault.encryptKey(vault.chromeStore());
       return { ok: true, recoveryCode };
     });
   },
 
   async 'lock:unlock'({ password }) {
     if (!(await isLocked())) return { ok: true };
-    const result = await checkPassword(password);
+    // The data key is unwrapped alongside the password check (two PBKDF2 runs in parallel) but used only if the
+    // password verified; a failure there must never block the unlock.
+    const store = vault.chromeStore();
+    const opening = vault.openDek(store, password).catch(() => null);
+    const result = await checkSecret(password, 'lock:auth', async () => {
+      try {
+        const opened = await opening;
+        if (opened && (await vault.finishUnlock(store, password, opened)).ok && (await isModuleEnabled('lock'))) await vault.encryptKey(store);
+      } catch {}
+      return {};
+    });
     if (result.ok) {
       await chrome.storage.session.set({ 'lock:unlocked': true });
       restoreTabs();
@@ -371,13 +388,16 @@ const handlers = {
     const invalid = validateNewPassword(password, confirm);
     if (invalid) return { ok: false, error: invalid };
     // One write, so the used code can never outlive the password change.
-    return checkSecret(normalizeRecoveryCode(code), 'lock:recovery', async () =>
-      rotateRecoveryCode({ 'lock:auth': await createPasswordRecord(password) }));
+    const oldCode = normalizeRecoveryCode(code);
+    return checkSecret(oldCode, 'lock:recovery', async () =>
+      rotateRecoveryCode({ 'lock:auth': await createPasswordRecord(password) },
+        (newCode) => vault.recover(vault.chromeStore(), oldCode, password, newCode)));
   },
 
   async 'lock:newRecoveryCode'({ current }) {
     if ((await lockStatus()) !== 'open') return { ok: false, error: t('lk_err_locked') };
-    const check = await checkSecret(current, 'lock:auth', () => rotateRecoveryCode());
+    const check = await checkSecret(current, 'lock:auth', () =>
+      rotateRecoveryCode({}, (code) => vault.setWrapCode(vault.chromeStore(), current, code)));
     return check.ok ? check : currentPasswordError(check);
   },
 
@@ -388,12 +408,14 @@ const handlers = {
     const check = await checkSecret(current, 'lock:auth', async () => {
       const invalid = validateNewPassword(password, confirm);
       if (invalid) return { invalid };
+      // Before the password is written: a wrap that cannot be rewrapped drops the encrypted key (keyCleared).
+      const { cleared } = await vault.changePassword(vault.chromeStore(), current, password);
       await chrome.storage.local.set({ 'lock:auth': await createPasswordRecord(password) });
-      return {};
+      return { cleared };
     });
     if (!check.ok) return currentPasswordError(check);
     if (check.invalid) return { ok: false, error: check.invalid };
-    return { ok: true };
+    return check.cleared ? { ok: true, keyCleared: true } : { ok: true };
   },
 
   // Turning the lock off needs the current password (same throttle as unlocking); the
@@ -402,14 +424,20 @@ const handlers = {
     if (typeof enabled !== 'boolean') return { ok: false, error: t('lk_err_invalid') };
     if (await isLocked()) return { ok: false, error: t('lk_err_locked') };
     if (!(await getAuth())) return { ok: false, error: t('lk_err_create_first') };
+    let keyCleared = false;
     if (!enabled) {
       const check = await checkPassword(current);
       if (!check.ok) return currentPasswordError(check);
+      // Lock off: the API key goes back to plain storage (the settings page warns about it).
+      const opened = await vault.decryptKey(vault.chromeStore(), current);
+      if (!opened.ok) return { ok: false, error: t('lk_err_key_decrypt') };
+      keyCleared = Boolean(opened.cleared);
     } else {
       await chrome.storage.session.set({ 'lock:unlocked': true });
+      await vault.encryptKey(vault.chromeStore()); // no data key yet: encrypted at the next unlock
     }
     await setModuleState('lock', enabled);
-    return { ok: true, enabled };
+    return keyCleared ? { ok: true, enabled, keyCleared } : { ok: true, enabled };
   },
 
   async 'lock:saveSettings'({ settings }) {

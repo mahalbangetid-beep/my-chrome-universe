@@ -1,7 +1,7 @@
 // Translate & summarize service worker: the only holder of the API key and the only writer of tr:*
 // data. Content scripts send text; the page URL always comes from the sender, never the message.
 import {
-  SETTINGS_KEY, KEY_KEY, SPEND_KEY, CACHE_INDEX_KEY, CACHE_PREFIX, LIMITS,
+  SETTINGS_KEY, SPEND_KEY, CACHE_INDEX_KEY, CACHE_PREFIX, LIMITS,
   cleanSettings, settingsToStore, defaultLang, validLines, chunk, chunkByChars, ytChunkKey, articleKey, canonicalVideoUrl, today, budgetAllows, addSpend, touchIndex,
 } from './store.js';
 import { translateBatch, summarize } from './api.js';
@@ -10,6 +10,7 @@ import { addNote } from '../notes/background.js';
 import { isModuleEnabled, onModuleStatesChanged } from '../../core/modules.js';
 import { messageAllowed, senderAllowed } from '../../core/gate.js';
 import { t } from '../../core/i18n.js';
+import * as vault from '../../core/vault.js';
 import { APPEARANCE_KEY, readAppearance, sheetHref } from '../../ui/appearance.js';
 
 // Stored in the note text, so old notes of either language still count as "already summarized".
@@ -59,8 +60,10 @@ const RESERVE_USD = 0.01;
 
 // API key and today's budget, checked before every paid call; call release() after charge().
 async function ready(settings) {
-  const apiKey = await getOne(KEY_KEY);
-  if (!apiKey) return { ok: false, error: t('tr_err_need_key') };
+  // Encrypted with the Browser Lock password: readable only while the browser is unlocked (core/vault.js).
+  const stored = await vault.readKey(vault.chromeStore());
+  if (!stored.ok) return { ok: false, error: t(stored.error === 'locked' ? 'tr_err_key_locked' : 'tr_err_need_key') };
+  const apiKey = stored.key;
   if (!budgetAllows(await getOne(SPEND_KEY), settings.dailyUsd - reserved)) return { ok: false, error: t('tr_err_limit') };
   reserved += RESERVE_USD;
   return { ok: true, apiKey, release: () => { reserved -= RESERVE_USD; } };
@@ -253,11 +256,15 @@ export const handlers = {
   // ----- from the popup panel and the settings page -----
 
   async 'tr:getState'({ tabId } = {}) {
-    const [settings, apiKey, spend] = await Promise.all([readSettings(), getOne(KEY_KEY), getOne(SPEND_KEY)]);
+    const store = vault.chromeStore();
+    const [settings, info, stored, lockOn, spend] = await Promise.all([
+      readSettings(), vault.keyInfo(store), vault.readKey(store), isModuleEnabled('lock'), getOne(SPEND_KEY),
+    ]);
+    const apiKey = stored.ok ? stored.key : '';
     const tab = tabId != null ? await chrome.tabs.get(tabId).catch(() => null) : null;
     const host = tab && pageKey(tab.url) ? hostOf(tab.url) : '';
     return {
-      ok: true, settings, hasKey: !!apiKey, maskedKey: apiKey ? `${apiKey.slice(0, 7)}…${apiKey.slice(-4)}` : '',
+      ok: true, settings, hasKey: info.hasKey, keyProtected: info.protected, keyCleared: info.cleared, lockOn, maskedKey: apiKey ? `${apiKey.slice(0, 7)}…${apiKey.slice(-4)}` : '',
       spendToday: spend?.day === today() ? spend.usd : 0, host, siteExcluded: !!host && settings.excludedSites.includes(host),
     };
   },
@@ -274,12 +281,12 @@ export const handlers = {
 
   async 'tr:setKey'({ key }) {
     if (key === '') {
-      await chrome.storage.local.remove(KEY_KEY);
+      await vault.clearKey(vault.chromeStore());
       return { ok: true };
     }
     const k = typeof key === 'string' ? key.trim() : '';
     if (k.length < 20 || k.length > 300 || /\s/.test(k)) return { ok: false, error: t('tr_err_bad_key') };
-    await chrome.storage.local.set({ [KEY_KEY]: k });
+    await vault.saveKey(vault.chromeStore(), k, await isModuleEnabled('lock'));
     return { ok: true };
   },
 

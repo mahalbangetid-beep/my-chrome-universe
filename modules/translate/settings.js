@@ -35,10 +35,18 @@ export async function render(root, ctx) {
   });
   const keySave = button(t('tr_key_save'), { id: 'tr-key-save', ic: 'check', cls: 'btn primary sm rp' });
   const keyClear = button(t('tr_key_clear'), { id: 'tr-key-clear', ic: 'trash', cls: 'btn ghost danger sm rp' });
+  // One line under the key row: the notice after a recovery lost the key, the warning while Browser Lock is off, or the encrypted note.
+  const keyNote = h('span', { class: 'item-desc', id: 'tr-key-note' });
+  keyItem.querySelector('.item-text').insertBefore(keyNote, rowMsg(keyItem));
   const paintKey = () => {
     keyInput.value = '';
-    keyInput.placeholder = state.hasKey ? t('tr_key_saved', state.maskedKey) : 'sk-ant-…';
+    keyInput.placeholder = state.hasKey ? t('tr_key_saved', state.maskedKey || '••••') : 'sk-ant-…';
     keyClear.disabled = !state.hasKey;
+    keyNote.textContent = state.keyCleared ? t('tr_key_cleared')
+      : !state.hasKey ? ''
+        : state.keyProtected ? t('tr_key_protected')
+          : state.lockOn ? t('tr_key_pending') : t('tr_key_unprotected');
+    keyNote.hidden = !keyNote.textContent; // no text, no space: the row keeps its height
   };
   const setKey = async (key) => {
     showMsg(rowMsg(keyItem), '');
@@ -109,7 +117,7 @@ export async function render(root, ctx) {
     extra: t('tr_cache_extra'),
   });
 
-  const style = h('style', {}, '.tr-key-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tr-key-row .input{flex:1;min-width:180px}'
+  const style = h('style', {}, '#tr-key-note[hidden]{display:none}.tr-key-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tr-key-row .input{flex:1;min-width:180px}'
     + '.tr-sites{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:0;list-style:none}.tr-sites li{display:flex;justify-content:space-between;align-items:center;gap:8px}');
   tagRows({ key: keyItem, lang: langItem, cap: capItem, subtitles: subRow, articles: artRow, sites: sitesItem, cache: cacheItem });
   root.replaceChildren(style, keyItem, langItem, capItem, subRow.item, artRow.item, sitesItem, cacheItem);

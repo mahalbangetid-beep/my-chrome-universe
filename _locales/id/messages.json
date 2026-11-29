@@ -918,6 +918,9 @@
   "lk_err_invalid": {
     "message": "Permintaan tidak valid."
   },
+  "lk_err_key_decrypt": {
+    "message": "API key tidak bisa dibuka. Buka kunci browser dulu, lalu coba lagi."
+  },
   "lk_err_lock_failed": {
     "message": "Gagal mengunci browser"
   },
@@ -3400,6 +3403,9 @@
   "tr_err_interrupted": {
     "message": "Jawaban terputus."
   },
+  "tr_err_key_locked": {
+    "message": "Buka kunci browser dulu."
+  },
   "tr_err_key_no_access": {
     "message": "API key tidak punya akses."
   },
@@ -3480,11 +3486,20 @@
   "tr_key_clear": {
     "message": "Hapus"
   },
+  "tr_key_cleared": {
+    "message": "API key dihapus karena tidak bisa didekripsi setelah pemulihan. Masukkan lagi."
+  },
   "tr_key_desc": {
     "message": "Disimpan hanya di browser ini dan hanya dipakai oleh extension untuk memanggil Claude. Jangan bagikan profil Chrome ini."
   },
   "tr_key_extra": {
     "message": "api key kunci anthropic claude"
+  },
+  "tr_key_pending": {
+    "message": "API key akan dienkripsi setelah browser dibuka dengan password berikutnya."
+  },
+  "tr_key_protected": {
+    "message": "API key dienkripsi dengan password Browser Lock."
   },
   "tr_key_save": {
     "message": "Simpan"
@@ -3499,6 +3514,9 @@
   },
   "tr_key_title": {
     "message": "API key Claude"
+  },
+  "tr_key_unprotected": {
+    "message": "API key disimpan tanpa enkripsi karena Browser Lock mati. Nyalakan Browser Lock untuk mengenkripsinya."
   },
   "tr_lang_desc": {
     "message": "Subtitle, ringkasan, dan artikel diterjemahkan ke bahasa ini."

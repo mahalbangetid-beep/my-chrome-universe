@@ -367,6 +367,7 @@ Semuanya ada **di dalam profil Chrome-mu sendiri**:
 | Status terkunci, tab yang sedang ditahan | `chrome.storage.session` (hilang saat Chrome ditutup) |
 | 5 screenshot terakhir | IndexedDB milik ekstensi |
 | Password Browser Lock | **Tidak disimpan**, hanya hash PBKDF2 |
+| API key Claude | **Dienkripsi** (AES-GCM) dengan kunci yang dibuka oleh password Browser Lock; hanya bisa dibaca saat browser tidak terkunci |
 
 MCU **tidak memakai** `chrome.storage.sync`, jadi datamu juga tidak ikut tersinkron ke akun Google. Untuk memindahkan data ke komputer lain, pakai fitur **Ekspor** di Tab Manager dan Catatan Tempel.
 
@@ -404,12 +405,24 @@ Tidak ada analitik, telemetri, laporan error, iklan, atau kode dari luar. Ikon s
 
 Kami lebih suka jujur daripada menjanjikan berlebihan:
 
-- **Browser Lock adalah kunci kenyamanan, bukan enkripsi.** Kunci ini mencegah orang lain memakai browsermu secara langsung. Namun orang yang paham teknis masih bisa melewatinya, misalnya dengan mematikan ekstensi, memakai profil Chrome lain, atau membaca file profil di disk. Jendela Incognito hanya ikut terkunci jika MCU diizinkan di Incognito.
-- **API key Claude disimpan tanpa enkripsi** di penyimpanan lokal ekstensi. Siapa pun yang bisa membuka profil Chrome-mu secara teknis bisa membacanya. Gunakan batas biaya harian dan jangan berbagi profil Chrome.
+- **Browser Lock mengunci browser, bukan komputer.** Kunci ini mencegah orang lain memakai browsermu secara langsung, tetapi orang yang paham teknis masih bisa mematikan ekstensi, memakai profil Chrome lain, atau membaca file Chrome sendiri di disk (riwayat, cookie, password tersimpan). Untuk perlindungan sungguhan, [kunci juga komputernya](#%EF%B8%8F-kunci-komputernya-bukan-hanya-browsernya). Jendela Incognito hanya ikut terkunci jika MCU diizinkan di Incognito.
+- **API key Claude dienkripsi dengan password Browser Lock** dan hanya bisa dibaca saat browser tidak terkunci. Jika Browser Lock dimatikan, key kembali disimpan tanpa enkripsi dan Pengaturan menampilkan peringatan. Jika password di-reset dengan kode pemulihan, key tetap bisa dibaca.
 - **Ad Blocker bukan uBlock Origin.** Karena batasan Manifest V3, sebagian sintaks filter tingkat lanjut tidak didukung; filter seperti itu dilewati dan jumlahnya ditampilkan. Pemblokiran iklan YouTube bergantung pada format pemutar YouTube saat ini dan bisa berhenti bekerja jika YouTube mengubahnya.
 - **Tombol terjemah di X, Reddit, dan WhatsApp Web** bergantung pada struktur halaman situs tersebut. Jika situsnya berubah, tombolnya bisa hilang sampai MCU diperbarui. Terjemahan YouTube hanya untuk `www.youtube.com` (bukan Shorts, embed, atau m.youtube.com).
 - **Tidak ada sinkronisasi antarperangkat** (memang disengaja). Gunakan ekspor/impor untuk memindahkan data.
 - **Menghapus ekstensi menghapus semua datanya.** Ekspor dulu tab dan catatanmu sebelum uninstall.
+
+### 🛡️ Kunci komputernya, bukan hanya browsernya
+
+Browser Lock menjaga browsermu dari orang lain. Untuk melindungi **semua** yang disimpan Chrome (riwayat, password tersimpan, cookie, dan data MCU) dari orang yang bisa mengakses file di komputermu, lindungi komputernya:
+
+1. **Pakai password untuk akun komputer**, dan jangan berbagi akun. Buat akun terpisah (atau akun tamu) untuk orang lain yang memakai komputer itu.
+2. **Nyalakan kunci layar otomatis** setelah beberapa menit tidak dipakai, dan kunci layar saat meninggalkan komputer (<kbd>Super</kbd>+<kbd>L</kbd> di Linux dan Windows, <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>Q</kbd> di macOS). Pengaturan MCU "Kunci saat layar komputer dikunci" lalu ikut mengunci browser di saat yang sama.
+3. **Enkripsi disk**, supaya laptop yang dicuri atau hardisk yang dicabut tidak membocorkan apa pun:
+   - **Windows:** BitLocker atau Device Encryption (Settings → Privacy & security → Device encryption).
+   - **macOS:** FileVault (System Settings → Privacy & Security → FileVault).
+   - **Linux:** pilih *Encrypt the new installation* (LUKS) saat instal. Di sistem yang sudah terpasang, caranya backup lalu instal ulang, atau folder home terenkripsi.
+4. **Simpan kode pemulihan di luar komputer**, misalnya di kertas atau di pengelola password di HP.
 
 ---
 

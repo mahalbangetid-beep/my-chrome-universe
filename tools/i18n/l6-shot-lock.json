@@ -750,5 +750,9 @@
   "lk_none_desc": {
     "en": "Set a password first so the browser can be locked.",
     "id": "Atur password dulu agar browser bisa dikunci."
+  },
+  "lk_err_key_decrypt": {
+    "en": "Couldn't open your API key. Unlock the browser first, then try again.",
+    "id": "API key tidak bisa dibuka. Buka kunci browser dulu, lalu coba lagi."
   }
 }

@@ -367,6 +367,7 @@ Everything stays **inside your own Chrome profile**:
 | Lock state, tabs being held while locked | `chrome.storage.session` (cleared when Chrome closes) |
 | The last 5 screenshots | The extension's own IndexedDB |
 | Browser Lock password | **Not stored**, only a PBKDF2 hash |
+| Claude API key | **Encrypted** (AES-GCM) with a key unlocked by your Browser Lock password; readable only while the browser is unlocked |
 
 MCU **does not use** `chrome.storage.sync`, so your data isn't synced to your Google account either. To move data to another computer, use **Export** in Tab Manager and Sticky Notes.
 
@@ -404,12 +405,24 @@ No analytics, telemetry, error reporting, ads or remote code. Site icons come fr
 
 We would rather be honest than overpromise:
 
-- **Browser Lock is a convenience lock, not encryption.** It stops other people from using your browser directly. Someone with technical know-how can still get around it, for example by disabling the extension, using another Chrome profile or reading the profile files on disk. Incognito windows are only locked if MCU is allowed in Incognito.
-- **The Claude API key is stored unencrypted** in the extension's local storage. Anyone who can open your Chrome profile can technically read it. Use the daily spending cap and don't share your Chrome profile.
+- **Browser Lock locks the browser, not the computer.** It stops other people from using your browser directly, but someone with technical know-how can still disable the extension, use another Chrome profile or read Chrome's own files on disk (history, cookies, saved passwords). For real protection, also [lock the computer itself](#%EF%B8%8F-lock-the-computer-not-just-the-browser). Incognito windows are only locked if MCU is allowed in Incognito.
+- **The Claude API key is encrypted with your Browser Lock password** and can only be read while the browser is unlocked. If you turn Browser Lock off, the key is stored unencrypted again and Settings shows a warning. If you reset your password with the recovery code, the key stays readable.
 - **The Ad Blocker is not uBlock Origin.** Because of Manifest V3 limits, some advanced filter syntax isn't supported; such filters are skipped and counted. YouTube ad blocking depends on YouTube's current player format and can stop working if YouTube changes it.
 - **Translate buttons on X, Reddit and WhatsApp Web** depend on those sites' page structure. If a site changes, its button may disappear until MCU is updated. YouTube translation works on `www.youtube.com` only (not Shorts, embeds or m.youtube.com).
 - **No sync between devices** (on purpose). Use export/import to move your data.
 - **Removing the extension deletes all of its data.** Export your tabs and notes before uninstalling.
+
+### 🛡️ Lock the computer, not just the browser
+
+Browser Lock keeps people out of your browser. To protect **everything** Chrome stores (history, saved passwords, cookies and MCU's own data) against someone who can reach your files, protect the computer itself:
+
+1. **Give your computer account a password**, and don't share the account. Create a separate account (or a guest account) for anyone else who uses the machine.
+2. **Turn on automatic screen lock** after a few minutes of inactivity, and lock the screen when you walk away (<kbd>Super</kbd>+<kbd>L</kbd> on Linux and Windows, <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>Q</kbd> on macOS). MCU's "Lock when screen locks" setting then locks the browser at the same moment.
+3. **Encrypt the disk**, so a stolen laptop or a removed drive gives away nothing:
+   - **Windows:** BitLocker or Device Encryption (Settings → Privacy & security → Device encryption).
+   - **macOS:** FileVault (System Settings → Privacy & Security → FileVault).
+   - **Linux:** choose *Encrypt the new installation* (LUKS) when installing. On an existing system it takes a backup and a reinstall, or an encrypted home folder.
+4. **Keep the recovery code off the computer**, for example on paper or in a password manager on your phone.
 
 ---
 
