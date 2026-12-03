@@ -163,7 +163,9 @@
   // Each item: key (stable node), read() → current text, lang (null = detect), place(wrap) inserts our controls.
   function feedItems() {
     if (IS_X) {
-      return [...document.querySelectorAll('[data-testid="tweetText"][lang]')].map((p) => ({
+      // Seen live 2026-12-03: X dropped every data-testid; tweet text is now a plain div[lang][dir] inside the article.
+      const SEL = '[data-testid="tweetText"][lang], article div[lang][dir]:not(.tr-x)';
+      return [...document.querySelectorAll(SEL)].filter((p) => !p.parentElement?.closest(SEL)).map((p) => ({
         key: p, read: () => textOf(p), lang: p.getAttribute('lang'), place: (w) => p.after(w),
       }));
     }
