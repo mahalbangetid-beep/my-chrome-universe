@@ -203,7 +203,7 @@ assert.equal(sent.length, 2);
   let beside = null;
   box.parentElement = { before: (n) => { beside = n; } };
   let insertWorks = true;
-  let pasteWorks = false;
+  let pasteWorks = true;
   const cmds = [];
   const sentW = [];
   const doc = {
@@ -241,20 +241,23 @@ assert.equal(sent.length, 2);
   await flush();
   assert.equal(sentW[0].lang, 'en', 'what the owner types goes into English, not the reading language');
   assert.deepEqual([...sentW[0].blocks], ['Aku sampai jam tujuh']);
-  assert.deepEqual(cmds, [['selectAll', undefined], ['insertText', 'EN:Aku sampai jam tujuh']], 'the typed text is replaced, never sent');
+  // Paste first: Lexical keeps each pasted line as a paragraph; insertText ran the lines together.
+  assert.deepEqual(cmds, [['selectAll', undefined]], 'the typed text is replaced, never sent');
+  assert.equal(events.at(-1)?.type, 'paste', 'the translation goes in as a paste');
+  assert.equal(events.at(-1).clipboardData.getData('text/plain'), 'EN:Aku sampai jam tujuh');
   assert.equal(beside.attrs['aria-label'], 'tr_to_english');
-  // The editor ignored insertText: a paste event carries the translation instead.
+  // The editor ignored the paste: insertText carries the translation instead.
   box.childNodes = [para('Aku capek')];
-  insertWorks = false;
-  pasteWorks = true;
+  pasteWorks = false;
+  cmds.length = 0;
   await beside.click();
   await flush();
-  assert.equal(events.at(-1)?.type, 'paste', 'paste is the fallback when insertText changes nothing');
+  assert.deepEqual(cmds.at(-1), ['insertText', 'EN:Aku capek'], 'insertText is the fallback when paste changes nothing');
   assert.equal(box.childNodes[0].childNodes[0].nodeValue, 'EN:Aku capek');
   assert.equal(beside.attrs['aria-label'], 'tr_to_english');
   // Neither worked: the button says so instead of looking done.
   box.childNodes = [para('Aku lapar')];
-  pasteWorks = false;
+  insertWorks = false;
   await beside.click();
   await flush();
   assert.equal(beside.attrs['aria-label'], 'tr_wa_rejected');

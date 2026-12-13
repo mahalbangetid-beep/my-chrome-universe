@@ -334,19 +334,24 @@
     btn.setAttribute('aria-label', label);
   }
 
-  // WhatsApp's editor (Lexical) ignores direct DOM edits; it does take insertText and paste events.
+  // WhatsApp's editor (Lexical) ignores direct DOM edits; it does take paste and insertText events.
+  // Paste first: Lexical turns each pasted line into its own paragraph, while insertText ran every line together
+  // (tested on a real Lexical editor, 2026-12-14). insertText stays as the fallback.
   async function replaceTyped(box, from, to) {
     const changed = () => textOf(box) !== from;
+    const tick = (ms) => new Promise((r) => setTimeout(r, ms));
     box.focus();
     document.execCommand('selectAll');
-    document.execCommand('insertText', false, to);
-    await new Promise((r) => setTimeout(r, 60));
-    if (changed()) return true;
-    document.execCommand('selectAll');
+    await tick(30); // Lexical picks up the new selection on selectionchange; without this the paste lands at the caret
     const data = new DataTransfer();
     data.setData('text/plain', to);
     box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
-    await new Promise((r) => setTimeout(r, 60));
+    await tick(60);
+    if (changed()) return true;
+    document.execCommand('selectAll');
+    await tick(30);
+    document.execCommand('insertText', false, to);
+    await tick(60);
     return changed();
   }
 
